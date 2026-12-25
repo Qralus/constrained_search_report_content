@@ -1,0 +1,17 @@
+arm	grouping	group	required	satisfied	separating_edges
+original	ref	G1	0	1	E43,E44,E45
+original	ref	G2	0	1	E42,E44,E45
+original	random	G1	0	1	E43,E44,E45
+original	random	G2	0	0	
+free	ref	G1	0	1	E43,E44,E45
+free	ref	G2	0	1	E42,E44,E45
+free	random	G1	0	1	E43,E44,E45
+free	random	G2	0	0	
+ref	ref	G1	1	1	E43,E44,E45
+ref	ref	G2	1	1	E42,E44,E45
+ref	random	G1	0	1	E43,E44,E45
+ref	random	G2	0	0	
+random	ref	G1	0	1	E38,E41,E43,E44,E45
+random	ref	G2	0	0	
+random	random	G1	1	1	E38,E41,E43,E44,E45
+random	random	G2	1	1	E33

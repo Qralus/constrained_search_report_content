@@ -1,0 +1,544 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="97.6mm" viewBox="0 0 1800 1098" role="img">
+  <title>Unrooted trees for 48 avian taxa</title>
+  <desc>In ASTER2 (left), solid red edges conflict with the constraints. Dashed purple edges are additional removals. Green edges are new splits in ASTER-PS (right). Red markers denote the 2+2 group and blue markers the 5+8 group. Stars mark side A and circles mark side B of each group.</desc>
+  <rect width="100%" height="100%" fill="white" />
+  <g id="panel-a" data-source="A">
+    <text transform="translate(23 30) rotate(0)" x="0" y="14.91" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="42" fill="#17222D">a</text>
+    <text transform="translate(74 32) rotate(0)" x="0" y="12.07" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#17222D">ASTER2</text>
+    <text transform="translate(208.140625 32) rotate(0)" x="0" y="9.94" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" fill="#17222D"> (no constraints)</text>
+    <g id="a-edges">
+      <line id="a-edges-E02" class="shared" data-split="810" x1="425.9397" y1="469.2085" x2="412.4264" y2="218.3094" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-OPHHO" class="terminal" data-split="400000000" x1="513.5551" y1="401.429" x2="469.6863" y2="194.6445" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E18" class="shared" data-split="4c0" x1="496.3487" y1="576.6543" x2="409.9087" y2="731.4572" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E25" class="shared" data-split="800003000200" x1="399.7622" y1="474.6342" x2="334.6441" y2="315.0442" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-BALRE" class="terminal" data-split="10" x1="412.4264" y1="218.3094" x2="430.3137" y2="194.6445" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CHAVO" class="terminal" data-split="800" x1="412.4264" y1="218.3094" x2="391.2778" y2="199.7836" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E06" class="shared" data-split="2000040000" x1="539.0319" y1="393.3789" x2="525.9258" y2="226.2471" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E20" class="shared" data-split="200000011000" x1="532.7427" y1="591.3088" x2="506.5676" y2="733.2578" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CAPCA" class="terminal" data-split="80" x1="409.9087" y1="731.4572" x2="430.3137" y2="795.3555" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E03" class="shared" data-split="440" x1="409.9087" y1="731.4572" x2="377.2212" y2="767.6577" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E32" class="shared" data-split="8044004024" x1="372.073" y1="499.1666" x2="287.608" y2="429.5192" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E19" class="shared" data-split="3000200" x1="334.6441" y1="315.0442" x2="338.3482" y2="273.1012" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-TYTAL" class="terminal" data-split="800000000000" x1="334.6441" y1="315.0442" x2="251.5369" y2="268.6962" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PHALE" class="terminal" data-split="2000000000" x1="525.9258" y1="226.2471" x2="546.7533" y2="209.974" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-EURHE" class="terminal" data-split="40000" x1="525.9258" y1="226.2471" x2="508.7222" y2="199.7836" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-GAVST" class="terminal" data-split="400000" x1="581.8059" y1="398.0545" x2="745.2164" y2="436.2778" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E34" class="shared" data-split="41a00120008" x1="581.8059" y1="398.0545" x2="593.51" y2="374.109" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E04" class="shared" data-split="200000001000" x1="506.5676" y1="733.2578" x2="488.1412" y2="773.5965" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CUCCA" class="terminal" data-split="10000" x1="506.5676" y1="733.2578" x2="546.7533" y2="780.026" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CALAN" class="terminal" data-split="40" x1="377.2212" y1="767.6577" x2="353.2467" y2="780.026" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CHAPE" class="terminal" data-split="400" x1="377.2212" y1="767.6577" x2="391.2778" y2="790.2164" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CARCR" class="terminal" data-split="100" x1="347.5427" y1="572.8587" x2="316.8711" y2="764.9587" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E30" class="shared" data-split="8044000024" x1="287.608" y1="429.5192" x2="259.6739" y2="433.8173" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-COLST" class="terminal" data-split="4000" x1="287.608" y1="429.5192" x2="223.6962" y2="296.5369" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E09" class="shared" data-split="3000000" x1="338.3482" y1="273.1012" x2="308.9807" y2="250.1932" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CATAU" class="terminal" data-split="200" x1="338.3482" y1="273.1012" x2="353.2467" y2="209.974" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E16" class="shared" data-split="40000100008" x1="593.51" y1="374.109" x2="595.4269" y2="288.6976" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E27" class="shared" data-split="1a00020000" x1="593.51" y1="374.109" x2="641.2734" y2="371.3259" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CHLUN" class="terminal" data-split="1000" x1="488.1412" y1="773.5965" x2="508.7222" y2="790.2164" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-TAUER" class="terminal" data-split="200000000000" x1="488.1412" y1="773.5965" x2="469.6863" y2="795.3555" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E12" class="shared" data-split="20080000000" x1="602.1712" y1="645.6271" x2="672.7952" y2="667.3616" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E15" class="shared" data-split="10200002" x1="653.3604" y1="549.8253" x2="699.833" y2="516.982" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-FALPE" class="terminal" data-split="80000" x1="321.2972" y1="577.4728" x2="282.7734" y2="745.2724" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-LEPDI" class="terminal" data-split="4000000" x1="259.6739" y1="433.8173" x2="149.6445" y2="475.3137" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E24" class="shared" data-split="8040000024" x1="259.6739" y1="433.8173" x2="237.6739" y2="406.7714" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-HALAL" class="terminal" data-split="1000000" x1="308.9807" y1="250.1932" x2="316.8711" y2="225.0413" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-HALLE" class="terminal" data-split="2000000" x1="308.9807" y1="250.1932" x2="282.7734" y2="244.7276" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-FULGL" class="terminal" data-split="100000" x1="595.4269" y1="288.6976" x2="583.1289" y2="225.0413" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E01" class="shared" data-split="40000000008" x1="595.4269" y1="288.6976" x2="621.8981" y2="270.8156" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PHACA" class="terminal" data-split="1000000000" x1="641.2734" y1="371.3259" x2="676.3038" y2="296.5369" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E23" class="shared" data-split="a00020000" x1="641.2734" y1="371.3259" x2="673.032" y2="379.2057" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-COLLI" class="terminal" data-split="2000" x1="596.9202" y1="702.1361" x2="583.1289" y2="764.9587" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PTEGU" class="terminal" data-split="20000000000" x1="672.7952" y1="667.3616" x2="700.2724" y2="662.2266" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-MESUN" class="terminal" data-split="80000000" x1="672.7952" y1="667.3616" x2="676.3038" y2="693.4631" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-TINMA" class="terminal" data-split="400000000000" x1="710.591" y1="601.4858" x2="735.026" y2="591.7533" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-STRCA" class="terminal" data-split="80000000000" x1="710.591" y1="601.4858" x2="719.9587" y2="628.1289" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E07" class="shared" data-split="10200000" x1="699.833" y1="516.982" x2="730.1269" y2="531.7156" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-ANAPL" class="terminal" data-split="2" x1="699.833" y1="516.982" x2="750.3555" y2="475.3137" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E10" class="shared" data-split="120000000" x1="295.2917" y1="571.2257" x2="172.5062" y2="534.0348" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-APAVI" class="terminal" data-split="4" x1="237.6739" y1="406.7714" x2="199.7276" y2="327.7734" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E17" class="shared" data-split="8040000020" x1="237.6739" y1="406.7714" x2="211.0969" y2="410.1171" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-APTFO" class="terminal" data-split="8" x1="621.8981" y1="270.8156" x2="617.2266" y2="244.7276" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PYGAD" class="terminal" data-split="40000000000" x1="621.8981" y1="270.8156" x2="648.4631" y2="268.6962" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-NIPNI" class="terminal" data-split="200000000" x1="673.032" y1="379.2057" x2="735.026" y2="398.2467" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E05" class="shared" data-split="800020000" x1="673.032" y1="379.2057" x2="694.7971" y2="353.9237" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PHORU" class="terminal" data-split="4000000000" x1="621.8755" y1="719.2396" x2="617.2266" y2="745.2724" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PODCR" class="terminal" data-split="10000000000" x1="621.8755" y1="719.2396" x2="648.4631" y2="721.3038" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-MELGA" class="terminal" data-split="10000000" x1="730.1269" y1="531.7156" x2="750.3555" y2="514.6863" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-GALGA" class="terminal" data-split="200000" x1="730.1269" y1="531.7156" x2="745.2164" y2="553.7222" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-ACACH" class="terminal" data-split="1" x1="277.1742" y1="598.7606" x2="164.974" y2="591.7533" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-NESNO" class="terminal" data-split="100000000" x1="172.5062" y1="534.0348" x2="154.7836" y2="553.7222" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-MELUN" class="terminal" data-split="20000000" x1="172.5062" y1="534.0348" x2="149.6445" y2="514.6863" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E11" class="shared" data-split="8040000000" x1="211.0969" y1="410.1171" x2="188.8462" y2="387.1721" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-BUCRH" class="terminal" data-split="20" x1="211.0969" y1="410.1171" x2="154.7836" y2="436.2778" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-EGRGA" class="terminal" data-split="20000" x1="694.7971" y1="353.9237" x2="719.9587" y2="361.8711" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PELCR" class="terminal" data-split="800000000" x1="694.7971" y1="353.9237" x2="700.2724" y2="327.7734" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-MANVI" class="terminal" data-split="8000000" x1="269.8621" y1="625.9981" x2="180.0413" y2="628.1289" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-MERNU" class="terminal" data-split="40000000" x1="188.8462" y1="387.1721" x2="180.0413" y2="361.8711" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-PICPU" class="terminal" data-split="8000000000" x1="188.8462" y1="387.1721" x2="164.974" y2="398.2467" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-CORBR" class="terminal" data-split="8000" x1="262.1891" y1="657.156" x2="199.7276" y2="662.2266" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-GEOFO" class="terminal" data-split="800000" x1="250.4065" y1="694.5855" x2="223.6962" y2="693.4631" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-TAEGU" class="terminal" data-split="100000000000" x1="250.4065" y1="694.5855" x2="251.5369" y2="721.3038" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="a-edges-E45" class="conflict" data-split="90816f88cb35" x1="460.0591" y1="484.8569" x2="425.9397" y2="469.2085" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E40" class="conflict" data-split="43e00560008" x1="460.0591" y1="484.8569" x2="513.5551" y2="401.429" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E43" class="conflict" data-split="6b40902134c2" x1="460.0591" y1="484.8569" x2="496.3487" y2="576.6543" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E44" class="conflict" data-split="90816f88c325" x1="425.9397" y1="469.2085" x2="399.7622" y2="474.6342" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E39" class="conflict" data-split="43a00560008" x1="513.5551" y1="401.429" x2="539.0319" y2="393.3789" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E41" class="conflict" data-split="6b4090213002" x1="496.3487" y1="576.6543" x2="532.7427" y2="591.3088" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E42" class="conflict" data-split="10816c88c125" x1="399.7622" y1="474.6342" x2="372.073" y2="499.1666" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E36" class="conflict" data-split="41a00520008" x1="539.0319" y1="393.3789" x2="581.8059" y2="398.0545" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E38" class="conflict" data-split="4b4090202002" x1="532.7427" y1="591.3088" x2="581.7389" y2="585.1224" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E37" class="conflict" data-split="100128888101" x1="372.073" y1="499.1666" x2="347.5427" y2="572.8587" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E31" class="conflict" data-split="34080002000" x1="581.7389" y1="585.1224" x2="602.1712" y2="645.6271" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E29" class="conflict" data-split="480010200002" x1="581.7389" y1="585.1224" x2="653.3604" y2="549.8253" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E35" class="conflict" data-split="100128888001" x1="347.5427" y1="572.8587" x2="321.2972" y2="577.4728" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E33" class="conflict" data-split="100128808001" x1="321.2972" y1="577.4728" x2="295.2917" y2="571.2257" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E28" class="conflict" data-split="100008808001" x1="295.2917" y1="571.2257" x2="277.1742" y2="598.7606" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E26" class="conflict" data-split="100008808000" x1="277.1742" y1="598.7606" x2="269.8621" y2="625.9981" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E22" class="conflict" data-split="100000808000" x1="269.8621" y1="625.9981" x2="262.1891" y2="657.156" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+      <line id="a-edges-E21" class="other" data-split="14000002000" x1="602.1712" y1="645.6271" x2="596.9202" y2="702.1361" stroke="#7929B6" stroke-width="6.7" stroke-linecap="butt" stroke-dasharray="9.538111 6.2" />
+      <line id="a-edges-E14" class="other" data-split="480000000000" x1="653.3604" y1="549.8253" x2="710.591" y2="601.4858" stroke="#7929B6" stroke-width="6.7" stroke-linecap="butt" stroke-dasharray="10.459661 6.2" />
+      <line id="a-edges-E13" class="other" data-split="14000000000" x1="596.9202" y1="702.1361" x2="621.8755" y2="719.2396" stroke="#7929B6" stroke-width="6.7" stroke-linecap="butt" stroke-dasharray="12.026935 6.2" />
+      <line id="a-edges-E08" class="other" data-split="100000800000" x1="262.1891" y1="657.156" x2="250.4065" y2="694.5855" stroke="#7929B6" stroke-width="6.7" stroke-linecap="butt" stroke-dasharray="8.94675 6.2" />
+    </g>
+    <g id="a-labels">
+      <g class="tip" data-species="OPHHO" data-group="" data-side="">
+        <text transform="translate(470.34033 184.665912) rotate(-86.250008)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">OPHHO</text>
+      </g>
+      <g class="tip" data-species="EURHE" data-group="" data-side="">
+        <text transform="translate(510.673104 189.975746) rotate(-78.749999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">EURHE</text>
+      </g>
+      <g class="tip" data-species="PHALE" data-group="" data-side="">
+        <text transform="translate(549.967695 200.504698) rotate(-71.249998)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PHALE</text>
+      </g>
+      <g class="tip" data-species="FULGL" data-group="" data-side="">
+        <text transform="translate(587.551787 216.072572) rotate(-63.75)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">FULGL</text>
+      </g>
+      <g class="tip" data-species="APTFO" data-group="" data-side="">
+        <text transform="translate(622.782301 236.412902) rotate(-56.250011)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">APTFO</text>
+      </g>
+      <g class="tip" data-species="PYGAD" data-group="" data-side="">
+        <text transform="translate(655.056558 261.177801) rotate(-48.750001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PYGAD</text>
+      </g>
+      <g class="tip" data-species="PHACA" data-group="" data-side="">
+        <text transform="translate(683.822199 289.943442) rotate(-41.249999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PHACA</text>
+      </g>
+      <g class="tip" data-species="PELCR" data-group="" data-side="">
+        <text transform="translate(708.587098 322.217699) rotate(-33.749989)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PELCR</text>
+      </g>
+      <g class="tip" data-species="EGRGA" data-group="" data-side="">
+        <text transform="translate(728.927428 357.448213) rotate(-26.25)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">EGRGA</text>
+      </g>
+      <g class="tip" data-species="NIPNI" data-group="" data-side="">
+        <text transform="translate(744.495302 395.032305) rotate(-18.750002)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">NIPNI</text>
+      </g>
+      <g class="tip" data-species="GAVST" data-group="" data-side="">
+        <text transform="translate(755.024254 434.326896) rotate(-11.250001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">GAVST</text>
+      </g>
+      <g class="tip" data-species="ANAPL" data-group="" data-side="">
+        <text transform="translate(760.334088 474.65967) rotate(-3.749992)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">ANAPL</text>
+      </g>
+      <g class="tip" data-species="MELGA" data-group="" data-side="">
+        <text transform="translate(760.334088 515.34033) rotate(3.749992)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MELGA</text>
+      </g>
+      <g class="tip" data-species="GALGA" data-group="" data-side="">
+        <text transform="translate(755.024254 555.673104) rotate(11.250001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">GALGA</text>
+      </g>
+      <g class="tip" data-species="TINMA" data-group="" data-side="">
+        <text transform="translate(744.495302 594.967695) rotate(18.750002)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">TINMA</text>
+      </g>
+      <g class="tip" data-species="STRCA" data-group="" data-side="">
+        <text transform="translate(728.927428 632.551787) rotate(26.25)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">STRCA</text>
+      </g>
+      <g class="tip" data-species="PTEGU" data-group="" data-side="">
+        <text transform="translate(708.587098 667.782301) rotate(33.749989)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PTEGU</text>
+      </g>
+      <g class="tip" data-species="MESUN" data-group="" data-side="">
+        <text transform="translate(683.822199 700.056558) rotate(41.249999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MESUN</text>
+      </g>
+      <g class="tip" data-species="PODCR" data-group="" data-side="">
+        <text transform="translate(655.056558 728.822199) rotate(48.750001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PODCR</text>
+      </g>
+      <g class="tip" data-species="PHORU" data-group="" data-side="">
+        <text transform="translate(622.782301 753.587098) rotate(56.250011)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PHORU</text>
+      </g>
+      <g class="tip" data-species="COLLI" data-group="" data-side="">
+        <text transform="translate(587.551787 773.927428) rotate(63.75)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">COLLI</text>
+      </g>
+      <g class="tip" data-species="CUCCA" data-group="" data-side="">
+        <text transform="translate(549.967695 789.495302) rotate(71.249998)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CUCCA</text>
+      </g>
+      <g class="tip" data-species="CHLUN" data-group="" data-side="">
+        <text transform="translate(510.673104 800.024254) rotate(78.749999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CHLUN</text>
+      </g>
+      <g class="tip" data-species="TAUER" data-group="" data-side="">
+        <text transform="translate(470.34033 805.334088) rotate(86.250008)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">TAUER</text>
+      </g>
+      <g class="tip" data-species="CAPCA" data-group="" data-side="">
+        <text transform="translate(429.65967 805.334088) rotate(-86.250008)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CAPCA</text>
+      </g>
+      <g class="tip" data-species="CHAPE" data-group="" data-side="">
+        <text transform="translate(389.326896 800.024254) rotate(-78.749999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CHAPE</text>
+      </g>
+      <g class="tip" data-species="CALAN" data-group="" data-side="">
+        <text transform="translate(350.032305 789.495302) rotate(-71.249998)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CALAN</text>
+      </g>
+      <g class="tip" data-species="CARCR" data-group="" data-side="">
+        <text transform="translate(312.448213 773.927428) rotate(-63.75)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CARCR</text>
+      </g>
+      <g class="tip" data-species="FALPE" data-group="" data-side="">
+        <text transform="translate(277.217699 753.587098) rotate(-56.250011)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">FALPE</text>
+      </g>
+      <g class="tip" data-species="TAEGU" data-group="" data-side="">
+        <text transform="translate(244.943442 728.822199) rotate(-48.750001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">TAEGU</text>
+      </g>
+      <g class="tip" data-species="GEOFO" data-group="" data-side="">
+        <text transform="translate(216.177801 700.056558) rotate(-41.249999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">GEOFO</text>
+      </g>
+      <g class="tip" data-species="CORBR" data-group="" data-side="">
+        <text transform="translate(191.412902 667.782301) rotate(-33.749989)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CORBR</text>
+      </g>
+      <g class="tip" data-species="MANVI" data-group="" data-side="">
+        <text transform="translate(171.072572 632.551787) rotate(-26.25)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MANVI</text>
+      </g>
+      <g class="tip" data-species="ACACH" data-group="" data-side="">
+        <text transform="translate(155.504698 594.967695) rotate(-18.750002)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">ACACH</text>
+      </g>
+      <g class="tip" data-species="NESNO" data-group="" data-side="">
+        <text transform="translate(144.975746 555.673104) rotate(-11.250001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">NESNO</text>
+      </g>
+      <g class="tip" data-species="MELUN" data-group="" data-side="">
+        <text transform="translate(139.665912 515.34033) rotate(-3.749992)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MELUN</text>
+      </g>
+      <g class="tip" data-species="LEPDI" data-group="" data-side="">
+        <text transform="translate(139.665912 474.65967) rotate(3.749992)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">LEPDI</text>
+      </g>
+      <g class="tip" data-species="BUCRH" data-group="" data-side="">
+        <text transform="translate(144.975746 434.326896) rotate(11.250001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">BUCRH</text>
+      </g>
+      <g class="tip" data-species="PICPU" data-group="" data-side="">
+        <text transform="translate(155.504698 395.032305) rotate(18.750002)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PICPU</text>
+      </g>
+      <g class="tip" data-species="MERNU" data-group="" data-side="">
+        <text transform="translate(171.072572 357.448213) rotate(26.25)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MERNU</text>
+      </g>
+      <g class="tip" data-species="APAVI" data-group="" data-side="">
+        <text transform="translate(191.412902 322.217699) rotate(33.749989)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">APAVI</text>
+      </g>
+      <g class="tip" data-species="COLST" data-group="" data-side="">
+        <text transform="translate(216.177801 289.943442) rotate(41.249999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">COLST</text>
+      </g>
+      <g class="tip" data-species="TYTAL" data-group="" data-side="">
+        <text transform="translate(244.943442 261.177801) rotate(48.750001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">TYTAL</text>
+      </g>
+      <g class="tip" data-species="HALLE" data-group="" data-side="">
+        <text transform="translate(277.217699 236.412902) rotate(56.250011)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">HALLE</text>
+      </g>
+      <g class="tip" data-species="HALAL" data-group="" data-side="">
+        <text transform="translate(312.448213 216.072572) rotate(63.75)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">HALAL</text>
+      </g>
+      <g class="tip" data-species="CATAU" data-group="" data-side="">
+        <text transform="translate(350.032305 200.504698) rotate(71.249998)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CATAU</text>
+      </g>
+      <g class="tip" data-species="CHAVO" data-group="" data-side="">
+        <text transform="translate(389.326896 189.975746) rotate(78.749999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CHAVO</text>
+      </g>
+      <g class="tip" data-species="BALRE" data-group="" data-side="">
+        <text transform="translate(429.65967 184.665912) rotate(86.250008)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">BALRE</text>
+      </g>
+    </g>
+  </g>
+  <g id="panel-b" data-source="D">
+    <text transform="translate(923 30) rotate(0)" x="0" y="14.91" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="42" fill="#17222D">b</text>
+    <text transform="translate(974 32) rotate(0)" x="0" y="12.07" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#17222D">ASTER-PS</text>
+    <text transform="translate(1145.90918 32) rotate(0)" x="0" y="9.94" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="28" fill="#17222D"> (random constraints)</text>
+    <g id="b-edges">
+      <line id="b-edges-E02" class="shared" data-split="810" x1="1484.9165" y1="470.1678" x2="1593.7351" y2="357.4699" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E07" class="shared" data-split="2000040000" x1="1392.1427" y1="362.0118" x2="1316.6802" y2="217.5131" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E37" class="shared" data-split="41a00120008" x1="1392.1427" y1="362.0118" x2="1420.1945" y2="339.2155" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E15" class="shared" data-split="10200002" x1="1495.0708" y1="651.6309" x2="1530.5505" y2="654.8949" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-STRCA" class="terminal" data-split="80000000000" x1="1495.0708" y1="651.6309" x2="1517.2266" y2="745.2724" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PHORU" class="terminal" data-split="4000000000" x1="1407.1477" y1="700.7758" x2="1369.6863" y2="795.3555" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E29" class="shared" data-split="800003000200" x1="1285.901" y1="478.6439" x2="1240.5761" y2="322.6399" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CHAVO" class="terminal" data-split="800" x1="1593.7351" y1="357.4699" x2="1600.2724" y2="327.7734" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-BALRE" class="terminal" data-split="10" x1="1593.7351" y1="357.4699" x2="1619.9587" y2="361.8711" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E20" class="shared" data-split="200000011000" x1="1518.8356" y1="499.7331" x2="1579.9416" y2="566.9838" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PHALE" class="terminal" data-split="2000000000" x1="1316.6802" y1="217.5131" x2="1330.3137" y2="194.6445" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-EURHE" class="terminal" data-split="40000" x1="1316.6802" y1="217.5131" x2="1291.2778" y2="199.7836" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E16" class="shared" data-split="40000100008" x1="1420.1945" y1="339.2155" x2="1402.5856" y2="253.4547" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E31" class="shared" data-split="1a00020000" x1="1420.1945" y1="339.2155" x2="1473.6678" y2="320.7558" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E09" class="shared" data-split="10200000" x1="1530.5505" y1="654.8949" x2="1549.7962" y2="694.5693" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-ANAPL" class="terminal" data-split="2" x1="1530.5505" y1="654.8949" x2="1600.2724" y2="662.2266" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-COLLI" class="terminal" data-split="2000" x1="1429.5163" y1="729.5364" x2="1408.7222" y2="790.2164" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E13" class="shared" data-split="20080000000" x1="1429.5163" y1="729.5364" x2="1458.012" y2="755.7445" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-GAVST" class="terminal" data-split="400000" x1="1300.4487" y1="733.6962" x2="1330.3137" y2="795.3555" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-TAEGU" class="terminal" data-split="100000000000" x1="1210.1981" y1="739.2287" x2="1182.7734" y2="745.2724" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-FALPE" class="terminal" data-split="80000" x1="1210.1981" y1="739.2287" x2="1216.8711" y2="764.9587" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E35" class="shared" data-split="8044004024" x1="1254.8275" y1="491.6056" x2="1197.5372" y2="434.3483" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E19" class="shared" data-split="3000200" x1="1240.5761" y1="322.6399" x2="1244.0808" y2="279.2187" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-TYTAL" class="terminal" data-split="800000000000" x1="1240.5761" y1="322.6399" x2="1151.5369" y2="268.6962" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E04" class="shared" data-split="200000001000" x1="1579.9416" y1="566.9838" x2="1610.5844" y2="602.6105" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CUCCA" class="terminal" data-split="10000" x1="1579.9416" y1="566.9838" x2="1645.2164" y2="553.7222" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-OPHHO" class="terminal" data-split="400000000" x1="1566.8465" y1="469.9105" x2="1635.026" y2="398.2467" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E18" class="shared" data-split="4c0" x1="1566.8465" y1="469.9105" x2="1597.3246" y2="478.7746" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-FULGL" class="terminal" data-split="100000" x1="1402.5856" y1="253.4547" x2="1369.6863" y2="194.6445" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E01" class="shared" data-split="40000000008" x1="1402.5856" y1="253.4547" x2="1423.0794" y2="222.2591" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PHACA" class="terminal" data-split="1000000000" x1="1473.6678" y1="320.7558" x2="1483.1289" y2="225.0413" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E23" class="shared" data-split="a00020000" x1="1473.6678" y1="320.7558" x2="1507.4072" y2="314.1445" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-MELGA" class="terminal" data-split="10000000" x1="1549.7962" y1="694.5693" x2="1576.3038" y2="693.4631" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-GALGA" class="terminal" data-split="200000" x1="1549.7962" y1="694.5693" x2="1548.4631" y2="721.3038" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-MESUN" class="terminal" data-split="80000000" x1="1458.012" y1="755.7445" x2="1446.7533" y2="780.026" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PTEGU" class="terminal" data-split="20000000000" x1="1458.012" y1="755.7445" x2="1483.1289" y2="764.9587" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PODCR" class="terminal" data-split="10000000000" x1="1277.0299" y1="767.7896" x2="1253.2467" y2="780.026" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-TINMA" class="terminal" data-split="400000000000" x1="1277.0299" y1="767.7896" x2="1291.2778" y2="790.2164" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CARCR" class="terminal" data-split="100" x1="1210.8335" y1="563.2649" x2="1151.5369" y2="721.3038" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-COLST" class="terminal" data-split="4000" x1="1197.5372" y1="434.3483" x2="1123.6962" y2="296.5369" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E32" class="shared" data-split="8044000024" x1="1197.5372" y1="434.3483" x2="1170.8917" y2="437.9273" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E10" class="shared" data-split="3000000" x1="1244.0808" y1="279.2187" x2="1209.0384" y2="250.3762" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CATAU" class="terminal" data-split="200" x1="1244.0808" y1="279.2187" x2="1253.2467" y2="209.974" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-TAUER" class="terminal" data-split="200000000000" x1="1610.5844" y1="602.6105" x2="1619.9587" y2="628.1289" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CHLUN" class="terminal" data-split="1000" x1="1610.5844" y1="602.6105" x2="1635.026" y2="591.7533" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CAPCA" class="terminal" data-split="80" x1="1597.3246" y1="478.7746" x2="1645.2164" y2="436.2778" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E03" class="shared" data-split="440" x1="1597.3246" y1="478.7746" x2="1632.2274" y2="495.013" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-APTFO" class="terminal" data-split="8" x1="1423.0794" y1="222.2591" x2="1408.7222" y2="199.7836" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PYGAD" class="terminal" data-split="40000000000" x1="1423.0794" y1="222.2591" x2="1446.7533" y2="209.974" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-NIPNI" class="terminal" data-split="200000000" x1="1507.4072" y1="314.1445" x2="1576.3038" y2="296.5369" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E06" class="shared" data-split="800020000" x1="1507.4072" y1="314.1445" x2="1522.0329" y2="271.0576" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E11" class="shared" data-split="120000000" x1="1183.175" y1="562.3198" x2="1072.2436" y2="533.6846" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E27" class="shared" data-split="8040000024" x1="1170.8917" y1="437.9273" x2="1148.1625" y2="410.4401" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-LEPDI" class="terminal" data-split="4000000" x1="1170.8917" y1="437.9273" x2="1049.6445" y2="475.3137" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-HALLE" class="terminal" data-split="2000000" x1="1209.0384" y1="250.3762" x2="1182.7734" y2="244.7276" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-HALAL" class="terminal" data-split="1000000" x1="1209.0384" y1="250.3762" x2="1216.8711" y2="225.0413" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CALAN" class="terminal" data-split="40" x1="1632.2274" y1="495.013" x2="1650.3555" y2="514.6863" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CHAPE" class="terminal" data-split="400" x1="1632.2274" y1="495.013" x2="1650.3555" y2="475.3137" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PELCR" class="terminal" data-split="800000000" x1="1522.0329" y1="271.0576" x2="1517.2266" y2="244.7276" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-EGRGA" class="terminal" data-split="20000" x1="1522.0329" y1="271.0576" x2="1548.4631" y2="268.6962" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-NESNO" class="terminal" data-split="100000000" x1="1072.2436" y1="533.6846" x2="1054.7836" y2="553.7222" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-MELUN" class="terminal" data-split="20000000" x1="1072.2436" y1="533.6846" x2="1049.6445" y2="514.6863" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-ACACH" class="terminal" data-split="1" x1="1159.8267" y1="596.8565" x2="1064.974" y2="591.7533" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E17" class="shared" data-split="8040000020" x1="1148.1625" y1="410.4401" x2="1116.4697" y2="414.0682" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-APAVI" class="terminal" data-split="4" x1="1148.1625" y1="410.4401" x2="1099.7276" y2="327.7734" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-MANVI" class="terminal" data-split="8000000" x1="1146.8097" y1="627.7923" x2="1080.0413" y2="628.1289" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E12" class="shared" data-split="8040000000" x1="1116.4697" y1="414.0682" x2="1089.0879" y2="387.2754" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-BUCRH" class="terminal" data-split="20" x1="1116.4697" y1="414.0682" x2="1054.7836" y2="436.2778" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-CORBR" class="terminal" data-split="8000" x1="1126.6944" y1="666.8787" x2="1099.7276" y2="662.2266" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-GEOFO" class="terminal" data-split="800000" x1="1126.6944" y1="666.8787" x2="1123.6962" y2="693.4631" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-MERNU" class="terminal" data-split="40000000" x1="1089.0879" y1="387.2754" x2="1080.0413" y2="361.8711" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-PICPU" class="terminal" data-split="8000000000" x1="1089.0879" y1="387.2754" x2="1064.974" y2="398.2467" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+      <line id="b-edges-E44" class="new" data-split="243e00171cd8" x1="1360.9743" y1="506.4606" x2="1403.6287" y2="453.2611" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E39" class="new" data-split="a4090202002" x1="1360.9743" y1="506.4606" x2="1424.8588" y2="625.5305" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E45" class="new" data-split="d1816fc8c325" x1="1360.9743" y1="506.4606" x2="1324.4403" y2="510.8012" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E41" class="new" data-split="200400011cd0" x1="1403.6287" y1="453.2611" x2="1484.9165" y2="470.1678" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E40" class="new" data-split="43a00160008" x1="1403.6287" y1="453.2611" x2="1392.1427" y2="362.0118" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E26" class="new" data-split="80010200002" x1="1424.8588" y1="625.5305" x2="1495.0708" y2="651.6309" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E30" class="new" data-split="24080002000" x1="1424.8588" y1="625.5305" x2="1407.1477" y2="700.7758" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E33" class="new" data-split="510000480000" x1="1324.4403" y1="510.8012" x2="1282.049" y2="675.077" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E43" class="new" data-split="80816f80c325" x1="1324.4403" y1="510.8012" x2="1285.901" y2="478.6439" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E38" class="new" data-split="2004000114c0" x1="1484.9165" y1="470.1678" x2="1518.8356" y2="499.7331" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E21" class="new" data-split="20080002000" x1="1407.1477" y1="700.7758" x2="1429.5163" y2="729.5364" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E24" class="new" data-split="410000400000" x1="1282.049" y1="675.077" x2="1300.4487" y2="733.6962" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E08" class="new" data-split="100000080000" x1="1282.049" y1="675.077" x2="1210.1981" y2="739.2287" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E42" class="new" data-split="816c80c125" x1="1285.901" y1="478.6439" x2="1254.8275" y2="491.6056" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E28" class="new" data-split="4000004c0" x1="1518.8356" y1="499.7331" x2="1566.8465" y2="469.9105" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E14" class="new" data-split="410000000000" x1="1300.4487" y1="733.6962" x2="1277.0299" y2="767.7896" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E36" class="new" data-split="128808101" x1="1254.8275" y1="491.6056" x2="1210.8335" y2="563.2649" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E34" class="new" data-split="128808001" x1="1210.8335" y1="563.2649" x2="1183.175" y2="562.3198" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E25" class="new" data-split="8808001" x1="1183.175" y1="562.3198" x2="1159.8267" y2="596.8565" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E22" class="new" data-split="8808000" x1="1159.8267" y1="596.8565" x2="1146.8097" y2="627.7923" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+      <line id="b-edges-E05" class="new" data-split="808000" x1="1146.8097" y1="627.7923" x2="1126.6944" y2="666.8787" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+    </g>
+    <g id="b-labels">
+      <g class="tip" data-species="FULGL" data-group="" data-side="">
+        <text transform="translate(1370.34033 184.665912) rotate(-86.250008)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">FULGL</text>
+      </g>
+      <g class="tip" data-species="APTFO" data-group="" data-side="">
+        <text transform="translate(1410.673104 189.975746) rotate(-78.749999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">APTFO</text>
+      </g>
+      <g class="tip" data-species="PYGAD" data-group="" data-side="">
+        <text transform="translate(1449.967695 200.504698) rotate(-71.249998)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PYGAD</text>
+      </g>
+      <g class="tip" data-species="PHACA" data-group="" data-side="">
+        <text transform="translate(1487.551787 216.072572) rotate(-63.75)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PHACA</text>
+      </g>
+      <g class="tip" data-species="PELCR" data-group="G2" data-side="B">
+        <text transform="translate(1522.782301 236.412902) rotate(-56.250011)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">PELCR</text>
+        <circle cx="1588.339573" cy="138.29947" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="EGRGA" data-group="" data-side="">
+        <text transform="translate(1555.056558 261.177801) rotate(-48.750001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">EGRGA</text>
+      </g>
+      <g class="tip" data-species="NIPNI" data-group="" data-side="">
+        <text transform="translate(1583.822199 289.943442) rotate(-41.249999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">NIPNI</text>
+      </g>
+      <g class="tip" data-species="CHAVO" data-group="" data-side="">
+        <text transform="translate(1608.587098 322.217699) rotate(-33.749989)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CHAVO</text>
+      </g>
+      <g class="tip" data-species="BALRE" data-group="" data-side="">
+        <text transform="translate(1628.927428 357.448213) rotate(-26.25)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">BALRE</text>
+      </g>
+      <g class="tip" data-species="OPHHO" data-group="" data-side="">
+        <text transform="translate(1644.495302 395.032305) rotate(-18.750002)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">OPHHO</text>
+      </g>
+      <g class="tip" data-species="CAPCA" data-group="" data-side="">
+        <text transform="translate(1655.024254 434.326896) rotate(-11.250001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CAPCA</text>
+      </g>
+      <g class="tip" data-species="CHAPE" data-group="G1" data-side="B">
+        <text transform="translate(1660.334088 474.65967) rotate(-3.749992)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">CHAPE</text>
+        <circle cx="1778.081427" cy="466.942117" r="10.5" fill="#CE202E" />
+      </g>
+      <g class="tip" data-species="CALAN" data-group="" data-side="">
+        <text transform="translate(1660.334088 515.34033) rotate(3.749992)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CALAN</text>
+      </g>
+      <g class="tip" data-species="CUCCA" data-group="G1" data-side="B">
+        <text transform="translate(1655.024254 555.673104) rotate(11.250001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">CUCCA</text>
+        <circle cx="1770.756929" cy="578.693767" r="10.5" fill="#CE202E" />
+      </g>
+      <g class="tip" data-species="CHLUN" data-group="" data-side="">
+        <text transform="translate(1644.495302 594.967695) rotate(18.750002)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CHLUN</text>
+      </g>
+      <g class="tip" data-species="TAUER" data-group="G2" data-side="B">
+        <text transform="translate(1628.927428 632.551787) rotate(26.25)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">TAUER</text>
+        <circle cx="1734.758413" cy="684.741854" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="ANAPL" data-group="" data-side="">
+        <text transform="translate(1608.587098 667.782301) rotate(33.749989)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">ANAPL</text>
+      </g>
+      <g class="tip" data-species="MELGA" data-group="G2" data-side="B">
+        <text transform="translate(1583.822199 700.056558) rotate(41.249999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">MELGA</text>
+        <circle cx="1672.539303" cy="777.859368" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="GALGA" data-group="" data-side="">
+        <text transform="translate(1555.056558 728.822199) rotate(48.750001)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">GALGA</text>
+      </g>
+      <g class="tip" data-species="STRCA" data-group="" data-side="">
+        <text transform="translate(1522.782301 753.587098) rotate(56.250011)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">STRCA</text>
+      </g>
+      <g class="tip" data-species="PTEGU" data-group="G2" data-side="B">
+        <text transform="translate(1487.551787 773.927428) rotate(63.75)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">PTEGU</text>
+        <circle cx="1539.741854" cy="879.758413" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="MESUN" data-group="" data-side="">
+        <text transform="translate(1449.967695 789.495302) rotate(71.249998)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MESUN</text>
+      </g>
+      <g class="tip" data-species="COLLI" data-group="" data-side="">
+        <text transform="translate(1410.673104 800.024254) rotate(78.749999)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">COLLI</text>
+      </g>
+      <g class="tip" data-species="PHORU" data-group="" data-side="">
+        <text transform="translate(1370.34033 805.334088) rotate(86.250008)" x="0" y="9.443" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PHORU</text>
+      </g>
+      <g class="tip" data-species="GAVST" data-group="G2" data-side="A">
+        <text transform="translate(1329.65967 805.334088) rotate(-86.250008)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">GAVST</text>
+        <polygon points="1321.942117,907.581427 1326.027225,917.458759 1336.683493,918.291663 1328.55196,925.229095 1331.052789,935.62119 1321.942117,930.031427 1312.831446,935.62119 1315.332274,925.229095 1307.200741,918.291663 1317.85701,917.458759" fill="#1264CE" stroke="#1264CE" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="TINMA" data-group="G2" data-side="A">
+        <text transform="translate(1289.326896 800.024254) rotate(-78.749999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">TINMA</text>
+        <polygon points="1266.306233,900.256929 1270.391341,910.134261 1281.047609,910.967165 1272.916076,917.904597 1275.416905,928.296692 1266.306233,922.706929 1257.195562,928.296692 1259.69639,917.904597 1251.564857,910.967165 1262.221126,910.134261" fill="#1264CE" stroke="#1264CE" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="PODCR" data-group="G2" data-side="A">
+        <text transform="translate(1250.032305 789.495302) rotate(-71.249998)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">PODCR</text>
+        <polygon points="1212.10244,885.73307 1216.187547,895.610402 1226.843816,896.443306 1218.712282,903.380738 1221.213111,913.772833 1212.10244,908.18307 1202.991768,913.772833 1205.492597,903.380738 1197.361064,896.443306 1208.017332,895.610402" fill="#1264CE" stroke="#1264CE" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="FALPE" data-group="G2" data-side="A">
+        <text transform="translate(1212.448213 773.927428) rotate(-63.75)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">FALPE</text>
+        <polygon points="1160.258146,864.258413 1164.343253,874.135745 1174.999522,874.96865 1166.867989,881.906081 1169.368817,892.298176 1160.258146,886.708413 1151.147474,892.298176 1153.648303,881.906081 1145.51677,874.96865 1156.173038,874.135745" fill="#1264CE" stroke="#1264CE" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="TAEGU" data-group="G2" data-side="A">
+        <text transform="translate(1177.217699 753.587098) rotate(-56.250011)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">TAEGU</text>
+        <polygon points="1111.660427,836.20053 1115.745535,846.077862 1126.401803,846.910767 1118.27027,853.848198 1120.771099,864.240294 1111.660427,858.65053 1102.549756,864.240294 1105.050584,853.848198 1096.919051,846.910767 1107.57532,846.077862" fill="#1264CE" stroke="#1264CE" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="CARCR" data-group="" data-side="">
+        <text transform="translate(1144.943442 728.822199) rotate(-48.750001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CARCR</text>
+      </g>
+      <g class="tip" data-species="GEOFO" data-group="" data-side="">
+        <text transform="translate(1116.177801 700.056558) rotate(-41.249999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">GEOFO</text>
+      </g>
+      <g class="tip" data-species="CORBR" data-group="G2" data-side="B">
+        <text transform="translate(1091.412902 667.782301) rotate(-33.749989)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">CORBR</text>
+        <circle cx="993.29947" cy="733.339573" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="MANVI" data-group="" data-side="">
+        <text transform="translate(1071.072572 632.551787) rotate(-26.25)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MANVI</text>
+      </g>
+      <g class="tip" data-species="ACACH" data-group="G2" data-side="B">
+        <text transform="translate(1055.504698 594.967695) rotate(-18.750002)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">ACACH</text>
+        <circle cx="943.76693" cy="632.89756" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="NESNO" data-group="" data-side="">
+        <text transform="translate(1044.975746 555.673104) rotate(-11.250001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">NESNO</text>
+      </g>
+      <g class="tip" data-species="MELUN" data-group="" data-side="">
+        <text transform="translate(1039.665912 515.34033) rotate(-3.749992)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MELUN</text>
+      </g>
+      <g class="tip" data-species="LEPDI" data-group="G2" data-side="B">
+        <text transform="translate(1039.665912 474.65967) rotate(3.749992)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">LEPDI</text>
+        <circle cx="921.918573" cy="466.942117" r="10.5" fill="#1264CE" />
+      </g>
+      <g class="tip" data-species="BUCRH" data-group="G1" data-side="A">
+        <text transform="translate(1044.975746 434.326896) rotate(11.250001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">BUCRH</text>
+        <polygon points="929.243071,395.806233 933.328179,405.683565 943.984447,406.51647 935.852914,413.453901 938.353743,423.845997 929.243071,418.256233 920.1324,423.845997 922.633228,413.453901 914.501695,406.51647 925.157964,405.683565" fill="#CE202E" stroke="#CE202E" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="PICPU" data-group="" data-side="">
+        <text transform="translate(1055.504698 395.032305) rotate(18.750002)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">PICPU</text>
+      </g>
+      <g class="tip" data-species="MERNU" data-group="" data-side="">
+        <text transform="translate(1071.072572 357.448213) rotate(26.25)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">MERNU</text>
+      </g>
+      <g class="tip" data-species="APAVI" data-group="" data-side="">
+        <text transform="translate(1091.412902 322.217699) rotate(33.749989)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">APAVI</text>
+      </g>
+      <g class="tip" data-species="COLST" data-group="" data-side="">
+        <text transform="translate(1116.177801 289.943442) rotate(41.249999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">COLST</text>
+      </g>
+      <g class="tip" data-species="TYTAL" data-group="" data-side="">
+        <text transform="translate(1144.943442 261.177801) rotate(48.750001)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">TYTAL</text>
+      </g>
+      <g class="tip" data-species="HALLE" data-group="G1" data-side="A">
+        <text transform="translate(1177.217699 236.412902) rotate(56.250011)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">HALLE</text>
+        <polygon points="1111.660427,122.79947 1115.745535,132.676802 1126.401803,133.509706 1118.27027,140.447138 1120.771099,150.839233 1111.660427,145.24947 1102.549756,150.839233 1105.050584,140.447138 1096.919051,133.509706 1107.57532,132.676802" fill="#CE202E" stroke="#CE202E" stroke-width="1" stroke-linejoin="round" />
+      </g>
+      <g class="tip" data-species="HALAL" data-group="" data-side="">
+        <text transform="translate(1212.448213 216.072572) rotate(63.75)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">HALAL</text>
+      </g>
+      <g class="tip" data-species="CATAU" data-group="" data-side="">
+        <text transform="translate(1250.032305 200.504698) rotate(71.249998)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">CATAU</text>
+      </g>
+      <g class="tip" data-species="EURHE" data-group="" data-side="">
+        <text transform="translate(1289.326896 189.975746) rotate(78.749999)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="400" font-size="26.6" fill="#17222D">EURHE</text>
+      </g>
+      <g class="tip" data-species="PHALE" data-group="G2" data-side="B">
+        <text transform="translate(1329.65967 184.665912) rotate(86.250008)" x="0" y="9.443" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="26.6" fill="#17222D">PHALE</text>
+        <circle cx="1321.942117" cy="66.918573" r="10.5" fill="#1264CE" />
+      </g>
+    </g>
+  </g>
+  <g id="legend">
+    <line x1="24" y1="960" x2="1776" y2="960" stroke="#B7C4CD" stroke-width="2" />
+    <text transform="translate(34 1003) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#17222D">Internal splits</text>
+    <text transform="translate(34 1060) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="700" font-size="33" fill="#17222D">Taxon markers</text>
+    <line id="legend-conflict" class="conflict" data-split="" x1="314" y1="1003" x2="388" y2="1003" stroke="#CE202E" stroke-width="5.6" stroke-linecap="round" />
+    <text transform="translate(414 1003) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">Must replace</text>
+    <g id="key-G1-A">
+      <polygon points="351,1044.5 355.085108,1054.377332 365.741376,1055.210237 357.609843,1062.147668 360.110671,1072.539763 351,1066.95 341.889329,1072.539763 344.390157,1062.147668 336.258624,1055.210237 346.914892,1054.377332" fill="#CE202E" stroke="#CE202E" stroke-width="1" stroke-linejoin="round" />
+      <text transform="translate(414 1060) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">2+2, side A</text>
+    </g>
+    <line id="legend-other" class="other" data-split="" x1="688" y1="1003" x2="762" y2="1003" stroke="#7929B6" stroke-width="6.7" stroke-linecap="butt" stroke-dasharray="9.84 6.2" />
+    <text transform="translate(788 1003) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">Also replaced</text>
+    <g id="key-G1-B">
+      <circle cx="725" cy="1060" r="10.5" fill="#CE202E" />
+      <text transform="translate(788 1060) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">2+2, side B</text>
+    </g>
+    <line id="legend-new" class="new" data-split="" x1="1062" y1="1003" x2="1136" y2="1003" stroke="#008347" stroke-width="5.6" stroke-linecap="round" />
+    <text transform="translate(1162 1003) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">Added</text>
+    <g id="key-G2-A">
+      <polygon points="1099,1044.5 1103.085108,1054.377332 1113.741376,1055.210237 1105.609843,1062.147668 1108.110671,1072.539763 1099,1066.95 1089.889329,1072.539763 1092.390157,1062.147668 1084.258624,1055.210237 1094.914892,1054.377332" fill="#1264CE" stroke="#1264CE" stroke-width="1" stroke-linejoin="round" />
+      <text transform="translate(1162 1060) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">5+8, side A</text>
+    </g>
+    <line id="legend-shared" class="shared" data-split="" x1="1436" y1="1003" x2="1510" y2="1003" stroke="#32404A" stroke-width="2.5" stroke-linecap="round" />
+    <text transform="translate(1536 1003) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">Retained</text>
+    <g id="key-G2-B">
+      <circle cx="1473" cy="1060" r="10.5" fill="#1264CE" />
+      <text transform="translate(1536 1060) rotate(0)" x="0" y="11.715" text-anchor="start" font-family="Arial, sans-serif" font-weight="400" font-size="33" fill="#17222D">5+8, side B</text>
+    </g>
+  </g>
+</svg>

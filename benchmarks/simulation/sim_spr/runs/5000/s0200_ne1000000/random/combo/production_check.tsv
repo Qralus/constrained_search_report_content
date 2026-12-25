@@ -1,0 +1,6 @@
+source	mode	stage	index	reference_F	probe_F	same_splits	same_order	same_scores_and_moves
+benchmarks\simulation\full\s0200_ne1000000\random	combo	pool_dp	0	27685213203	27685213203	1	1	1
+benchmarks\simulation\full\s0200_ne1000000\random	combo	nni	1	27685213203	27685213203	1	1	1
+benchmarks\simulation\full\s0200_ne1000000\random	combo	spr	1	27686907956	27686907956	1	1	1
+benchmarks\simulation\full\s0200_ne1000000\random	combo	nni	2	27686907956	27686907956	1	1	1
+benchmarks\simulation\full\s0200_ne1000000\random	combo	spr	2	27686907956	27686907956	1	1	1

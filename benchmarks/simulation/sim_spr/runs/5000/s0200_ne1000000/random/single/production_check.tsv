@@ -1,0 +1,8 @@
+source	mode	stage	index	reference_F	probe_F	same_splits	same_order	same_scores_and_moves
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	pool_dp	0	27685213203	27685213203	1	1	1
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	nni	1	27685213203	27685213203	1	1	1
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	spr	1	27686447456	27686447456	1	1	1
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	nni	2	27686447456	27686447456	1	1	1
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	spr	2	27686907956	27686907956	1	1	1
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	nni	3	27686907956	27686907956	1	1	1
+benchmarks\simulation\spr_single_5000\s0200_ne1000000\random	single	spr	3	27686907956	27686907956	1	1	1

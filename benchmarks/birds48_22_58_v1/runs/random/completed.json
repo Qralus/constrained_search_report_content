@@ -1,0 +1,49 @@
+{
+  "arm": "random",
+  "args": [
+    "../../../../ASTER_PS/bin/astral.exe",
+    "-i",
+    "../../../../gene_trees/sh_48_2000_v1/genetree.nw",
+    "--mode",
+    "4",
+    "-u",
+    "none",
+    "-l",
+    "none",
+    "--no-log",
+    "--verbose",
+    "2",
+    "--subsample-min",
+    "5000",
+    "-t",
+    "8",
+    "-o",
+    "tree.nw",
+    "--v3-log",
+    "stages.tsv",
+    "--constraints",
+    "../../random.tsv"
+  ],
+  "exe_sha256": "751511e914d945a620f5a4ed7929d2ed5570419099340c58ed952019d3f7c3a3",
+  "input_sha256": "0da0ae63ee680ceae9458cea2a876d8e29f28de153949adcbed396b3e5766981",
+  "groups_sha256": "9ce8a25865028d8eead50a347353244d69419345c1e3e8c2271621d29bcac292",
+  "started": "2026-12-24T04:24:18+08:00",
+  "seconds": 34.08798489999026,
+  "finished": "2026-12-24T04:24:52+08:00",
+  "returncode": 0,
+  "tree_sha256": "a867517f9147f8508cd40fc97a89076a16d2c19242b5033da1bd08f57884b06d",
+  "log_sha256": "a25868aaf6de9be9766b3ba1b2210c32b3632d012677b43bba49185236f68acc",
+  "satisfied": {
+    "ref": [
+      "G1"
+    ],
+    "random": [
+      "G1",
+      "G2"
+    ]
+  },
+  "batches": 2,
+  "rounds": 2,
+  "shared_with_baseline": 24,
+  "archived_log_sha256": "b7dc091bac5b57cfc66880e720069b307caacfc122bc77aa5fa6d686a0d4b947"
+}

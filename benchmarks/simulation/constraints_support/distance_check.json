@@ -1,0 +1,38 @@
+{
+  "s0200_ne100000": {
+    "trees": 1000,
+    "truth_quartets": 416,
+    "gene_quartets": 416000,
+    "status": "PASS"
+  },
+  "s0200_ne300000": {
+    "trees": 1000,
+    "truth_quartets": 416,
+    "gene_quartets": 416000,
+    "status": "PASS"
+  },
+  "s0200_ne1000000": {
+    "trees": 1000,
+    "truth_quartets": 416,
+    "gene_quartets": 416000,
+    "status": "PASS"
+  },
+  "s1000_ne100000": {
+    "trees": 1000,
+    "truth_quartets": 416,
+    "gene_quartets": 416000,
+    "status": "PASS"
+  },
+  "s1000_ne300000": {
+    "trees": 1000,
+    "truth_quartets": 416,
+    "gene_quartets": 416000,
+    "status": "PASS"
+  },
+  "s1000_ne1000000": {
+    "trees": 1000,
+    "truth_quartets": 416,
+    "gene_quartets": 416000,
+    "status": "PASS"
+  }
+}

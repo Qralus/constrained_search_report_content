@@ -1,0 +1,18 @@
+{
+  "method": "ordinary",
+  "args": [
+    "benchmarks\\simulation\\native\\first8.exe",
+    "benchmarks\\paper_20261220\\data\\s1000_ne300000\\genetree.nw",
+    "benchmarks\\paper_20261220\\groups\\s1000_true.tsv",
+    "2",
+    "5000"
+  ],
+  "sha": "894fe8e0bf83b9677f9b9b18c165f9bf31c8ccbbe0f8e3a31027a70b58575d63",
+  "input_sha": "1b098579d2fe36d32fc4006490c67609aa4f053c124e19eb3bd040dc5533bd93",
+  "groups_sha": "2ad6a40ef7d86ca74ca1d74e4939d7dc6c665d6cc6a9aad1a42520ef675979c3",
+  "started": 1797960045.0729773,
+  "seconds": 2384.577731800033,
+  "hash": "378a466ef21633ef880c7fff3378e0cac3944a4d7b3e7caf0ae297fdce7099ab",
+  "score0": "24707684442722",
+  "score1": "24709094240432"
+}

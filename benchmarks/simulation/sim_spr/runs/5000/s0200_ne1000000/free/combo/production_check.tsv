@@ -1,0 +1,4 @@
+source	mode	stage	index	reference_F	probe_F	same_splits	same_order	same_scores_and_moves
+benchmarks\simulation\full\s0200_ne1000000\free	combo	pool_dp	0	27975673480	27975673480	1	1	1
+benchmarks\simulation\full\s0200_ne1000000\free	combo	nni	1	27975673480	27975673480	1	1	1
+benchmarks\simulation\full\s0200_ne1000000\free	combo	spr	1	27975673480	27975673480	1	1	1

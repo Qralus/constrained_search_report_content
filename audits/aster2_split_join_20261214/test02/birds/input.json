@@ -1,0 +1,12 @@
+{
+  "gene_tree_version": "sh_48_2000_v1",
+  "manifest": "gene_trees/sh_48_2000_v1/manifest.json",
+  "source_path": "gene_trees/sh_48_2000_v1/genetree.nw",
+  "source_sha256": "0da0ae63ee680ceae9458cea2a876d8e29f28de153949adcbed396b3e5766981",
+  "cap": 12,
+  "rounds": 8,
+  "mode": "4",
+  "seed": 20261214,
+  "input_path": "gene_trees/sh_48_2000_v1/genetree.nw",
+  "input_sha256": "0da0ae63ee680ceae9458cea2a876d8e29f28de153949adcbed396b3e5766981"
+}

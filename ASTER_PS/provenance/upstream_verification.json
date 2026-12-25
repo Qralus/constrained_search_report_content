@@ -1,0 +1,410 @@
+{
+  "schema_version": 2,
+  "profile": "ASTER-PS",
+  "checked_at_utc": "2026-12-22T13:54:59.760153+00:00",
+  "status": "passed",
+  "upstream_root": "aster2",
+  "project_root": "ASTER_PS",
+  "scope": "Every regular file under src, including line endings. Plugin header hashes are recorded separately.",
+  "allowed_wiring_files": [
+    "src/driver.cpp",
+    "src/nni_algorithm.hpp",
+    "src/optimization_algorithm.hpp",
+    "src/spr44.hpp"
+  ],
+  "required_new_src_headers": [
+    "src/spr_dp/plugin.hpp",
+    "src/spr_dp/scoring.hpp",
+    "src/spr_dp/selection.hpp",
+    "src/spr_dp/topology.hpp",
+    "src/v3_trace.hpp"
+  ],
+  "external_headers": [
+    {
+      "path": "constrained_search/adapter.hpp",
+      "required": true,
+      "bytes": 1236,
+      "sha256": "a9ecb1c1812d4ff3229e19f04dbbc57dc07393523df75ba0bb5cf21aec238e47"
+    },
+    {
+      "path": "constrained_search/cli.hpp",
+      "required": true,
+      "bytes": 1214,
+      "sha256": "ac3263bcb0f86c6738de0479f55217a79dc475e2fd03dbab6e936bcc908ba6d1"
+    },
+    {
+      "path": "constrained_search/constraints.hpp",
+      "required": true,
+      "bytes": 20848,
+      "sha256": "44748709e809cdfa7865570fad98114deb815a52fdd1519705f54aeabc8e583e"
+    },
+    {
+      "path": "constrained_search/placement_plugin.hpp",
+      "required": true,
+      "bytes": 7579,
+      "sha256": "1b8f4deff9a96ee8a5d9004e7e95f54f52f2e2e029d39faf33fb21bad8d3b37e"
+    },
+    {
+      "path": "constrained_search/search_hooks.hpp",
+      "required": true,
+      "bytes": 930,
+      "sha256": "d11ce7205c3379230a2921017f73a83284fba4314faf26c47f382dc22efc153f"
+    },
+    {
+      "path": "constrained_search/spr_mask.hpp",
+      "required": true,
+      "bytes": 3599,
+      "sha256": "b49ae625db980e4131cbdfab2f3d968b0edfd0862a79b140703e423318c7f557"
+    },
+    {
+      "path": "divide/affinity.hpp",
+      "required": true,
+      "bytes": 4566,
+      "sha256": "20003b8a411c6f28288b9816a039ec9ca0e39d8e8f5c5c7412b5fd72b7363203"
+    },
+    {
+      "path": "divide/join.hpp",
+      "required": true,
+      "bytes": 4392,
+      "sha256": "35aae685d9a9d450b5d52604fc2e53e15497339fb1981f36d0e0af400bb9efa6"
+    },
+    {
+      "path": "divide/nj.hpp",
+      "required": true,
+      "bytes": 2470,
+      "sha256": "037ef8cee5a63f10551674b4c50123ccf8dd871d8828751ef598bf25ec5f5a15"
+    },
+    {
+      "path": "divide/plan.hpp",
+      "required": true,
+      "bytes": 6503,
+      "sha256": "9f4bf864b075804ddcdd18aac1bd7757f73cff2190d4c91e77bb1af4d5502d67"
+    },
+    {
+      "path": "divide/plan_check.hpp",
+      "required": false,
+      "bytes": 1672,
+      "sha256": "c4b5a09fb8eac94c553a8f441a99ef44e5d5d51a71acaf3cb6dfc6e37ff2ac7b"
+    },
+    {
+      "path": "divide/plugin.hpp",
+      "required": true,
+      "bytes": 3893,
+      "sha256": "6be1334fd6a812f263bd039365e09d3ecdff3a2c70cfe308a74d249801b7c2f7"
+    },
+    {
+      "path": "divide/sites.hpp",
+      "required": true,
+      "bytes": 4069,
+      "sha256": "ae2a04275fb90da0eb14ca3509fbb0735ad1c362165df1927f1dd932c9eee106"
+    }
+  ],
+  "allowlist_note": "Inspect the patch for semantic changes. Only named additions are allowed. No upstream file may be deleted.",
+  "upstream_file_count": 27,
+  "project_file_count": 32,
+  "counts": {
+    "byte_identical": 23,
+    "allowed_wiring_modified": 4,
+    "new_plugin_header": 5
+  },
+  "violations": [],
+  "protected_files_byte_identical": true,
+  "protected_file_count": 23,
+  "project_src_manifest_sha256": "71d53ec4ca59a30c1a79e2e739395bade62a4a40c420ac83fcbdc3e13b2d6ac9",
+  "files": [
+    {
+      "path": "src/CppProperties.json",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "ad043b3f5ddccdde1d399122ce220f7790246af2ac291a7b7382cece9796d2d5",
+      "project_sha256": "ad043b3f5ddccdde1d399122ce220f7790246af2ac291a7b7382cece9796d2d5",
+      "upstream_bytes": 382,
+      "project_bytes": 382
+    },
+    {
+      "path": "src/algorithm.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "3ef967233c8513f97e5478e24682d5dc459341affe12e276e74f7a0417cced5a",
+      "project_sha256": "3ef967233c8513f97e5478e24682d5dc459341affe12e276e74f7a0417cced5a",
+      "upstream_bytes": 30,
+      "project_bytes": 30
+    },
+    {
+      "path": "src/alignment_utilities.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "14b0a14ba5377571d26284b37ba4b4b933ec7e331b5774ba954eab1dab098a5b",
+      "project_sha256": "14b0a14ba5377571d26284b37ba4b4b933ec7e331b5774ba954eab1dab098a5b",
+      "upstream_bytes": 8904,
+      "project_bytes": 8904
+    },
+    {
+      "path": "src/aster2.slnx",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "7e5a51934e682d679d5ffdbbfd5ef89fd53620b4a6d07980b1a356590f7310b8",
+      "project_sha256": "7e5a51934e682d679d5ffdbbfd5ef89fd53620b4a6d07980b1a356590f7310b8",
+      "upstream_bytes": 203,
+      "project_bytes": 203
+    },
+    {
+      "path": "src/aster2.vcxproj",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "e045aa6ef7701a8f8d0a5c3c064f7a16786033a9ddb3df4740c057019f82fd2c",
+      "project_sha256": "e045aa6ef7701a8f8d0a5c3c064f7a16786033a9ddb3df4740c057019f82fd2c",
+      "upstream_bytes": 7888,
+      "project_bytes": 7888
+    },
+    {
+      "path": "src/aster2.vcxproj.filters",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "bcdc6b51a9b42ddcd71621bcdae7ef1341b33e4e437593414d8728fa1a90aa03",
+      "project_sha256": "bcdc6b51a9b42ddcd71621bcdae7ef1341b33e4e437593414d8728fa1a90aa03",
+      "upstream_bytes": 3042,
+      "project_bytes": 3042
+    },
+    {
+      "path": "src/aster2.vcxproj.user",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "c06a75b13f855a94d46616796e024c52b499f8f92cf00ccb571ddbc6ff574676",
+      "project_sha256": "c06a75b13f855a94d46616796e024c52b499f8f92cf00ccb571ddbc6ff574676",
+      "upstream_bytes": 168,
+      "project_bytes": 168
+    },
+    {
+      "path": "src/astral.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "db7cd757d274c130738ce516baa2ba1c0281f3dfd31ebe15f22eb156e126780a",
+      "project_sha256": "db7cd757d274c130738ce516baa2ba1c0281f3dfd31ebe15f22eb156e126780a",
+      "upstream_bytes": 18261,
+      "project_bytes": 18261
+    },
+    {
+      "path": "src/branch_annotation.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "229d45610d9a069ada03d660444631c7d5f210ea3f915a0c9592ffb1ff9f7793",
+      "project_sha256": "229d45610d9a069ada03d660444631c7d5f210ea3f915a0c9592ffb1ff9f7793",
+      "upstream_bytes": 4280,
+      "project_bytes": 4280
+    },
+    {
+      "path": "src/caster-dist.cpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "f600560b64d3e7166b24b2d6218af843549936f7c460628ad1a3c9c3c6ad31ab",
+      "project_sha256": "f600560b64d3e7166b24b2d6218af843549936f7c460628ad1a3c9c3c6ad31ab",
+      "upstream_bytes": 3572,
+      "project_bytes": 3572
+    },
+    {
+      "path": "src/caster.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "5115c94af79718d90eead55698a81ec12acab68e2206f9e3f830ab979031df6f",
+      "project_sha256": "5115c94af79718d90eead55698a81ec12acab68e2206f9e3f830ab979031df6f",
+      "upstream_bytes": 22444,
+      "project_bytes": 22444
+    },
+    {
+      "path": "src/common.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "4372d5d5add4e0a07eaea82ab7bf3cf5f3e0b2d3933527816ef9f8ba55340606",
+      "project_sha256": "4372d5d5add4e0a07eaea82ab7bf3cf5f3e0b2d3933527816ef9f8ba55340606",
+      "upstream_bytes": 33049,
+      "project_bytes": 33049
+    },
+    {
+      "path": "src/constrained_dp_algorithm.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "9c05d1fe5d6612a32d67e6de1c623b0dee0632fb7048adf021414dcef05a3992",
+      "project_sha256": "9c05d1fe5d6612a32d67e6de1c623b0dee0632fb7048adf021414dcef05a3992",
+      "upstream_bytes": 5506,
+      "project_bytes": 5506
+    },
+    {
+      "path": "src/documentation.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "a829d43208024136b5e72eefbbd976c22dde707338ff7eb8c6b20955be089d94",
+      "project_sha256": "a829d43208024136b5e72eefbbd976c22dde707338ff7eb8c6b20955be089d94",
+      "upstream_bytes": 4298,
+      "project_bytes": 4298
+    },
+    {
+      "path": "src/driver.cpp",
+      "status": "allowed_wiring_modified",
+      "wiring_allowlisted": true,
+      "upstream_sha256": "70883432fe4bf72c225cb872ac0c1a4686008dd8e99bce80614d66b4e0ba7728",
+      "project_sha256": "4a7ca8599410f3a98eb387f9f925f45e5f50b816875cc8c198c02e162789fb36",
+      "upstream_bytes": 6273,
+      "project_bytes": 6738
+    },
+    {
+      "path": "src/driver.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "44d45e21a2dcdc6a03190e0ba4cc653ee39773e005124f451cc50f3bf1cf84ac",
+      "project_sha256": "44d45e21a2dcdc6a03190e0ba4cc653ee39773e005124f451cc50f3bf1cf84ac",
+      "upstream_bytes": 1736,
+      "project_bytes": 1736
+    },
+    {
+      "path": "src/newick.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "b5197216da51ef086cc27b23ec15c7f81a62482670e3251af0783236ba47c165",
+      "project_sha256": "b5197216da51ef086cc27b23ec15c7f81a62482670e3251af0783236ba47c165",
+      "upstream_bytes": 7362,
+      "project_bytes": 7362
+    },
+    {
+      "path": "src/nni_algorithm.hpp",
+      "status": "allowed_wiring_modified",
+      "wiring_allowlisted": true,
+      "upstream_sha256": "3d9c92fa039c3b147215e763374c18c99425731f6d3fb55dd6fbeca0b6b35ae7",
+      "project_sha256": "c3dadaebc3e8da17724b3742d4d962a471577131655726193f974ca7016ae2aa",
+      "upstream_bytes": 13779,
+      "project_bytes": 14199
+    },
+    {
+      "path": "src/optimization_algorithm.hpp",
+      "status": "allowed_wiring_modified",
+      "wiring_allowlisted": true,
+      "upstream_sha256": "0084a15172b9a2afcfaa311331b047e9577f02f58b3b497cf268e8b4207b0159",
+      "project_sha256": "b2bd8d5103453b7084c5c7a93e8299be721f2086494fdac7a2cc02f1e6863872",
+      "upstream_bytes": 33371,
+      "project_bytes": 34095
+    },
+    {
+      "path": "src/placement_algorithm.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "0db208377f7d3d5e9a519da8afb5d75ab077af004c37c4e354afbcf9979bfc40",
+      "project_sha256": "0db208377f7d3d5e9a519da8afb5d75ab077af004c37c4e354afbcf9979bfc40",
+      "upstream_bytes": 8792,
+      "project_bytes": 8792
+    },
+    {
+      "path": "src/quadripartition_support.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "de13b26ffc8c8b9873cf605fcdfa9402105e90ba5fdaf0dd8ac79b1e126bd415",
+      "project_sha256": "de13b26ffc8c8b9873cf605fcdfa9402105e90ba5fdaf0dd8ac79b1e126bd415",
+      "upstream_bytes": 14794,
+      "project_bytes": 14794
+    },
+    {
+      "path": "src/quadripartition_support_spr44.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "6d24359c7334121d016fa226b49d8fdf02f4123619fe688fef5416aa38de9d18",
+      "project_sha256": "6d24359c7334121d016fa226b49d8fdf02f4123619fe688fef5416aa38de9d18",
+      "upstream_bytes": 10076,
+      "project_bytes": 10076
+    },
+    {
+      "path": "src/sister.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "41c15f9d33813a8093f88b2bdd8b3ca86ea94f32cb326e914a13b87bac7898de",
+      "project_sha256": "41c15f9d33813a8093f88b2bdd8b3ca86ea94f32cb326e914a13b87bac7898de",
+      "upstream_bytes": 8742,
+      "project_bytes": 8742
+    },
+    {
+      "path": "src/spr44.hpp",
+      "status": "allowed_wiring_modified",
+      "wiring_allowlisted": true,
+      "upstream_sha256": "12d850334e29f82482e7279ac97c3acb2861848c37ebf57c1a09a9c4467cb57a",
+      "project_sha256": "ae5eaa8f9925cf3ca46f55a98bc9d3b0088b15f9df1ddd0376ac405efe5757e7",
+      "upstream_bytes": 24631,
+      "project_bytes": 24883
+    },
+    {
+      "path": "src/spr_dp/plugin.hpp",
+      "status": "new_plugin_header",
+      "wiring_allowlisted": false,
+      "upstream_sha256": null,
+      "project_sha256": "2b6a054260f46ab07df49c2a678c7f5e87940bf26ca1b06ac25a052300016c4c",
+      "upstream_bytes": null,
+      "project_bytes": 3153
+    },
+    {
+      "path": "src/spr_dp/scoring.hpp",
+      "status": "new_plugin_header",
+      "wiring_allowlisted": false,
+      "upstream_sha256": null,
+      "project_sha256": "9436ba6fff867df71727a1f4d1a640afda10b3ad47437558c48da21e13bdbbd8",
+      "upstream_bytes": null,
+      "project_bytes": 9831
+    },
+    {
+      "path": "src/spr_dp/selection.hpp",
+      "status": "new_plugin_header",
+      "wiring_allowlisted": false,
+      "upstream_sha256": null,
+      "project_sha256": "75f52c84b8afd2ba2b0e8b1e913fc9a796fed2620a759d5bc0357fc97052be47",
+      "upstream_bytes": null,
+      "project_bytes": 10178
+    },
+    {
+      "path": "src/spr_dp/topology.hpp",
+      "status": "new_plugin_header",
+      "wiring_allowlisted": false,
+      "upstream_sha256": null,
+      "project_sha256": "19dc4cb38367bc8ca8891896987bc2736d971de1df053369cce3a74bea1e5383",
+      "upstream_bytes": null,
+      "project_bytes": 14619
+    },
+    {
+      "path": "src/std_include.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "3cc1f3bfe4e2b04813551c6c2a6157f1527f8c084e62f6fe82368649704b652b",
+      "project_sha256": "3cc1f3bfe4e2b04813551c6c2a6157f1527f8c084e62f6fe82368649704b652b",
+      "upstream_bytes": 623,
+      "project_bytes": 623
+    },
+    {
+      "path": "src/stepwise_colorable.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "a9775e2ffb4c0a38e0e07f42a679d7eca4b885a601123c5476bb5364918ce396",
+      "project_sha256": "a9775e2ffb4c0a38e0e07f42a679d7eca4b885a601123c5476bb5364918ce396",
+      "upstream_bytes": 2761,
+      "project_bytes": 2761
+    },
+    {
+      "path": "src/threadpool.hpp",
+      "status": "byte_identical",
+      "wiring_allowlisted": false,
+      "upstream_sha256": "a5500b227916af6786a5e73db043e021f9a7a3bf0607b1e199439da7c5db1a8f",
+      "project_sha256": "a5500b227916af6786a5e73db043e021f9a7a3bf0607b1e199439da7c5db1a8f",
+      "upstream_bytes": 4875,
+      "project_bytes": 4875
+    },
+    {
+      "path": "src/v3_trace.hpp",
+      "status": "new_plugin_header",
+      "wiring_allowlisted": false,
+      "upstream_sha256": null,
+      "project_sha256": "5f2eb5aafbcf7c2abc1fb3bea4a2134d2be2550f05444a2e8e25349b456b039e",
+      "upstream_bytes": null,
+      "project_bytes": 1994
+    }
+  ],
+  "patch_path": "ASTER_PS/provenance/upstream_wiring.patch",
+  "patch_sha256": "aa53051cae47a0da9be9b5f5746931a6e47c49090f34b7e208c5c2aa25ec8393",
+  "constraints_only_patch_sha256": "ab99f790983a40a8bb3e9b3943815eab8171fe80d90c7a8b068f98d22c57e70d",
+  "verification_tool_sha256": "1ef84beb236c69c634aac34d9c833f913ea68740a851e04c5d9a4056c7472f17",
+  "path_base": "Package root",
+  "record_scope": "Historical experimental checksums and timestamps. The software label and three path fields use package names. For checksums of the translated, renamed sources and their patch, use package_verification.json."
+}

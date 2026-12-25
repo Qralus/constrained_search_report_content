@@ -1,0 +1,28 @@
+{
+  "n_taxa": 200,
+  "n_gene_trees": 1000,
+  "Ne": 300000,
+  "seed": 20262300,
+  "model": "single-copy ILS only",
+  "species_tree": "species_tree.nw",
+  "gene_trees": "genetree.nw",
+  "gene_branch_length_unit": "expected substitutions per site",
+  "species_branch_length_unit": "generations",
+  "simulator": "SimPhy 1.0.2 official simphy_lnx32 under v86 0.5.494",
+  "command": "/bin/simphy -rs 1 -rl f:1000 -rg 1 -sl f:200 -si f:1 -sb f:0.00001 -sd f:0 -sg f:1 -sp f:300000 -su f:0.00000001 -lb f:0 -ld f:0 -lt f:0 -lg f:0 -cs 20262300 -ot 0 -oc 1 -od 0 -om 0 -op 1 -v 1 -o s0200_ne300000",
+  "simphy_sha256": "7a7341e204983744656c862b91b16744b94ec6ffbb2183c168f29aedbdb43527",
+  "assets_sha256": {
+    "v86.tgz": "dca62ce13eed80cb3733251103c3770d3ef6e778bdff73cde429b885efef95d4",
+    "vmlinuz": "918efcf47ce0763d40842855cb617ba3842901933fd313c0428de4f1e5f0f33b",
+    "seabios.bin": "73e3f359102e3a9982c35fce98eb7cd08f18303ac7f1ba6ebfbe6cdc1c244d98",
+    "vgabios.bin": "a4bc0d80cc3ca028c73dafa8fee396b8d054ce87ebd8abfbd31b06b437607880",
+    "libc.deb": "76b12e06be66ec3fc2c1791d7d8cf34c2b828ed210e3913feeeb8edc9688f820",
+    "busy.deb": "725ef9e6fbac4ab79b353165b05005e8c140d6e42177ebbc202ff1e13ded8b7c"
+  },
+  "raw_archive": "../s0200_ne300000.tar.gz",
+  "raw_archive_sha256": "b23d02e711238c75fd6e12cac503ccd74d37952d9ae7fda740129c0e4f256039",
+  "sha256": {
+    "species_tree.nw": "02cfd17b489a9df91e7d0ef1a1b16e6fb755b8520f3bb303c9bba0a052c6726e",
+    "genetree.nw": "c2ab4f907a04a646814c76052e4857b552a9edd9c9fbdc5407dadeaa853dbc8d"
+  }
+}

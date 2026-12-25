@@ -1,0 +1,36 @@
+{
+  "source_files": {
+    "genes": "genetree.nw",
+    "truth": "species_tree.nw"
+  },
+  "sha256": {
+    "genetree.nw": "974f8f191160f941c5faeac961f1504335c76e10b79eee72cc19e477c66ab049",
+    "species_tree.nw": "b5c26e03abe3e2028e904fe69cf8f45bf6546305824f49c28f8481d15b6858be"
+  },
+  "model": "Unweighted ASTRAL mode 4",
+  "scorer": "aster2/src/astral.hpp DriverHelper::read and optimization_algorithm::DefaultProcedureAttributes<Color>::Placement::scoreTree() with StepwiseColorDefaultAttributes<long long,false,false>",
+  "scorer_source_sha256": {
+    "astral.hpp": "db7cd757d274c130738ce516baa2ba1c0281f3dfd31ebe15f22eb156e126780a",
+    "optimization_algorithm.hpp": "0084a15172b9a2afcfaa311331b047e9577f02f58b3b497cf268e8b4207b0159",
+    "placement_algorithm.hpp": "0db208377f7d3d5e9a519da8afb5d75ab077af004c37c4e354afbcf9979bfc40",
+    "newick.hpp": "b5197216da51ef086cc27b23ec15c7f81a62482670e3251af0783236ba47c165"
+  },
+  "independent_scorer": "benchmarks/tools/verify_unweighted.py",
+  "independent_scorer_sha256": "84a5e24316e3d5fed828bbf6c823b3687c93cbf3d894f50ca4b6058f9264b153",
+  "score_scope": "Given simulated species topology; zero search steps",
+  "raw_score": 191329016,
+  "independent_score": 191329016,
+  "denominator": 389160000,
+  "normalized_score": 0.49164615068352346,
+  "taxoncheck": {
+    "passed": true,
+    "taxa": 48,
+    "gene_trees": 2000,
+    "all_taxon_sets_equal": true,
+    "duplicate_leaf_names": false,
+    "all_trees_binary": true
+  },
+  "result": "verified",
+  "same_truth_unrooted_topology_as_ne10000": true,
+  "same_truth_bytes_as_ne10000": true
+}

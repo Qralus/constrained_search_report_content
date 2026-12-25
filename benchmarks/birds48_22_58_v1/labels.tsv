@@ -1,0 +1,193 @@
+panel	arm	species	pattern	constrained	group	side	clockwise_index
+A	original	OPHHO	none	0			1
+A	original	EURHE	none	0			2
+A	original	PHALE	none	0			3
+A	original	FULGL	none	0			4
+A	original	APTFO	none	0			5
+A	original	PYGAD	none	0			6
+A	original	PHACA	none	0			7
+A	original	PELCR	none	0			8
+A	original	EGRGA	none	0			9
+A	original	NIPNI	none	0			10
+A	original	GAVST	none	0			11
+A	original	ANAPL	none	0			12
+A	original	MELGA	none	0			13
+A	original	GALGA	none	0			14
+A	original	TINMA	none	0			15
+A	original	STRCA	none	0			16
+A	original	PTEGU	none	0			17
+A	original	MESUN	none	0			18
+A	original	PODCR	none	0			19
+A	original	PHORU	none	0			20
+A	original	COLLI	none	0			21
+A	original	CUCCA	none	0			22
+A	original	CHLUN	none	0			23
+A	original	TAUER	none	0			24
+A	original	CAPCA	none	0			25
+A	original	CHAPE	none	0			26
+A	original	CALAN	none	0			27
+A	original	CARCR	none	0			28
+A	original	FALPE	none	0			29
+A	original	TAEGU	none	0			30
+A	original	GEOFO	none	0			31
+A	original	CORBR	none	0			32
+A	original	MANVI	none	0			33
+A	original	ACACH	none	0			34
+A	original	NESNO	none	0			35
+A	original	MELUN	none	0			36
+A	original	LEPDI	none	0			37
+A	original	BUCRH	none	0			38
+A	original	PICPU	none	0			39
+A	original	MERNU	none	0			40
+A	original	APAVI	none	0			41
+A	original	COLST	none	0			42
+A	original	TYTAL	none	0			43
+A	original	HALLE	none	0			44
+A	original	HALAL	none	0			45
+A	original	CATAU	none	0			46
+A	original	CHAVO	none	0			47
+A	original	BALRE	none	0			48
+B	free	OPHHO	none	0			1
+B	free	EURHE	none	0			2
+B	free	PHALE	none	0			3
+B	free	FULGL	none	0			4
+B	free	APTFO	none	0			5
+B	free	PYGAD	none	0			6
+B	free	PHACA	none	0			7
+B	free	PELCR	none	0			8
+B	free	EGRGA	none	0			9
+B	free	NIPNI	none	0			10
+B	free	GAVST	none	0			11
+B	free	ANAPL	none	0			12
+B	free	MELGA	none	0			13
+B	free	GALGA	none	0			14
+B	free	TINMA	none	0			15
+B	free	STRCA	none	0			16
+B	free	PTEGU	none	0			17
+B	free	MESUN	none	0			18
+B	free	PODCR	none	0			19
+B	free	PHORU	none	0			20
+B	free	COLLI	none	0			21
+B	free	CUCCA	none	0			22
+B	free	CHLUN	none	0			23
+B	free	TAUER	none	0			24
+B	free	CAPCA	none	0			25
+B	free	CHAPE	none	0			26
+B	free	CALAN	none	0			27
+B	free	CARCR	none	0			28
+B	free	FALPE	none	0			29
+B	free	TAEGU	none	0			30
+B	free	GEOFO	none	0			31
+B	free	CORBR	none	0			32
+B	free	MANVI	none	0			33
+B	free	ACACH	none	0			34
+B	free	NESNO	none	0			35
+B	free	MELUN	none	0			36
+B	free	LEPDI	none	0			37
+B	free	BUCRH	none	0			38
+B	free	PICPU	none	0			39
+B	free	MERNU	none	0			40
+B	free	APAVI	none	0			41
+B	free	COLST	none	0			42
+B	free	TYTAL	none	0			43
+B	free	HALLE	none	0			44
+B	free	HALAL	none	0			45
+B	free	CATAU	none	0			46
+B	free	CHAVO	none	0			47
+B	free	BALRE	none	0			48
+C	ref	OPHHO	ref	1			1
+C	ref	EURHE	ref	1			2
+C	ref	PHALE	ref	1	G2	B	3
+C	ref	FULGL	ref	1			4
+C	ref	APTFO	ref	1			5
+C	ref	PYGAD	ref	1			6
+C	ref	PHACA	ref	1			7
+C	ref	PELCR	ref	1	G2	B	8
+C	ref	EGRGA	ref	1			9
+C	ref	NIPNI	ref	1			10
+C	ref	GAVST	ref	1	G2	B	11
+C	ref	ANAPL	ref	1			12
+C	ref	MELGA	ref	1	G2	B	13
+C	ref	GALGA	ref	1			14
+C	ref	TINMA	ref	1	G2	B	15
+C	ref	STRCA	ref	1			16
+C	ref	PTEGU	ref	1	G2	B	17
+C	ref	MESUN	ref	1			18
+C	ref	PODCR	ref	1	G2	B	19
+C	ref	PHORU	ref	1			20
+C	ref	COLLI	ref	1			21
+C	ref	CUCCA	ref	1	G1	B	22
+C	ref	CHLUN	ref	1			23
+C	ref	TAUER	ref	1	G2	B	24
+C	ref	CAPCA	ref	1			25
+C	ref	CHAPE	ref	1	G1	B	26
+C	ref	CALAN	ref	1			27
+C	ref	CARCR	ref	1			28
+C	ref	FALPE	ref	1	G2	A	29
+C	ref	TAEGU	ref	1	G2	A	30
+C	ref	GEOFO	ref	1			31
+C	ref	CORBR	ref	1	G2	A	32
+C	ref	MANVI	ref	1			33
+C	ref	ACACH	ref	1	G2	A	34
+C	ref	NESNO	ref	1			35
+C	ref	MELUN	ref	1			36
+C	ref	LEPDI	ref	1	G2	A	37
+C	ref	BUCRH	ref	1	G1	A	38
+C	ref	PICPU	ref	1			39
+C	ref	MERNU	ref	1			40
+C	ref	APAVI	ref	1			41
+C	ref	COLST	ref	1			42
+C	ref	TYTAL	ref	1			43
+C	ref	HALLE	ref	1	G1	A	44
+C	ref	HALAL	ref	1			45
+C	ref	CATAU	ref	1			46
+C	ref	CHAVO	ref	1			47
+C	ref	BALRE	ref	1			48
+D	random	FULGL	random	1			1
+D	random	APTFO	random	1			2
+D	random	PYGAD	random	1			3
+D	random	PHACA	random	1			4
+D	random	PELCR	random	1	G2	B	5
+D	random	EGRGA	random	1			6
+D	random	NIPNI	random	1			7
+D	random	CHAVO	random	1			8
+D	random	BALRE	random	1			9
+D	random	OPHHO	random	1			10
+D	random	CAPCA	random	1			11
+D	random	CHAPE	random	1	G1	B	12
+D	random	CALAN	random	1			13
+D	random	CUCCA	random	1	G1	B	14
+D	random	CHLUN	random	1			15
+D	random	TAUER	random	1	G2	B	16
+D	random	ANAPL	random	1			17
+D	random	MELGA	random	1	G2	B	18
+D	random	GALGA	random	1			19
+D	random	STRCA	random	1			20
+D	random	PTEGU	random	1	G2	B	21
+D	random	MESUN	random	1			22
+D	random	COLLI	random	1			23
+D	random	PHORU	random	1			24
+D	random	GAVST	random	1	G2	A	25
+D	random	TINMA	random	1	G2	A	26
+D	random	PODCR	random	1	G2	A	27
+D	random	FALPE	random	1	G2	A	28
+D	random	TAEGU	random	1	G2	A	29
+D	random	CARCR	random	1			30
+D	random	GEOFO	random	1			31
+D	random	CORBR	random	1	G2	B	32
+D	random	MANVI	random	1			33
+D	random	ACACH	random	1	G2	B	34
+D	random	NESNO	random	1			35
+D	random	MELUN	random	1			36
+D	random	LEPDI	random	1	G2	B	37
+D	random	BUCRH	random	1	G1	A	38
+D	random	PICPU	random	1			39
+D	random	MERNU	random	1			40
+D	random	APAVI	random	1			41
+D	random	COLST	random	1			42
+D	random	TYTAL	random	1			43
+D	random	HALLE	random	1	G1	A	44
+D	random	HALAL	random	1			45
+D	random	CATAU	random	1			46
+D	random	EURHE	random	1			47
+D	random	PHALE	random	1	G2	B	48

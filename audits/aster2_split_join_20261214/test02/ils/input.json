@@ -1,0 +1,14 @@
+{
+  "gene_tree_version": "simphy_48_2000_ils_ne500000_v1",
+  "manifest": "gene_trees/simphy_48_2000_ils_ne500000_v1/manifest.json",
+  "truth": "gene_trees/simphy_48_2000_ils_ne500000_v1/species_tree.nw",
+  "truth_sha256": "b5c26e03abe3e2028e904fe69cf8f45bf6546305824f49c28f8481d15b6858be",
+  "source_path": "gene_trees/simphy_48_2000_ils_ne500000_v1/genetree.nw",
+  "source_sha256": "974f8f191160f941c5faeac961f1504335c76e10b79eee72cc19e477c66ab049",
+  "cap": 12,
+  "rounds": 8,
+  "mode": "4",
+  "seed": 20261214,
+  "input_path": "gene_trees/simphy_48_2000_ils_ne500000_v1/genetree.nw",
+  "input_sha256": "974f8f191160f941c5faeac961f1504335c76e10b79eee72cc19e477c66ab049"
+}

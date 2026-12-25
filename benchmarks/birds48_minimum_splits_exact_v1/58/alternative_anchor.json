@@ -1,0 +1,18 @@
+{
+  "case": "58",
+  "n_blocks": 20,
+  "required_replacements": 17,
+  "retained": 28,
+  "anchor_block": 19,
+  "allowed_oriented_clusters": 27455,
+  "reachable_clusters": 27455,
+  "transitions": 4104152,
+  "feasible_trees": 65636668467995625,
+  "optimal_trees": 1,
+  "variable_quartets": 139425,
+  "constant_F": 82537296,
+  "DP_doubled": 266725326,
+  "F": 215899959,
+  "Q_pct": 55.47845590502621,
+  "seconds": 6.407
+}

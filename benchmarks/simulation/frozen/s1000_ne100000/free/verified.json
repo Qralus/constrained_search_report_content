@@ -1,0 +1,23 @@
+{
+  "dataset": "s1000_ne100000",
+  "arm": "free",
+  "F8": 32519401310172,
+  "F9": 32519401310172,
+  "delta": 0,
+  "pool_sha256": "9b38c8b7d3ce23ad8e99b5534d7670dcf9ff426a5c40ed93513ef667fa32a659",
+  "weights_sha256": "5b962e41b3a0bbe2696f614700d5219d0f7b0d13c553d87c1aae3bb6d51d5fb6",
+  "exe": "c07836f3f0edbe74c689e24dace0de2fcf6126580cf35b7dbd1b87344c35dd26",
+  "subsample_min": 5000,
+  "F8_shared": 971,
+  "F9_shared": 971,
+  "dp_splits_differ": 0,
+  "D_sha256": "d0a0f4a48b648211050669e886f7182eb1c7f16bd1acd44d29c40f2dd9490102",
+  "seconds": 1.1378087000921369,
+  "args": [
+    "ASTER_PS\\bin\\replay.exe",
+    "benchmarks\\paper_20261220\\data\\s1000_ne100000\\genetree.nw",
+    "-",
+    "benchmarks\\simulation\\runs\\s1000_ne100000\\free\\pool9"
+  ],
+  "exact_weight_check": true
+}

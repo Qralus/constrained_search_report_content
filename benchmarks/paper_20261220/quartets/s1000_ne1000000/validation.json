@@ -1,0 +1,34 @@
+{
+  "name": "s1000_ne1000000",
+  "n": 1000,
+  "Ne": 1000000,
+  "seed": 20263100,
+  "genes": 1000,
+  "truth_id": "T-dd3c206e7359d24f",
+  "F": 18101608684393,
+  "C_n_4": 41417124750,
+  "denominator": 41417124750000,
+  "Q": "0.437056140271857",
+  "Q_pct": "43.705614027186",
+  "input_sha256": {
+    "genetree.nw": "19c8eb11b533379238f5d9397e7217b84951bce7c83799310c02a22564527874",
+    "species_tree.nw": "6d8af2988eeb47e5fd6ea96bf3ea6b554ee7319e3af98648bb4ee675cd55628f"
+  },
+  "ordered_truth_sha256": "2a03f40441528c894de11a2c6728a5ae48fc85d941b3eec8409f8b3baf5f8d82",
+  "verified_complete_binary_genes": 1000,
+  "truth_splits": 997,
+  "mean_unrooted_rf": 1886.96,
+  "self": 41417124750,
+  "independent_gene_1": 19749823926,
+  "native_gene_1": 19749823926,
+  "genes_1_to_500": 9053947305468,
+  "genes_501_to_1000": 9047661378925,
+  "native_outputs_same_topology": true,
+  "evidence_sha256": {
+    "all.tsv": "4e502c262521fccf031a6922a7278779c65b510ba4a16fbd2d709d6b8cf613cb",
+    "first.tsv": "a06ec257a54633346153dfe07707247ba34a034dfe675bcd15be79f1bc6ffa26",
+    "first_half.tsv": "6d2edaeca846a74679ef162fb690ad6947d1a56c4c5d560aaf4ec6a7627ba4f1",
+    "second_half.tsv": "145ba7f4ce6d42e9233b3196e210d77c19aed16296d891dbae4dd6e58086a0ca",
+    "self.tsv": "bb8eb41dbb8b1d168901de6ffc9eda9d3aef8d31fc1654d6a426fd786966894d"
+  }
+}

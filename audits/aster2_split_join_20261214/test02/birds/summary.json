@@ -1,0 +1,83 @@
+{
+  "n": 48,
+  "elements": 2000,
+  "plan": "((9,10),((5,8),(8,8)))",
+  "pair_s": 0.0442614,
+  "nj_cut_s": 0.0001504,
+  "rp": {
+    "total_s": 42.1945397,
+    "median_s": 5.294945500000001,
+    "raw": {
+      "median": 245486787.0,
+      "best": 245636360.0,
+      "unique": 7
+    },
+    "nni": {
+      "median": 245636360.0,
+      "best": 245636360.0,
+      "unique": 1
+    }
+  },
+  "split": {
+    "total_s": 11.924860800000001,
+    "median_s": 1.48596955,
+    "raw": {
+      "median": 245586988.0,
+      "best": 245636360.0,
+      "unique": 4
+    },
+    "nni": {
+      "median": 245636360.0,
+      "best": 245636360.0,
+      "unique": 1
+    }
+  },
+  "nj": {
+    "raw": {
+      "median": 245503496.0,
+      "best": 245503496.0,
+      "unique": 1
+    },
+    "nni": {
+      "median": 245566156.0,
+      "best": 245566156.0,
+      "unique": 1
+    }
+  },
+  "speed_ratio": 3.5383674835013585,
+  "break_even_median": 0.011659774328582987,
+  "top_cut": {
+    "sizes": [
+      19,
+      29
+    ],
+    "in_truth": null,
+    "remaining_after_nni": 8
+  },
+  "raw_paired": {
+    "wins": 5,
+    "ties": 0,
+    "losses": 3,
+    "median_delta": 115347.5
+  },
+  "nni_paired": {
+    "wins": 0,
+    "ties": 8,
+    "losses": 0,
+    "median_delta": 0.0
+  },
+  "dp": {
+    "baseline": {
+      "score": 245636360.0,
+      "rf": null
+    },
+    "split": {
+      "score": 245636360.0,
+      "rf": null
+    },
+    "combined": {
+      "score": 245636360.0,
+      "rf": null
+    }
+  }
+}

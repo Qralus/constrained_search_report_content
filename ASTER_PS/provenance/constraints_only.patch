@@ -1,0 +1,280 @@
+--- a/src/driver.cpp
++++ b/src/driver.cpp
+@@ -1,4 +1,6 @@
+ #include "optimization_algorithm.hpp"
++#include "../constrained_search/adapter.hpp"
++#include "../constrained_search/cli.hpp"
+ #include "driver.hpp"
+ #include "newick.hpp"
+ 
+@@ -32,7 +34,7 @@
+ 	"2026-10-15", "Chao Zhang", "Adding guide tree support", "minor",
+ 	"2026-10-29", "Chao Zhang", "Supporting annotations", "patch");
+ 
+-int main(int argc, char* argv[]) {
++int main(int argc, char* argv[]) try {
+ 	static_assert(driver::DRIVER<my_tool::Driver>);
+ 
+ 	using std::string;
+@@ -66,6 +68,7 @@
+ 	ARG.addArgument('\0', "no-two-step", "flag", "Never use two-step placement algorithm", 1, true);
+ 	ARG.addArgument('\0', "subsample-min", "integer", "Minimum #Elements in each division when using subsample procedure", 1, true, true, "5000");
+ 
++	constrained_search::addArguments();
+ 	Driver::addArguments();
+ 
+ 	ARG.parse(argc, argv);
+@@ -80,6 +83,7 @@
+ 
+ 	std::visit([&start]<typename StepwiseColorSharedConstData>(StepwiseColorSharedConstData const& stepwiseColorSharedConstData){
+ 		size_t nTaxa = common::taxonName2ID.nTaxa();
++		constrained_search::configure(nTaxa);
+ 		size_t nThreads = ARG.get<size_t>("thread");
+ 		size_t nRounds = ARG.get<size_t>("initial-round");
+ 		size_t nSubsequent = ARG.get<size_t>("subsequent-round");
+@@ -98,11 +102,12 @@
+ 
+ 		using Color = typename StepwiseColorSharedConstData::ParentClass;
+ 
+-		using Alg = optimization_algorithm::Procedure<optimization_algorithm::DefaultProcedureAttributes<Color> >;
++		using Alg = optimization_algorithm::Procedure<constrained_search::Attributes<Color> >;
+ 
+ 		ARG.log() << "Optimiziation algorithm starts..." << endl;
+ 		common::AnnotatedBinaryTree tree = Alg::heuristSearch(stepwiseColorSharedConstData, nTaxa, nRounds, nSubsequent, nThreads, 0, Alg::defaultProcedure, guides);
+ 
++		constrained_search::validateOutput(tree);
+ 		tree.displaySimpleNewick(ARG.log() << "Final tree: ") << endl;
+ 
+ 		ARG.log() << "Time after optimization: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
+@@ -112,6 +117,7 @@
+ 
+ 		ARG.log() << "Time after support annotation: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
+ 
++		constrained_search::validateOutput(tree);
+ 		if (ARG.has("output")) {
+ 			std::ofstream fout(ARG.get<string>("output"));
+ 			tree.displaySimpleNewick<double, double>(fout, supportKey, lengthKey);
+@@ -123,4 +129,7 @@
+ 		}
+ 	}, Driver::getStepwiseColorSharedConstData());
+ 	return 0;
++} catch (std::exception const& error) {
++	std::cerr << "[constrained_search] " << error.what() << std::endl;
++	return 2;
+ }
+\ No newline at end of file
+--- a/src/nni_algorithm.hpp
++++ b/src/nni_algorithm.hpp
+@@ -4,6 +4,7 @@
+ #include "common.hpp"
+ #include "stepwise_colorable.hpp"
+ #include "threadpool.hpp"
++#include "../constrained_search/constraints.hpp"
+ 
+ namespace nni_algorithm {
+ 
+@@ -88,6 +89,7 @@
+ 	thread_pool::Instruction<array<score_t, 3> > instr;
+ 	std::queue<array<score_t, 3> > results;
+ 	std::unordered_map<Tree::Node*, size_t> leafId;
++	constrained_search::NNIContext constraintContext;
+ 
+ 	void setColor(vector<size_t> const& leaves, size_t iColor) noexcept {
+ 		Color& localStepwiseColor = stepwiseColor;
+@@ -217,25 +219,27 @@
+ 
+ 		score_t maxDelta = ZERO;
+ 		Tree::Node* newOutgroup = nullptr;
+-		if (oa > ab + maxDelta + EPSILON) {
++		if (oa > ab + maxDelta + EPSILON && constraintContext.allow(lc->leftChild())) {
+ 			maxDelta = oa - ab;
+ 			newOutgroup = lc->leftChild();
+ 		}
+-		if (ob > ab + maxDelta + EPSILON) {
++		if (ob > ab + maxDelta + EPSILON && constraintContext.allow(lc->rightChild())) {
+ 			maxDelta = ob - ab;
+ 			newOutgroup = lc->rightChild();
+ 		}
+-		if (oc > cd + maxDelta + EPSILON) {
++		if (oc > cd + maxDelta + EPSILON && constraintContext.allow(rc->leftChild())) {
+ 			maxDelta = oc - cd;
+ 			newOutgroup = rc->leftChild();
+ 		}
+-		if (od > cd + maxDelta + EPSILON) {
++		if (od > cd + maxDelta + EPSILON && constraintContext.allow(rc->rightChild())) {
+ 			maxDelta = od - cd;
+ 			newOutgroup = rc->rightChild();
+ 		}
+ 
+ 		if (newOutgroup) {
++			constraintContext.before(newOutgroup);
+ 			newOutgroup->nni();
++			constraintContext.after(newOutgroup);
+ 			Tree::Node* newSubtreeRoot = newOutgroup->parent();
+ 			node->makeLeftHeavyByLeafCount();
+ 			clearSetColor(leaves(newOutgroup), 2, 0); // a:2 b:2 c:2 d:2 -> a:0 b:2 c:2 d:2 or alike
+@@ -278,6 +282,7 @@
+ 	}
+ 
+ 	template<bool NNI> void colorTree(void annotator(Tree::Node*, score_t, score_t, score_t), score_t EPSILON = ZERO) noexcept {
++		if constexpr (NNI) constraintContext.prepare(tree);
+ 		if constexpr (stepwise_colorable::SET_QUADRIPARTITION_MODE<Color>) stepwiseColor.setQuadripartitionMode(true);
+ 		
+ 		vector<size_t> leaves;
+--- a/src/optimization_algorithm.hpp
++++ b/src/optimization_algorithm.hpp
+@@ -5,6 +5,7 @@
+ #include "nni_algorithm.hpp"
+ #include "constrained_dp_algorithm.hpp"
+ #include "spr44.hpp"
++#include "../constrained_search/placement_plugin.hpp"
+ 
+ namespace optimization_algorithm {
+ 
+@@ -24,6 +25,8 @@
+ 	RecursivePlacement(int verbose = LogInfo::DEFAULT_VERBOSE) : LogInfo(verbose){}
+ 
+ 	common::AnnotatedBinaryTree& operator()(typename PlacementAlgorithm::Color& color, typename PlacementAlgorithm::ThreadPool& threadPool, common::AnnotatedBinaryTree& tree, std::ranges::range auto const& taxa) {
++		if (constrained_search::config.active())
++			return constrained_search::checkpointPlacement<PlacementAlgorithm>(color, threadPool, tree, taxa, verbose);
+ 		size_t nLeaves = tree.leaves().size();
+ 		LogInfo const v1log(verbose + 1);
+ 		LogInfo const v2log(verbose + 2);
+@@ -56,6 +59,12 @@
+ 	TwoStepPlacement(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose = LogInfo::DEFAULT_VERBOSE) : LogInfo(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd){}
+ 
+ 	Tree operator()(typename PlacementAlgorithm::Color& color, std::ranges::range auto const& taxa) {
++		return constrained_search::guardedTwoStep<PlacementAlgorithm>(color, taxa, nThreads, iElementBegin, iElementEnd, verbose,
++			[&](auto const& order) { return build(color, order); });
++	}
++
++private:
++	Tree build(typename PlacementAlgorithm::Color& color, std::ranges::range auto const& taxa) {
+ 		LogInfo const v1log(verbose + 1);
+ 		LogInfo const v2log(verbose + 2);
+ 		LogInfo const v3log(verbose + 3);
+@@ -94,6 +103,7 @@
+ 					PlacementAlgorithm placement(color, threadpool, backbone, verbose + 1);
+ 					v2log.log() << "Determining the branch of placement for " << common::taxonName2ID[iTaxon] << "..." << endl;
+ 					Tree::Node* branch = placement.optimalPlacement(iTaxon);
++					constrained_search::requirePlacement(branch);
+ 					if (UNROOTED && (branch == backbone.root()->leftChild() || branch == backbone.root()->rightChild())) branch = backbone.root();
+ 					branchOfPlacement[iTaxon] = branch;
+ 					subtreeTaxa[branch].push_back(iTaxon);
+@@ -146,7 +156,7 @@
+ 					v3log.log() << "Try placing " << common::taxonName2ID[jTaxon] << "..." << endl;
+ 					PlacementAlgorithm placement(color, threadpool, subtree, verbose + 2);
+ 					Tree::Node* placedBranch = placement.optimalPlacement(jTaxon);
+-					if (badBranches.contains(placedBranch)) {
++					if (!placedBranch || badBranches.contains(placedBranch)) {
+ 						v3log.log() << "Failed! Postponed for later..." << endl;
+ 						orphans.push_back(jTaxon);
+ 					}
+@@ -184,6 +194,7 @@
+ 					branch->swapRightChildren(backboneBranch);
+ 					sister->parent()->leftChild()->swap(backboneBranch);
+ 				}
++				if (constrained_search::config.active()) constrained_search::validate(backbone, false, "TwoStep merge");
+ 			}
+ 
+ 			v1log.log() << "Placing postponed taxa if any..." << endl;
+@@ -490,7 +501,7 @@
+ 			for (Tree& tree : trees) {
+ 				typename ST::Prereq stp(p.verbose + 1);
+ 				ST st(stp);
+-				cdp.addTree(st(color, *threadpool, tree));
++				constrained_search::addLegalTree(cdp, st(color, *threadpool, tree));
+ 			}
+ 			typename ST::Prereq stp(p.verbose);
+ 			ST st(stp);
+@@ -667,12 +678,12 @@
+ 		typename TP3_Sequential_NNI::Prereq tp3_sq_nnip = prereq_TP3_Sequential_NNI(nThreads, 0, data.nElements(), verbose);
+ 		TP_Sequential_ST tp_sq_st(tp_sq_stp);
+ 		vector<Tree> trees2 = tp_sq_st(color, trees);
+-		for (Tree& tree : trees2) cdp.addTree(tree);
++		for (Tree& tree : trees2) constrained_search::addLegalTree(cdp, tree);
+ 		TP3_Sequential_NNI tp3_sq_nni(tp3_sq_nnip);
+ 		vector<Tree> trees3 = tp3_sq_nni(color, trees2);
+ 		TP_Sequential_ST tp_sq_st2(tp_sq_stp);
+ 		vector<Tree> trees4 = tp_sq_st2(color, trees3);
+-		for (Tree& tree : trees4) cdp.addTree(tree);
++		for (Tree& tree : trees4) constrained_search::addLegalTree(cdp, tree);
+ 		Tree tree = cdp.optimalUnrootedTree(ZERO);
+ 		typename TP_ST::Prereq tp_stp = prereq_TP_ST(nThreads, 0, data.nElements(), verbose);
+ 		TP_ST tp_st(tp_stp);
+@@ -721,14 +732,14 @@
+ 				typename TP_ST::Prereq tp_stp = prereq_TP_ST(nThreads, 0, data.nElements(), verbose + 1);
+ 				TP_ST tp_st(tp_stp);
+ 				Tree tree2 = tp_st(color, tree);
+-				cdp.addTree(tree2);
++				constrained_search::addLegalTree(cdp, tree2);
+ 				if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
+ 					typename TP3_NNI::Prereq tp3_nnip = prereq_TP3_NNI(nThreads, 0, data.nElements(), verbose + 1);
+ 					TP3_NNI tp3_nni(tp3_nnip);
+ 					Tree tree3 = tp3_nni(color, tree2);
+ 					TP_ST tp_st2(tp_stp);
+ 					Tree tree4 = tp_st2(color, tree3);
+-					cdp.addTree(tree4);
++					constrained_search::addLegalTree(cdp, tree4);
+ 				}
+ 			}
+ 		}
+@@ -809,7 +820,7 @@
+ 				score_t const sc = placement.scoreTree();
+ 				log.log() << "Guide tree score = " << std::setprecision(12) << sc << endl;
+ 			}
+-			cdp.addTree(tree);
++			constrained_search::addLegalTree(cdp, tree);
+ 		}
+ 	}
+ 
+--- a/src/spr44.hpp
++++ b/src/spr44.hpp
+@@ -4,6 +4,7 @@
+ #include "common.hpp"
+ #include "stepwise_colorable.hpp"
+ #include "threadpool.hpp"
++#include "../constrained_search/search_hooks.hpp"
+ 
+ namespace spr44_algorithm {
+ 
+@@ -119,6 +120,7 @@
+ 		thread_pool::Instruction<array<score_t, 3> > instr;
+ 		std::queue<array<score_t, 3> > results;
+ 		std::unordered_map<Tree::Node*, size_t> leafId;
++		constrained_search::SPRContext constraintContext;
+ 
+ 		size_t nBootstraps = 0;
+ 		size_t wordsPerNode = 0;
+@@ -284,6 +286,7 @@
+ 		}
+ 
+ 		template<bool SPR44> tuple<score_t, Tree::Node*> optimalPlacement(Tree& tree, Tree::Node* treeSlice, void annotator(Tree::Node*, score_t, score_t, score_t)) noexcept {
++			if constexpr (SPR44) constraintContext.beginPrune(treeSlice);
+ 			vector<Tree::Node*> leafId_Slice = {};
+ 			treeSlice->subtreeLeaves(leafId_Slice);
+ 
+@@ -302,12 +305,13 @@
+ 					}
+ 				}
+ 
+-				auto it = std::max_element(
++				auto it = constrained_search::selectBestLegal(
+ 					ans.begin(),
+ 					ans.end(),
+ 					[](auto const& a, auto const& b) {
+ 						return a.first < b.first;
+-					}
++					},
++					constraintContext
+ 				);
+ 				(*it).first -= standard_ans;
+ 				return *it;
+@@ -568,6 +572,7 @@
+ 		template<bool SPR44> tuple<score_t, Tree::Node*, Tree::Node*, bool> optimalSpr44(void annotator(Tree::Node*, score_t, score_t, score_t), size_t N_BOOTSTRAPS) noexcept {
+ 			dfs(tree.root(), 0, 0);
+ 			if constexpr (SPR44) {
++				constraintContext.prepare(tree);
+ 				final_ans.clear();
+ 				final_ans = regraft<SPR44>(tree, tree.root()->leftChild(), annotator);
+ 				final_ans = regraft<SPR44>(tree, tree.root()->rightChild(), annotator);

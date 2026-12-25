@@ -1,0 +1,10 @@
+{
+  "example": "example/alignment.phylip",
+  "source_path": "audits/aster2_distance_20261215/sites/alignment.phylip",
+  "source_sha256": "6b641000ead8283561d587e22605c9aa610d65cbbe469d830d4879c3948421ff",
+  "rounds": 8,
+  "mode": "caster",
+  "seed": 20261515,
+  "input_path": "audits/aster2_distance_20261215/sites/alignment.phylip",
+  "input_sha256": "6b641000ead8283561d587e22605c9aa610d65cbbe469d830d4879c3948421ff"
+}

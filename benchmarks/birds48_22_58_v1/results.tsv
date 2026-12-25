@@ -1,0 +1,5 @@
+panel	arm	algorithm	constraints	dataset	threads	F	Q_pct	denominator	seconds	batches	rounds	splits	shared_original	different_from_original	RF	shared_BT000001	ref_hits	random_hits	required	satisfied	unrooted_tree
+A	original	ASTER2	none	sh_48_2000_v1	8	245636360	63.11963203	389160000	37.12087	2	2	45	45	0	0	45	2	1	0		runs/original/unrooted.nwk
+B	free	ASTER-PS	none	sh_48_2000_v1	8	245636360	63.11963203	389160000	32.44358	2	2	45	45	0	0	45	2	1	0		runs/free/unrooted.nwk
+C	ref	ASTER-PS	ref	sh_48_2000_v1	8	245636360	63.11963203	389160000	32.3373	2	2	45	45	0	0	45	2	1	2	2	runs/ref/unrooted.nwk
+D	random	ASTER-PS	random	sh_48_2000_v1	8	224708515	57.74193519	389160000	34.08798	2	2	45	24	21	42	24	1	2	2	2	runs/random/unrooted.nwk

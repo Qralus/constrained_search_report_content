@@ -1,0 +1,17 @@
+{
+  "source_files": {
+    "genes": "genetree.nw",
+    "truth": "species_tree.nw"
+  },
+  "sha256": {
+    "genetree.nw": "98130a7a76d905ae6c38923235c71a8dfe636064815c863c0ffb06231390988c",
+    "species_tree.nw": "005c64f3c9c516e97b4189c2faa381c8698df7532557f12c2cf0c8909cf29171"
+  },
+  "model": "Unweighted ASTRAL mode 4; fixed simulated species tree",
+  "independent_method": "Internal-vertex direction intersections, counting the displayed quartets exactly",
+  "raw_score": 3415977847333,
+  "independent_score": 3415977847333,
+  "denominator": 5146062250000,
+  "normalized_score": 0.6638042218266986,
+  "result": "verified"
+}

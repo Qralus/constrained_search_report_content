@@ -1,0 +1,23 @@
+{
+  "minimum": 5000,
+  "dataset": "s0200_ne1000000",
+  "arm": "true",
+  "mode": "combo",
+  "threads": 4,
+  "limit": 6,
+  "args": [
+    "benchmarks\\simulation\\sim_spr\\native\\restart.exe",
+    "benchmarks\\paper_20261220\\data\\s0200_ne1000000\\genetree.nw",
+    "benchmarks\\paper_20261220\\groups\\s0200_true.tsv",
+    "benchmarks\\simulation\\frozen\\s0200_ne1000000\\true\\dp9.nw",
+    "27975634520",
+    "4",
+    "6",
+    "combo"
+  ],
+  "input_sha256": "25cbfa202c8bc4f0cccc5e6849826725d0fb3ff283eaf4f2998673f12f0417ef",
+  "groups_sha256": "2bc453f44f5bb68c22ab881202257d5cd94b3029d4c41b7a2e9d0c3007409611",
+  "exe_sha256": "d14a6e215ebf5d50e806bbd52719c9d90c6c4adc9f7fb8fcd72a4fd751c43e9c",
+  "dp_sha256": "d44609beb280720b00766cf9152a74cb759f6b525a673b6fb1e007b4f837d929",
+  "pool_sha256": "7f41e7a515e4fc6a64a812220016bb0bf07c5c0af62b2149a90cf2a0831ef051"
+}

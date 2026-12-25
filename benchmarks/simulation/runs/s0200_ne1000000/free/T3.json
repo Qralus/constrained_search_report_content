@@ -1,0 +1,19 @@
+{
+  "method": "production-rescore",
+  "args": [
+    "benchmarks\\simulation\\native\\first8.exe",
+    "benchmarks\\paper_20261220\\data\\s0200_ne1000000\\genetree.nw",
+    "-",
+    "3",
+    "5000",
+    "benchmarks\\simulation\\runs\\s0200_ne1000000\\free\\T3.incoming.nw"
+  ],
+  "sha": "894fe8e0bf83b9677f9b9b18c165f9bf31c8ccbbe0f8e3a31027a70b58575d63",
+  "input_sha": "25cbfa202c8bc4f0cccc5e6849826725d0fb3ff283eaf4f2998673f12f0417ef",
+  "groups_sha": "",
+  "started": 1797957238.1312559,
+  "seconds": 2.1934686000458896,
+  "hash": "29ba424d52ce0f29a1fc1c4f8b44aa2c7a35aa34757ccfb991673d58b5c4551e",
+  "score0": "27932591586",
+  "score1": "27975637302"
+}

@@ -1,0 +1,26 @@
+{
+  "args": [
+    "benchmarks\\simulation\\baseline_static\\astral.exe",
+    "-i",
+    "benchmarks\\paper_20261220\\data\\s0200_ne1000000\\genetree.nw",
+    "--mode",
+    "4",
+    "-u",
+    "none",
+    "-l",
+    "none",
+    "--no-log",
+    "--verbose",
+    "2",
+    "--subsample-min",
+    "5000",
+    "-t",
+    "8",
+    "-o",
+    "tree.nw"
+  ],
+  "input_sha256": "25cbfa202c8bc4f0cccc5e6849826725d0fb3ff283eaf4f2998673f12f0417ef",
+  "exe_sha256": "c6df35b99d5853458e89bbaa16933bf58352ca46905907692f8237d31778f7c0",
+  "groups_sha256": "",
+  "started": "2026-12-23T04:29:55+08:00"
+}

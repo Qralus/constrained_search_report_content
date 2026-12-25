@@ -1,0 +1,5 @@
+Random groups,Tree,Groups satisfied (out of 2),Original internal edges replaced,F,Q (%),ASTER-PS minus F,ASTER-PS minus Q (percentage points),Splits shared with ASTER-PS,RF to ASTER-PS,Quartets different from ASTER-PS,Quartet distance to ASTER-PS (%)
+2+2 & 5+8,Unconstrained ASTER2,1,0,245636360,63.119632028,-20927845,-5.377696834,24,42,49670,25.52677562
+2+2 & 5+8,Feasible minimum-replacement example,2,17,172888937,44.426183832,51819578,13.315751362,25,40,85696,44.04152534
+2+2 & 5+8,Exact minimum-replacement optimum,2,17,215899959,55.478455905,8808556,2.263479289,25,40,34807,17.88827218
+2+2 & 5+8,ASTER-PS with random groups,2,21,224708515,57.741935194,0,0.0,45,0,0,0.0

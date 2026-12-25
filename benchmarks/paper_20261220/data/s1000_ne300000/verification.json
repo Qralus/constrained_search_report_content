@@ -1,0 +1,20 @@
+{
+  "n_taxa": 1000,
+  "n_gene_trees": 1000,
+  "all_trees_binary": true,
+  "one_gene_per_species_per_locus": true,
+  "same_taxon_set_every_gene": true,
+  "unrooted_rf_definition": "Number of nontrivial splits present in exactly one of the two trees",
+  "unrooted_rf_maximum_possible": 1994,
+  "unrooted_rf_mean": 1723.642,
+  "unrooted_rf_min": 1664,
+  "unrooted_rf_max": 1812,
+  "normalized_unrooted_rf_mean": 0.8644142427281846,
+  "identical_to_truth_unrooted": 0,
+  "distinct_unrooted_gene_topologies": 1000,
+  "truth_tree_id": "T-dd3c206e7359d24f",
+  "sha256": {
+    "species_tree.nw": "6d8af2988eeb47e5fd6ea96bf3ea6b554ee7319e3af98648bb4ee675cd55628f",
+    "genetree.nw": "1b098579d2fe36d32fc4006490c67609aa4f053c124e19eb3bd040dc5533bd93"
+  }
+}

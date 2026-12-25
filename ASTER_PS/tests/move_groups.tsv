@@ -1,0 +1,4 @@
+id	A	B
+split4	a,b,c,d	e,f,g,h
+partial	a,b,c	e,f
+overlap	a,c	f,g,h

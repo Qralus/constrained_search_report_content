@@ -1,0 +1,99 @@
+{
+  "seed": 20261225,
+  "draw": [
+    "HALLE",
+    "BUCRH",
+    "CUCCA",
+    "CHAPE",
+    "FALPE",
+    "TAEGU",
+    "PODCR",
+    "TINMA",
+    "GAVST",
+    "PHALE",
+    "TAUER",
+    "ACACH",
+    "LEPDI",
+    "MELGA",
+    "PELCR",
+    "PTEGU",
+    "CORBR"
+  ],
+  "skipped_no_reference_5_8": [],
+  "reference": "BT000001",
+  "reference_path": "benchmarks/birds48_22_58_v1/BT000001.nw",
+  "sha256": "ed4a4243d9735f4d4d3471e511acf3a7d041b88691e27a3a742c9336ba17ca37",
+  "groups": {
+    "ref": {
+      "G1": [
+        [
+          "BUCRH",
+          "HALLE"
+        ],
+        [
+          "CHAPE",
+          "CUCCA"
+        ]
+      ],
+      "G2": [
+        [
+          "ACACH",
+          "CORBR",
+          "FALPE",
+          "LEPDI",
+          "TAEGU"
+        ],
+        [
+          "GAVST",
+          "MELGA",
+          "PELCR",
+          "PHALE",
+          "PODCR",
+          "PTEGU",
+          "TAUER",
+          "TINMA"
+        ]
+      ]
+    },
+    "random": {
+      "G1": [
+        [
+          "BUCRH",
+          "HALLE"
+        ],
+        [
+          "CHAPE",
+          "CUCCA"
+        ]
+      ],
+      "G2": [
+        [
+          "FALPE",
+          "GAVST",
+          "PODCR",
+          "TAEGU",
+          "TINMA"
+        ],
+        [
+          "ACACH",
+          "CORBR",
+          "LEPDI",
+          "MELGA",
+          "PELCR",
+          "PHALE",
+          "PTEGU",
+          "TAUER"
+        ]
+      ]
+    }
+  },
+  "matched_on_BT000001": {
+    "ref": [
+      "G1",
+      "G2"
+    ],
+    "random": [
+      "G1"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "arm": "original",
+  "args": [
+    "../../../simulation/baseline_static/astral.exe",
+    "-i",
+    "../../../../gene_trees/sh_48_2000_v1/genetree.nw",
+    "--mode",
+    "4",
+    "-u",
+    "none",
+    "-l",
+    "none",
+    "--no-log",
+    "--verbose",
+    "2",
+    "--subsample-min",
+    "5000",
+    "-t",
+    "8",
+    "-o",
+    "tree.nw"
+  ],
+  "exe_sha256": "c6df35b99d5853458e89bbaa16933bf58352ca46905907692f8237d31778f7c0",
+  "input_sha256": "0da0ae63ee680ceae9458cea2a876d8e29f28de153949adcbed396b3e5766981",
+  "groups_sha256": "",
+  "started": "2026-12-24T04:22:36+08:00",
+  "seconds": 37.1208728000056,
+  "finished": "2026-12-24T04:23:13+08:00",
+  "returncode": 0
+}

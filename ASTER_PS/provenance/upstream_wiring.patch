@@ -1,0 +1,2970 @@
+--- a/src/driver.cpp
++++ b/src/driver.cpp
+@@ -1,126 +1,138 @@
+-#include "optimization_algorithm.hpp"
+-#include "driver.hpp"
+-#include "newick.hpp"
+-
+-#ifdef CASTER
+-#include "caster.hpp"
+-namespace my_tool = caster;
+-#else
+-#ifdef ASTRAL
+-#include "astral.hpp"
+-namespace my_tool = astral;
+-#else
+-#ifdef SISTER
+-#include "sister.hpp"
+-namespace my_tool = sister;
+-#else
+-#include "caster.hpp"
+-namespace my_tool = caster;
+-#endif
+-#endif
+-#endif
+-
+-using std::cerr;
+-using std::endl;
+-using namespace std::string_literals;
+-
+-ChangeLog logmain("main",
+-	"2026-02-01", "Chao Zhang", "Change default -r -s --subsample-min", "patch",
+-	"2026-02-08", "Chao Zhang", "Add --root option", "patch",
+-	"2026-02-13", "Chao Zhang", "Add time in logs", "patch",
+-	"2026-03-02", "Chao Zhang", "Allowing no support for quad score undefined", "patch",
+-	"2026-10-15", "Chao Zhang", "Adding guide tree support", "minor",
+-	"2026-10-29", "Chao Zhang", "Supporting annotations", "patch");
+-
+-int main(int argc, char* argv[]) {
+-	static_assert(driver::DRIVER<my_tool::Driver>);
+-
+-	using std::string;
+-	using std::size_t;
+-	using Clock = std::chrono::high_resolution_clock;
+-	using Driver = my_tool::Driver<true>;
+-
+-	std::pair<string, string> programNames = Driver::programNames();
+-	my_tool::Documentation documentation;
+-	ARG.set("SHORT_NAME", programNames.first); 
+-	ARG.set("FULL_NAME", programNames.second);
+-	ARG.set("DOCUMENTATION", documentation());
+-
+-	ARG.addArgument('h', "help", "flag", "Display help message", 6, true);
+-	ARG.addArgument('i', "input", "string", "Input file path", 5);
+-	ARG.addArgument('o', "output", "string", "Output file path, print to stdout if not provided", 5, true);
+-	ARG.addArgument('t', "thread", "integer", "Number of threads", 4, true, true, "1");
+-	ARG.addArgument('a', "mapping", "string", "Mapping file path, a list of gene/speicesman name to taxon name maps, each line contains one gene/speicesman name followed by one taxon name separated by a space or tab", 3, true, false);
+-	if constexpr (driver::ANNOTATION_READY<my_tool::Driver>) {
+-		ARG.addArgument('u', "support", "string", "Annotation method for internal nodes; options - " + Driver::BranchAnnotations::supportOptionText(), 3, true, true, Driver::DEFAULT_SUPPORT_ANNOTATION());
+-		ARG.addArgument('l', "length", "string", "Annotation method for branches; options - " + Driver::BranchAnnotations::lengthOptionText(), 3, true, true, Driver::DEFAULT_LENGTH_ANNOTATION());
+-	}
+-	ARG.addArgument('g', "guide", "string", "Newick file containing binary trees as guide trees", 2, true, false);
+-	ARG.addArgument('r', "initial-round", "integer", "Number of initial rounds of placement", 2, true, true, "8");
+-	ARG.addArgument('s', "subsequent-round", "integer", "Number of subsequent rounds of placement", 2, true, true, "8");
+-	ARG.addArgument('\0', "root", "string", "specify the most distant outgroup species", 3, true, false);
+-	ARG.addArgument('\0', "verbose", "integer", "Verbose level", 0, true, true, "4");
+-	ARG.addArgument('\0', "no-log", "flag", "Don't generate log file", 1, true);
+-	ARG.addArgument('\0', "log", "string", "Log file path", 0, true, true, "log.txt");
+-	ARG.addArgument('\0', "log-verbose", "integer", "Verbose level in log file", 0, true, true, "5");
+-	ARG.addArgument('\0', "no-two-step", "flag", "Never use two-step placement algorithm", 1, true);
+-	ARG.addArgument('\0', "subsample-min", "integer", "Minimum #Elements in each division when using subsample procedure", 1, true, true, "5000");
+-
+-	Driver::addArguments();
+-
+-	ARG.parse(argc, argv);
+-	common::LogInfo::setVerbose(ARG.has("no-log") ? nullptr : new std::ofstream(ARG.get<string>("log")), ARG.get<size_t>("log-verbose"), ARG.get<size_t>("verbose"));
+-	ARG.print();
+-
+-	if (ARG.has("root")) common::taxonName2ID[ARG.get<string>("root")];
+-	
+-	auto start = Clock::now();
+-
+-	ARG.log() << "Parsing input file(s)..." << endl;
+-
+-	std::visit([&start]<typename StepwiseColorSharedConstData>(StepwiseColorSharedConstData const& stepwiseColorSharedConstData){
+-		size_t nTaxa = common::taxonName2ID.nTaxa();
+-		size_t nThreads = ARG.get<size_t>("thread");
+-		size_t nRounds = ARG.get<size_t>("initial-round");
+-		size_t nSubsequent = ARG.get<size_t>("subsequent-round");
+-
+-		std::vector<common::AnnotatedBinaryTree> guides;
+-		if (ARG.has("guide")) guides = newick::readGuideTrees(ARG.get<string>("guide"));
+-
+-		ARG.log() << "#Taxa: " << nTaxa << endl;
+-		ARG.log() << "#Elements: " << stepwiseColorSharedConstData.nElements() << endl;
+-		ARG.log() << "#Threads: " << nThreads << endl;
+-		ARG.log() << "#Initial-rounds: " << nRounds << endl;
+-		ARG.log() << "#Subsequent-rounds: " << nSubsequent << endl;
+-		ARG.log() << "#Guide trees: " << guides.size() << endl;
+-
+-		ARG.log() << "Time after parsing input: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
+-
+-		using Color = typename StepwiseColorSharedConstData::ParentClass;
+-
+-		using Alg = optimization_algorithm::Procedure<optimization_algorithm::DefaultProcedureAttributes<Color> >;
+-
+-		ARG.log() << "Optimiziation algorithm starts..." << endl;
+-		common::AnnotatedBinaryTree tree = Alg::heuristSearch(stepwiseColorSharedConstData, nTaxa, nRounds, nSubsequent, nThreads, 0, Alg::defaultProcedure, guides);
+-
+-		tree.displaySimpleNewick(ARG.log() << "Final tree: ") << endl;
+-
+-		ARG.log() << "Time after optimization: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
+-
+-		string supportKey = driver::annotate<my_tool::Driver, Color>(ARG.get<string>("support"), stepwiseColorSharedConstData, tree, nThreads, 0);
+-		string lengthKey = driver::annotate<my_tool::Driver, Color>(ARG.get<string>("length"), stepwiseColorSharedConstData, tree, nThreads, 0);
+-
+-		ARG.log() << "Time after support annotation: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
+-
+-		if (ARG.has("output")) {
+-			std::ofstream fout(ARG.get<string>("output"));
+-			tree.displaySimpleNewick<double, double>(fout, supportKey, lengthKey);
+-			fout << endl;
+-		}
+-		else {
+-			tree.displaySimpleNewick<double, double>(std::cout, supportKey, lengthKey);
+-			std::cout << endl;
+-		}
+-	}, Driver::getStepwiseColorSharedConstData());
+-	return 0;
++#include "optimization_algorithm.hpp"
++#include "../constrained_search/adapter.hpp"
++#include "../constrained_search/cli.hpp"
++#include "driver.hpp"
++#include "newick.hpp"
++
++#ifdef CASTER
++#include "caster.hpp"
++namespace my_tool = caster;
++#else
++#ifdef ASTRAL
++#include "astral.hpp"
++namespace my_tool = astral;
++#else
++#ifdef SISTER
++#include "sister.hpp"
++namespace my_tool = sister;
++#else
++#include "caster.hpp"
++namespace my_tool = caster;
++#endif
++#endif
++#endif
++
++using std::cerr;
++using std::endl;
++using namespace std::string_literals;
++
++ChangeLog logmain("main",
++	"2026-02-01", "Chao Zhang", "Change default -r -s --subsample-min", "patch",
++	"2026-02-08", "Chao Zhang", "Add --root option", "patch",
++	"2026-02-13", "Chao Zhang", "Add time in logs", "patch",
++	"2026-03-02", "Chao Zhang", "Allowing no support for quad score undefined", "patch",
++	"2026-10-15", "Chao Zhang", "Adding guide tree support", "minor",
++	"2026-10-29", "Chao Zhang", "Supporting annotations", "patch");
++
++int main(int argc, char* argv[]) try {
++	static_assert(driver::DRIVER<my_tool::Driver>);
++
++	using std::string;
++	using std::size_t;
++	using Clock = std::chrono::high_resolution_clock;
++	using Driver = my_tool::Driver<true>;
++
++	std::pair<string, string> programNames = Driver::programNames();
++	my_tool::Documentation documentation;
++	ARG.set("SHORT_NAME", programNames.first); 
++	ARG.set("FULL_NAME", "ASTER-PS / " + programNames.second);
++	ARG.set("DOCUMENTATION", documentation());
++
++	ARG.addArgument('h', "help", "flag", "Display help message", 6, true);
++	ARG.addArgument('i', "input", "string", "Input file path", 5);
++	ARG.addArgument('o', "output", "string", "Output file path, print to stdout if not provided", 5, true);
++	ARG.addArgument('t', "thread", "integer", "Number of threads", 4, true, true, "1");
++	ARG.addArgument('a', "mapping", "string", "Mapping file path, a list of gene/speicesman name to taxon name maps, each line contains one gene/speicesman name followed by one taxon name separated by a space or tab", 3, true, false);
++	if constexpr (driver::ANNOTATION_READY<my_tool::Driver>) {
++		ARG.addArgument('u', "support", "string", "Annotation method for internal nodes; options - " + Driver::BranchAnnotations::supportOptionText(), 3, true, true, Driver::DEFAULT_SUPPORT_ANNOTATION());
++		ARG.addArgument('l', "length", "string", "Annotation method for branches; options - " + Driver::BranchAnnotations::lengthOptionText(), 3, true, true, Driver::DEFAULT_LENGTH_ANNOTATION());
++	}
++	ARG.addArgument('g', "guide", "string", "Newick file containing binary trees as guide trees", 2, true, false);
++	ARG.addArgument('r', "initial-round", "integer", "Number of initial rounds of placement", 2, true, true, "8");
++	ARG.addArgument('s', "subsequent-round", "integer", "Number of subsequent rounds of placement", 2, true, true, "8");
++	ARG.addArgument('\0', "root", "string", "specify the most distant outgroup species", 3, true, false);
++	ARG.addArgument('\0', "verbose", "integer", "Verbose level", 0, true, true, "4");
++	ARG.addArgument('\0', "no-log", "flag", "Don't generate log file", 1, true);
++	ARG.addArgument('\0', "log", "string", "Log file path", 0, true, true, "log.txt");
++	ARG.addArgument('\0', "log-verbose", "integer", "Verbose level in log file", 0, true, true, "5");
++	ARG.addArgument('\0', "no-two-step", "flag", "Never use two-step placement algorithm", 1, true);
++	ARG.addArgument('\0', "subsample-min", "integer", "Minimum #Elements in each division when using subsample procedure", 1, true, true, "5000");
++
++	constrained_search::addArguments();
++	aster_ps::addArguments();
++	Driver::addArguments();
++
++	ARG.parse(argc, argv);
++	common::LogInfo::setVerbose(ARG.has("no-log") ? nullptr : new std::ofstream(ARG.get<string>("log")), ARG.get<size_t>("log-verbose"), ARG.get<size_t>("verbose"));
++	ARG.print();
++
++	if (ARG.has("root")) common::taxonName2ID[ARG.get<string>("root")];
++	
++	auto start = Clock::now();
++
++	ARG.log() << "Parsing input file(s)..." << endl;
++
++	std::visit([&start]<typename StepwiseColorSharedConstData>(StepwiseColorSharedConstData const& stepwiseColorSharedConstData){
++		size_t nTaxa = common::taxonName2ID.nTaxa();
++		constrained_search::configure(nTaxa);
++		size_t nThreads = ARG.get<size_t>("thread");
++		size_t nRounds = ARG.get<size_t>("initial-round");
++		size_t nSubsequent = ARG.get<size_t>("subsequent-round");
++        if (!nThreads || !nRounds || !nSubsequent || !stepwiseColorSharedConstData.nElements() || nTaxa < 4)
++            throw std::invalid_argument("Require >= 4 taxa, data, positive threads and batch sizes");
++
++		std::vector<common::AnnotatedBinaryTree> guides;
++		if (ARG.has("guide")) guides = newick::readGuideTrees(ARG.get<string>("guide"));
++
++		ARG.log() << "#Taxa: " << nTaxa << endl;
++		ARG.log() << "#Elements: " << stepwiseColorSharedConstData.nElements() << endl;
++		ARG.log() << "#Threads: " << nThreads << endl;
++		ARG.log() << "#Initial-rounds: " << nRounds << endl;
++		ARG.log() << "#Subsequent-rounds: " << nSubsequent << endl;
++		ARG.log() << "#Guide trees: " << guides.size() << endl;
++
++		ARG.log() << "Time after parsing input: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
++
++		using Color = typename StepwiseColorSharedConstData::ParentClass;
++
++		using Alg = optimization_algorithm::Procedure<constrained_search::Attributes<Color> >;
++
++		ARG.log() << "Optimiziation algorithm starts..." << endl;
++		common::AnnotatedBinaryTree tree = Alg::heuristSearch(stepwiseColorSharedConstData, nTaxa, nRounds, nSubsequent, nThreads, 0, Alg::defaultProcedure, guides);
++
++		constrained_search::validateOutput(tree);
++		tree.displaySimpleNewick(ARG.log() << "Final tree: ") << endl;
++
++		ARG.log() << "Time after optimization: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
++
++		string supportKey = driver::annotate<my_tool::Driver, Color>(ARG.get<string>("support"), stepwiseColorSharedConstData, tree, nThreads, 0);
++		string lengthKey = driver::annotate<my_tool::Driver, Color>(ARG.get<string>("length"), stepwiseColorSharedConstData, tree, nThreads, 0);
++
++		ARG.log() << "Time after support annotation: " << (std::chrono::duration_cast<std::chrono::minutes>(Clock::now() - start)).count() << " minute(s)" << std::endl;
++
++		constrained_search::validateOutput(tree);
++		if (ARG.has("output")) {
++			std::ofstream fout(ARG.get<string>("output"));
++			tree.displaySimpleNewick<double, double>(fout, supportKey, lengthKey);
++			fout << endl;
++		}
++		else {
++			tree.displaySimpleNewick<double, double>(std::cout, supportKey, lengthKey);
++			std::cout << endl;
++		}
++	}, Driver::getStepwiseColorSharedConstData());
++	return 0;
++} catch (std::exception const& error) {
++	std::cerr << "[constrained_search] " << error.what() << std::endl;
++	return 2;
+ }
+\ No newline at end of file
+--- a/src/nni_algorithm.hpp
++++ b/src/nni_algorithm.hpp
+@@ -4,6 +4,7 @@
+ #include "common.hpp"
+ #include "stepwise_colorable.hpp"
+ #include "threadpool.hpp"
++#include "../constrained_search/constraints.hpp"
+ 
+ namespace nni_algorithm {
+ 
+@@ -88,6 +89,7 @@
+ 	thread_pool::Instruction<array<score_t, 3> > instr;
+ 	std::queue<array<score_t, 3> > results;
+ 	std::unordered_map<Tree::Node*, size_t> leafId;
++	constrained_search::NNIContext constraintContext;
+ 
+ 	void setColor(vector<size_t> const& leaves, size_t iColor) noexcept {
+ 		Color& localStepwiseColor = stepwiseColor;
+@@ -217,25 +219,27 @@
+ 
+ 		score_t maxDelta = ZERO;
+ 		Tree::Node* newOutgroup = nullptr;
+-		if (oa > ab + maxDelta + EPSILON) {
++		if (oa > ab + maxDelta + EPSILON && constraintContext.allow(lc->leftChild())) {
+ 			maxDelta = oa - ab;
+ 			newOutgroup = lc->leftChild();
+ 		}
+-		if (ob > ab + maxDelta + EPSILON) {
++		if (ob > ab + maxDelta + EPSILON && constraintContext.allow(lc->rightChild())) {
+ 			maxDelta = ob - ab;
+ 			newOutgroup = lc->rightChild();
+ 		}
+-		if (oc > cd + maxDelta + EPSILON) {
++		if (oc > cd + maxDelta + EPSILON && constraintContext.allow(rc->leftChild())) {
+ 			maxDelta = oc - cd;
+ 			newOutgroup = rc->leftChild();
+ 		}
+-		if (od > cd + maxDelta + EPSILON) {
++		if (od > cd + maxDelta + EPSILON && constraintContext.allow(rc->rightChild())) {
+ 			maxDelta = od - cd;
+ 			newOutgroup = rc->rightChild();
+ 		}
+ 
+ 		if (newOutgroup) {
++			constraintContext.before(newOutgroup);
+ 			newOutgroup->nni();
++			constraintContext.after(newOutgroup);
+ 			Tree::Node* newSubtreeRoot = newOutgroup->parent();
+ 			node->makeLeftHeavyByLeafCount();
+ 			clearSetColor(leaves(newOutgroup), 2, 0); // a:2 b:2 c:2 d:2 -> a:0 b:2 c:2 d:2 or alike
+@@ -278,6 +282,7 @@
+ 	}
+ 
+ 	template<bool NNI> void colorTree(void annotator(Tree::Node*, score_t, score_t, score_t), score_t EPSILON = ZERO) noexcept {
++		if constexpr (NNI) constraintContext.prepare(tree);
+ 		if constexpr (stepwise_colorable::SET_QUADRIPARTITION_MODE<Color>) stepwiseColor.setQuadripartitionMode(true);
+ 		
+ 		vector<size_t> leaves;
+--- a/src/optimization_algorithm.hpp
++++ b/src/optimization_algorithm.hpp
+@@ -1,835 +1,843 @@
+-#ifndef OPTIMIZATION_ALGORITHM_HPP
+-#define OPTIMIZATION_ALGORITHM_HPP
+-
+-#include "placement_algorithm.hpp"
+-#include "nni_algorithm.hpp"
+-#include "constrained_dp_algorithm.hpp"
+-#include "spr44.hpp"
+-
+-namespace optimization_algorithm {
+-
+-template<class T> concept COLORABLE = stepwise_colorable::STEPWISE_COLORABLE<T>;
+-
+-using std::size_t;
+-using std::vector;
+-using std::shared_ptr;
+-using std::unique_ptr;
+-using std::any;
+-using std::cerr;
+-using std::endl;
+-using common::LogInfo;
+-
+-template<placement_algorithm::PLACEMENT_ALGORITHM PlacementAlgorithm> class RecursivePlacement : public LogInfo{
+-public:
+-	RecursivePlacement(int verbose = LogInfo::DEFAULT_VERBOSE) : LogInfo(verbose){}
+-
+-	common::AnnotatedBinaryTree& operator()(typename PlacementAlgorithm::Color& color, typename PlacementAlgorithm::ThreadPool& threadPool, common::AnnotatedBinaryTree& tree, std::ranges::range auto const& taxa) {
+-		size_t nLeaves = tree.leaves().size();
+-		LogInfo const v1log(verbose + 1);
+-		LogInfo const v2log(verbose + 2);
+-		log() << "Recursive placement..." << endl;
+-		for (size_t iTaxon : taxa) {
+-			if (nLeaves < 3) tree.emplaceRoot(common::AnnotatedBinaryTree::LEAF_ID, iTaxon);
+-			else {
+-				tree.displaySimpleNewick(v2log.log() << "Current tree: ") << endl;
+-				v1log.log() << "Placing " << nLeaves + 1 << "-th taxon (" << common::taxonName2ID[iTaxon] << ")" << endl;
+-				PlacementAlgorithm placement(color, threadPool, tree, verbose + 1);
+-				placement.place(iTaxon);
+-			}
+-			nLeaves++;
+-		}
+-		tree.displaySimpleNewick(v1log.log() << "Recursively placed tree: ") << endl;
+-		return tree;
+-	}
+-};
+-
+-ChangeLog logTwoStepPlacement("TwoStepPlacement",
+-	"2026-02-05", "Chao Zhang", "Initial version", "minor",
+-	"2026-02-26", "Chao Zhang", "Compatible for no NNI implementation", "patch");
+-
+-template<placement_algorithm::PLACEMENT_ALGORITHM PlacementAlgorithm, typename NNIAlgorithm, typename SPR44Algorithm, bool UNROOTED = true> class TwoStepPlacement : public LogInfo {
+-	using Tree = common::AnnotatedBinaryTree;
+-
+-	size_t nThreads, iElementBegin, iElementEnd;
+-
+-public:
+-	TwoStepPlacement(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose = LogInfo::DEFAULT_VERBOSE) : LogInfo(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd){}
+-
+-	Tree operator()(typename PlacementAlgorithm::Color& color, std::ranges::range auto const& taxa) {
+-		LogInfo const v1log(verbose + 1);
+-		LogInfo const v2log(verbose + 2);
+-		LogInfo const v3log(verbose + 3);
+-		LogInfo const v4log(verbose + 4);
+-		Tree backbone;
+-		vector<size_t> taxonOrder;
+-		for (size_t iTaxon : taxa) taxonOrder.push_back(iTaxon);
+-		size_t nLeaves = taxonOrder.size();
+-		size_t nBackboneLeaves = std::sqrt(nLeaves * std::log2(nLeaves));
+-		log() << "Two-step placement..." << endl;
+-		{
+-			v1log.log() << "Building backbone..." << endl;
+-			RecursivePlacement<PlacementAlgorithm> backboneRP(verbose + 2);
+-			typename PlacementAlgorithm::ThreadPool threadpool(nThreads, iElementBegin, iElementEnd);
+-			backboneRP(color, threadpool, backbone, taxonOrder | std::views::take(nBackboneLeaves));
+-		}
+-		if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlgorithm>){
+-			v2log.log() << "Applying NNI moves to backbone..." << endl;
+-			typename NNIAlgorithm::ThreadPool threadpool3(nThreads, iElementBegin, iElementEnd);
+-			NNIAlgorithm nniAlg(color, threadpool3, backbone, verbose + 1);
+-			nniAlg.performNNI();
+-		}
+-		if constexpr (spr44_algorithm::SPR44_ALGORITHM<SPR44Algorithm>) {
+-			v2log.log() << "Applying SPR44 moves to backbone..." << endl;
+-			typename SPR44Algorithm::ThreadPool threadpool3(nThreads, iElementBegin, iElementEnd);
+-			SPR44Algorithm spr44Alg(color, threadpool3, backbone, verbose + 1);
+-			spr44Alg.spr_place();
+-		}
+-		{
+-			v1log.log() << "Determining the branches of placement on backbone..." << endl;
+-			typename PlacementAlgorithm::ThreadPool threadpool(nThreads, iElementBegin, iElementEnd);
+-			std::unordered_map<Tree::Node*, vector<size_t> > subtreeTaxa;
+-			std::unordered_map<size_t, Tree::Node*> branchOfPlacement;
+-			{
+-				for (size_t iTaxon : taxonOrder | std::views::drop(nBackboneLeaves)) {
+-					PlacementAlgorithm placement(color, threadpool, backbone, verbose + 1);
+-					v2log.log() << "Determining the branch of placement for " << common::taxonName2ID[iTaxon] << "..." << endl;
+-					Tree::Node* branch = placement.optimalPlacement(iTaxon);
+-					if (UNROOTED && (branch == backbone.root()->leftChild() || branch == backbone.root()->rightChild())) branch = backbone.root();
+-					branchOfPlacement[iTaxon] = branch;
+-					subtreeTaxa[branch].push_back(iTaxon);
+-				}
+-			}
+-			v1log.log() << "Building per branch subtrees..." << endl;
+-			std::unordered_map<Tree::Node*, std::tuple<Tree, Tree::Node*, Tree::Node*> > subtrees;
+-			vector<size_t> orphans;
+-			for (size_t iTaxon : taxonOrder | std::views::drop(nBackboneLeaves)) {
+-				Tree::Node* backboneBranch = branchOfPlacement[iTaxon];
+-				if (subtrees.contains(backboneBranch)) continue;
+-				
+-				v2log.log() << "Building the per branch subtree where " << common::taxonName2ID[iTaxon] << " was placed..." << endl;
+-				Tree subtree = backbone.deepCopy();
+-				vector<size_t> const& taxa2place = subtreeTaxa[backboneBranch];
+-				Tree::Node *branch, *sister;
+-				std::unordered_set<Tree::Node*> badBranches;
+-				if (backboneBranch->isRoot()) {
+-					for (Tree::Node* node : subtree.nodes()) {
+-						if (node == subtree.root()) continue;
+-						if (UNROOTED && node == subtree.root()->leftChild()) continue;
+-						if (UNROOTED && node == subtree.root()->rightChild()) continue;
+-						badBranches.insert(node);
+-					}
+-					if (UNROOTED) {
+-						branch = subtree.root()->leftChild();
+-						sister = subtree.root()->rightChild();
+-					}
+-					else {
+-						branch = subtree.root();
+-						sister = nullptr;
+-					}
+-				}
+-				else {
+-					vector<bool> location;
+-					for (Tree::Node* node = backboneBranch; !node->isRoot(); node = node->parent()) {
+-						location.push_back(node == node->parent()->leftChild());
+-					}
+-					branch = subtree.root();
+-					for (bool isLeft : location | std::views::reverse) {
+-						branch = (isLeft) ? branch->leftChild() : branch->rightChild();
+-					}
+-					for (Tree::Node* node : subtree.nodes()) {
+-						if (node == branch) continue;
+-						badBranches.insert(node);
+-					}
+-					sister = (location[0]) ? branch->parent()->rightChild() : branch->parent()->leftChild();
+-				}
+-				for (size_t jTaxon : taxa2place) {
+-					v3log.log() << "Try placing " << common::taxonName2ID[jTaxon] << "..." << endl;
+-					PlacementAlgorithm placement(color, threadpool, subtree, verbose + 2);
+-					Tree::Node* placedBranch = placement.optimalPlacement(jTaxon);
+-					if (badBranches.contains(placedBranch)) {
+-						v3log.log() << "Failed! Postponed for later..." << endl;
+-						orphans.push_back(jTaxon);
+-					}
+-					else placedBranch->emplaceAbove(Tree::LEAF_ID, jTaxon);
+-					subtree.displaySimpleNewick(v4log.log()) << endl;
+-				}
+-				subtrees[backboneBranch] = {subtree, branch, sister};
+-			}
+-			v1log.log() << "Merging per branch subtrees..." << endl;
+-			for (auto const& element : subtrees) {
+-				Tree::Node* backboneBranch = element.first;
+-				auto& [subtree, branch, sister] = element.second;
+-				if (backboneBranch->isRoot()) {
+-					if (UNROOTED) {
+-						// branch == oldSubtree.root()->leftChild();
+-						// sister == oldSubtree.root()->rightChild();
+-						branch->swapLeftChildren(backbone.root()->leftChild());
+-						branch->swapRightChildren(backbone.root()->leftChild());
+-						sister->swapLeftChildren(backbone.root()->rightChild());
+-						sister->swapRightChildren(backbone.root()->rightChild());
+-						subtree.root()->swap(backbone.root());
+-					}
+-					else {
+-						// branch == oldSubtree.root();
+-						branch->swapLeftChildren(backbone.root());
+-						branch->swapRightChildren(backbone.root());
+-						branch->parent()->swap(backbone.root());
+-						subtree.root()->swap(backbone.root());
+-					}
+-				}
+-				else {
+-					if (backboneBranch == backboneBranch->parent()->rightChild()) backboneBranch->parent()->swapChildren();
+-					if (sister == sister->parent()->leftChild()) sister->parent()->swapChildren();
+-					branch->swapLeftChildren(backboneBranch);
+-					branch->swapRightChildren(backboneBranch);
+-					sister->parent()->leftChild()->swap(backboneBranch);
+-				}
+-			}
+-
+-			v1log.log() << "Placing postponed taxa if any..." << endl;
+-			{
+-				RecursivePlacement<PlacementAlgorithm> orphanRP(verbose + 1);
+-				orphanRP(color, threadpool, backbone, orphans);
+-			}
+-		}
+-		backbone.displaySimpleNewick(v1log.log() << "Two-step placed tree: ") << endl;
+-		return backbone;
+-	}
+-};
+-
+-ChangeLog logTaxonOrderGenerator("TaxonOrderGenerator",
+-	"2026-06-14", "Chao Zhang", "Compatible for order prioritizing", "patch");
+-
+-template<COLORABLE Color, typename Random = common::Random<std::mt19937_64> > class TaxonOrderGenerator {
+-public:
+-	vector<size_t> operator()(Random& random, size_t nTaxa, int verbose = LogInfo::DEFAULT_VERBOSE) const {
+-		LogInfo const log(verbose);
+-		vector<size_t> order = random.randomTaxonOrder(nTaxa);
+-		if constexpr (stepwise_colorable::TAXON_ORDER_PRIORITIZING<Color>) {
+-			log.log() << "Prioritizing taxa ..." << endl;
+-			Color::taxonOrderPrioritizing(order);
+-		}
+-		return order;
+-	}
+-};
+-
+-template<COLORABLE C> struct DefaultProcedureAttributes {
+-	using Color = C;
+-	using score_t = Color::score_t;
+-	template<typename T> using Scheduler = thread_pool::SimpleScheduler<T>;
+-	using Placement = placement_algorithm::StepwiseColorPlacement<placement_algorithm::StepwiseColorPlacementDefaultAttributes<Color> >;
+-	template<typename T> using NNIAlgTemplate = nni_algorithm::StepwiseColorNNI<nni_algorithm::StepwiseColorNNIDefaultAttributes<T> >;
+-	template<typename T> using SPR44AlgTemplate = spr44_algorithm::StepwiseColorSPR44<spr44_algorithm::StepwiseColorSPR44DefaultAttributes<T> >;
+-	using NNIAlg = common::InstantiateIf<stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE<Color>, NNIAlgTemplate, Color>;
+-	using SPR44Alg = common::InstantiateIf<stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE<Color>, SPR44AlgTemplate, Color>;
+-	using Random = common::Random<std::mt19937_64>;
+-	using TaxonOrder = TaxonOrderGenerator<Color, Random>;
+-};
+-
+-ChangeLog logProcedure("optimization_algorithm::Procedure",
+-	"2026-02-13", "Chao Zhang", "Switch to sequential subsample", "patch",
+-	"2026-02-26", "Chao Zhang", "Compatible for no NNI implementation", "patch",
+-	"2026-06-14", "Chao Zhang", "Compatible for order prioritizing", "patch");
+-
+-template<typename Attributes> class Procedure {
+-public:
+-	using Log = LogInfo;
+-	using score_t = Attributes::score_t;
+-	using Tree = common::AnnotatedBinaryTree;
+-	using Random = Attributes::Random;
+-	using Color = Attributes::Color;
+-	using TaxonOrder = Attributes::TaxonOrder;
+-	using Data = Color::SharedConstData;
+-	template<typename T> using Scheduler = thread_pool::SimpleScheduler<T>;
+-	using ThreadPool = thread_pool::ThreadPool<score_t, Scheduler>;
+-	using Placement = Attributes::Placement;
+-	using ThreadPool3 = thread_pool::ThreadPool<std::array<score_t, 3>, Scheduler>;
+-	using Recursive = RecursivePlacement<Placement>;
+-	using NNIAlg = Attributes::NNIAlg;
+-	using SPR44Alg = Attributes::SPR44Alg;
+-	using TwoStep = TwoStepPlacement<Placement, NNIAlg, SPR44Alg>;
+-	using ConstrainedDP = constrained_dp_algorithm::ConstrainedDP<score_t, Random>;
+-	static score_t constexpr ZERO = Placement::ZERO;
+-	static score_t constexpr EPSILON = Color::EPSILON;
+-	static TaxonOrder const TAXON_ORDER;
+-
+-	struct RP {
+-		struct Prereq {
+-			int verbose;
+-			vector<size_t> taxa;
+-
+-			Prereq(int verbose, const vector<size_t>& taxa) : verbose(verbose), taxa(taxa) {}
+-		} p;
+-
+-		RP(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color, ThreadPool& threadpool, Tree tree) {
+-			Log log(p.verbose);
+-			log.log() << "Running recursive placement (RP) procedure..." << endl;
+-			Recursive rp(p.verbose);
+-			rp(color, threadpool, tree, p.taxa);
+-			return tree;
+-		}
+-
+-		Tree operator()(Color& color, ThreadPool& threadpool) {
+-			Tree tree;
+-			return (*this)(color, threadpool, tree, p.taxa);
+-		}
+-	};
+-
+-	struct TSP {
+-		struct Prereq {
+-			int verbose;
+-			size_t nThreads, iElementBegin, iElementEnd;
+-			vector<size_t> taxa;
+-
+-			Prereq(int verbose, size_t nThreads, size_t iElementBegin, size_t iElementEnd, const vector<size_t>& taxa) : verbose(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd), taxa(taxa) {}
+-		} p;
+-
+-		TSP(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color) {
+-			TwoStep tsp(p.nThreads, p.iElementBegin, p.iElementEnd, p.verbose);
+-			return tsp(color, p.taxa);
+-		}
+-	};
+-
+-	template<typename X> struct TPX {
+-		struct Prereq {
+-			int verbose;
+-			size_t nThreads, iElementBegin, iElementEnd;
+-
+-			Prereq(int verbose, size_t nThreads, size_t iElementBegin, size_t iElementEnd) : verbose(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd) {}
+-		} p;
+-
+-		TPX(Prereq const& req) : p(req) {}
+-
+-		shared_ptr<X> operator()() {
+-			Log log(p.verbose), vlog(p.verbose + 1);
+-			log.log() << "Generating thread pool (TP) with " << p.nThreads << " thread(s)..." << endl;
+-			vlog.log() << "Covering data range [" << p.iElementBegin << "," << p.iElementEnd << ")" << endl;
+-			shared_ptr<X> threadpool(new X(p.nThreads, p.iElementBegin, p.iElementEnd) );
+-			return threadpool;
+-		}
+-	};
+-
+-	using TP = TPX<ThreadPool>;
+-	using TP3 = TPX<ThreadPool3>;
+-
+-	template<typename TPx, typename X> struct TPx_X {
+-		struct Prereq {
+-			typename X::Prereq x;
+-			typename TPx::Prereq tp;
+-			Prereq(X::Prereq const& x, typename TPx::Prereq const& tp) : x(x), tp(tp) {}
+-		} p;
+-
+-		TPx_X(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color, Tree& tree) {
+-			TPx tp(p.tp);
+-			X x(p.x);
+-			auto threadpool = tp();
+-			return x(color, *threadpool, tree);
+-		}
+-
+-		Tree operator()(Color& color) {
+-			Tree tree;
+-			return (*this)(color, tree);
+-		}
+-	};
+-
+-	using TP_RP = TPx_X<TP, RP>;
+-
+-	template<typename X> struct Parallel_X {
+-		struct Prereq {
+-			int verbose;
+-			vector<typename X::Prereq> jobs;
+-
+-			Prereq(int verbose, const vector<typename X::Prereq>& jobs) : verbose(verbose), jobs(jobs) {}
+-		} p;
+-
+-		Parallel_X(Prereq const& req) : p(req) {}
+-
+-		vector<Tree> operator()(Color& color) {
+-			size_t nJobs = p.jobs.size();
+-			vector<std::thread> thrds;
+-			vector<Tree> trees(nJobs);
+-			for (size_t iJob : std::views::iota((size_t)1, nJobs)) {
+-				Tree& tree = trees[iJob];
+-				thrds.emplace_back([this, iJob, &color, &tree]() {
+-					X job(p.jobs[iJob]);
+-					tree = job(color);
+-				});
+-			}
+-			X job0(p.jobs[0]);
+-			trees[0] = job0(color);
+-			for (auto& t : thrds) t.join();
+-			return trees;
+-		}
+-	};
+-
+-	using Parallel_TP_RP = Parallel_X<TP_RP>;
+-	using Parallel_TSP = Parallel_X<TSP>;
+-
+-	static typename TP_RP::Prereq prereq_TP_RP(Random& random, size_t nThreads, size_t iElementBegin, size_t iElementEnd, size_t nTaxa, int verbose) {
+-		typename RP::Prereq rp(verbose, TAXON_ORDER(random, nTaxa, verbose + 1));
+-		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP_RP::Prereq p(rp, tp);
+-		return p;
+-	}
+-
+-	static typename Parallel_TP_RP::Prereq prereq_Parallel_TP_RP(Random &random, size_t nThreads, size_t iTotalElementBegin, size_t iTotalElementEnd, size_t nParallel, size_t nTaxa, int verbose) {
+-		vector<typename TP_RP::Prereq> jobs;
+-		size_t nElements = iTotalElementEnd - iTotalElementBegin;
+-		for (size_t iParallel : std::views::iota((size_t)0, nParallel)) {
+-			size_t iThreadBegin = iParallel * nThreads / nParallel;
+-			size_t iThreadEnd = (iParallel + 1) * nThreads / nParallel;
+-			size_t iElementBegin = iParallel * nElements / nParallel + iTotalElementBegin;
+-			size_t iElementEnd = (iParallel + 1) * nElements / nParallel + iTotalElementBegin;
+-
+-			typename RP::Prereq rp(verbose + 1, TAXON_ORDER(random, nTaxa, verbose + 1));
+-			typename TP::Prereq tp(verbose + 2, iThreadEnd - iThreadBegin, iElementBegin, iElementEnd);
+-			jobs.emplace_back(rp, tp);
+-		}
+-		typename Parallel_TP_RP::Prereq p(verbose, jobs);
+-		return p;
+-	}
+-
+-	static typename TSP::Prereq prereq_TSP(Random& random, size_t nThreads, size_t iElementBegin, size_t iElementEnd, size_t nTaxa, int verbose) {
+-		typename TSP::Prereq p(verbose, nThreads, iElementBegin, iElementEnd, TAXON_ORDER(random, nTaxa, verbose + 1));
+-		return p;
+-	}
+-
+-	static typename Parallel_TSP::Prereq prereq_Parallel_TSP(Random& random, size_t nThreads, size_t iTotalElementBegin, size_t iTotalElementEnd, size_t nParallel, size_t nTaxa, int verbose) {
+-		vector<typename TSP::Prereq> jobs;
+-		size_t nElements = iTotalElementEnd - iTotalElementBegin;
+-		for (size_t iParallel : std::views::iota((size_t)0, nParallel)) {
+-			size_t iThreadBegin = iParallel * nThreads / nParallel;
+-			size_t iThreadEnd = (iParallel + 1) * nThreads / nParallel;
+-			size_t iElementBegin = iParallel * nElements / nParallel + iTotalElementBegin;
+-			size_t iElementEnd = (iParallel + 1) * nElements / nParallel + iTotalElementBegin;
+-
+-			typename TSP::Prereq tsp(verbose + 1, iThreadEnd - iThreadBegin, iElementBegin, iElementEnd, TAXON_ORDER(random, nTaxa, verbose + 2));
+-			jobs.emplace_back(tsp);
+-		}
+-		typename Parallel_TSP::Prereq p(verbose, jobs);
+-		return p;
+-	}
+-
+-	struct ST {
+-		struct Prereq {
+-			int verbose;
+-
+-			Prereq(int verbose) : verbose(verbose) {}
+-		} p;
+-
+-		ST(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color, ThreadPool& threadpool, Tree& tree) {
+-			Placement placement(color, threadpool, tree, p.verbose);
+-			score_t score = placement.scoreTree();
+-			placement.log() << "Score: " <<std::setprecision(12) << score << endl;
+-			Log vlog(p.verbose + 1);
+-			tree.displaySimpleNewick(vlog.log()) << endl;
+-			return tree;
+-		}
+-	};
+-
+-	template<typename TPx, typename X> struct TPx_Sequential_X {
+-		struct Prereq {
+-			int verbose;
+-			typename TPx::Prereq tp;
+-
+-			Prereq(int verbose, typename TPx::Prereq const& tp) : verbose(verbose), tp(tp) {}
+-		} p;
+-
+-		TPx_Sequential_X(Prereq const& req) : p(req) {}
+-
+-		vector<Tree> operator()(Color& color, vector<Tree>& input) {
+-			TPx tp(p.tp);
+-			auto threadpool = tp();
+-			vector<Tree> output;
+-			for (Tree& tree : input) {
+-				typename X::Prereq xp(p.verbose + 1);
+-				X x(xp);
+-				output.push_back(x(color, *threadpool, tree));
+-			}
+-			return output;
+-		}
+-	};
+-
+-	using TP_ST = TPx_X<TP, ST>;
+-
+-	using TP_Sequential_ST = TPx_Sequential_X<TP, ST>;
+-
+-	static typename TP_ST::Prereq prereq_TP_ST(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP_ST::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	static typename TP_Sequential_ST::Prereq prereq_TP_Sequential_ST(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP_Sequential_ST::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	struct TP_Sequential_ST_CDP_ST {
+-		struct Prereq {
+-			int verbose;
+-			typename TP::Prereq tp;
+-
+-			Prereq(int verbose, typename TP::Prereq const& tp) : verbose(verbose), tp(tp) {}
+-		} p;
+-
+-		TP_Sequential_ST_CDP_ST(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color, vector<Tree>& trees, ConstrainedDP& cdp) {
+-			TP tp(p.tp);
+-			shared_ptr<ThreadPool> threadpool = tp();
+-			for (Tree& tree : trees) {
+-				typename ST::Prereq stp(p.verbose + 1);
+-				ST st(stp);
+-				cdp.addTree(st(color, *threadpool, tree));
+-			}
+-			typename ST::Prereq stp(p.verbose);
+-			ST st(stp);
+-			Tree tree = cdp.optimalUnrootedTree(ZERO);
+-			return st(color, *threadpool, tree);
+-		}
+-	};
+-
+-	static typename TP_Sequential_ST_CDP_ST::Prereq prereq_TP_Sequential_ST_CDP_ST(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP_Sequential_ST_CDP_ST::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	struct NNI {
+-		struct Prereq {
+-			int verbose;
+-
+-			Prereq(int verbose) : verbose(verbose) {}
+-		} p;
+-
+-		NNI(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color, ThreadPool3& threadpool, Tree& tree) {
+-			NNIAlg nni(color, threadpool, tree, p.verbose);
+-			nni.log() << "Performing NNI search..." << endl;
+-			nni.performNNI();
+-			Log vlog(p.verbose + 1);
+-			tree.displaySimpleNewick(vlog.log()) << endl;
+-			return tree;
+-		}
+-	};
+-
+-	using TP3_NNI = TPx_X<TP3, NNI>;
+-
+-	using TP3_Sequential_NNI = TPx_Sequential_X<TP3, NNI>;
+-
+-	static typename TP3_NNI::Prereq prereq_TP3_NNI(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP3_NNI::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	static typename TP3_Sequential_NNI::Prereq prereq_TP3_Sequential_NNI(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP3_Sequential_NNI::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	struct ST_NNI_ST {
+-		struct Prereq {
+-			int verbose;
+-
+-			Prereq(int verbose) : verbose(verbose) {}
+-		} p;
+-
+-		ST_NNI_ST(Prereq const& req) : p(req) {}
+-
+-		std::array<Tree, 2> operator()(Color& color, ThreadPool& threadpool, Tree& tree) {
+-			typename ST::Prereq stp(p.verbose);
+-			typename NNI::Prereq nnip(p.verbose);
+-			ST st(stp);
+-			Tree tree1 = st(color, threadpool, tree);
+-			Tree tree2 = tree1.deepCopy();
+-			NNI nni(nnip);
+-			tree2 = nni(color, threadpool, tree2);
+-			ST st2(stp);
+-			tree2 = st2(color, threadpool, tree2);
+-			return { tree1, tree2 };
+-		}
+-	};
+-
+-	struct SPR44 {
+-		struct Prereq {
+-			int verbose;
+-
+-			Prereq(int verbose) : verbose(verbose) {}
+-		} p;
+-
+-		SPR44(Prereq const& req) : p(req) {}
+-
+-		Tree operator()(Color& color, ThreadPool3& threadpool, Tree& tree) {
+-			SPR44Alg spr44(color, threadpool, tree, p.verbose);
+-			spr44.log() << "Performing SPR44 search..." << endl;
+-			spr44.spr_place();
+-			Log vlog(p.verbose + 1);
+-			tree.displaySimpleNewick(vlog.log()) << endl;
+-			return tree;
+-		}
+-	};
+-
+-	using TP3_SPR44 = TPx_X<TP3, SPR44>;
+-
+-	using TP3_Sequential_SPR44 = TPx_Sequential_X<TP3, SPR44>;
+-
+-	static typename TP3_SPR44::Prereq prereq_TP3_SPR44(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP3_SPR44::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	static typename TP3_Sequential_SPR44::Prereq prereq_TP3_Sequential_SPR44(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
+-		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
+-		typename TP3_Sequential_SPR44::Prereq p(verbose, tp);
+-		return p;
+-	}
+-
+-	struct ST_SPR44_ST {
+-		struct Prereq {
+-			int verbose;
+-
+-			Prereq(int verbose) : verbose(verbose) {}
+-		} p;
+-
+-		ST_SPR44_ST(Prereq const& req) : p(req) {}
+-
+-		std::array<Tree, 2> operator()(Color& color, ThreadPool& threadpool, Tree& tree) {
+-			typename ST::Prereq stp(p.verbose);
+-			typename SPR44::Prereq spr44p(p.verbose);
+-			ST st(stp);
+-			Tree tree3 = st(color, threadpool, tree);
+-			Tree tree4 = tree3.deepCopy();
+-			SPR44 spr44(spr44p);
+-			tree4 = spr44(color, threadpool, tree4);
+-			ST st2(stp);
+-			tree4 = st2(color, threadpool, tree4);
+-			return { tree3, tree4 };
+-		}
+-	};
+-
+-	static Tree subsampleProcedure(ConstrainedDP &cdp, Random &random, Color& color, Data const& data, size_t nTaxa, size_t nTrees, size_t nThreads, int verbose) {
+-		Log::setShowThread();
+-		Log log(verbose), vlog(verbose + 1);
+-		log.log() << "Running subsample procedure..." << endl;
+-		vlog.log() << "#Rounds: " << nTrees << endl;
+-		vlog.log() << "#Threads: " << nThreads << endl;
+-		size_t minElements = ARG.get<size_t>("subsample-min");
+-		size_t nElements = data.nElements();
+-
+-		size_t _nPartitions = 1;
+-		while (_nPartitions <= nTrees && nElements / (_nPartitions + 1) >= minElements) _nPartitions++;
+-		size_t nRuns = (nTrees + _nPartitions - 1) / _nPartitions;
+-		// cerr << "nRuns = " << nRuns << endl;
+-		vector<Tree> trees;
+-		for (size_t iRun : std::views::iota((size_t)0, nRuns)) {
+-			size_t iTreeBegin = iRun * nTrees / nRuns;
+-			size_t iTreeEnd = (iRun + 1) * nTrees / nRuns;
+-			size_t nBatches = iTreeEnd - iTreeBegin;
+-			size_t nPartitions = (nBatches + nThreads - 1) / nThreads;
+-			// cerr << "nPartitions = " << nPartitions << endl;
+-			for (size_t iPartition : std::views::iota((size_t)0, nPartitions)) {
+-				size_t iElementBegin = iPartition * nElements / nPartitions;
+-				size_t iElementEnd = (iPartition + 1) * nElements / nPartitions;
+-				size_t iTreeBegin2 = iPartition * nBatches / nPartitions + iTreeBegin;
+-				size_t iTreeEnd2 = (iPartition + 1) * nBatches / nPartitions + iTreeBegin;
+-				//cerr << "iTreeBegin = " << iTreeBegin2 << endl;
+-				//cerr << "iTreeEnd = " << iTreeEnd2 << endl;
+-				//cerr << "iElementBegin = " << iElementBegin << endl;
+-				//cerr << "iElementEnd = " << iElementEnd << endl;
+-				vlog.log() << "Running " << iTreeEnd2 - iTreeBegin2 << " subsampled tree(s) partitioning element(s) [" << iElementBegin << "," << iElementEnd << ")..." << endl;
+-				if (ARG.has("no-two-step") || nTaxa < 200) {
+-					typename Parallel_TP_RP::Prereq p = prereq_Parallel_TP_RP(random, nThreads, iElementBegin, iElementEnd, iTreeEnd2 - iTreeBegin2, nTaxa, verbose);
+-					Parallel_TP_RP job(p);
+-					for (Tree& tree : job(color)) trees.push_back(tree);
+-				}
+-				else {
+-					typename Parallel_TSP::Prereq p = prereq_Parallel_TSP(random, nThreads, iElementBegin, iElementEnd, iTreeEnd2 - iTreeBegin2, nTaxa, verbose);
+-					Parallel_TSP job(p);
+-					for (Tree& tree : job(color)) trees.push_back(tree);
+-				}
+-			}
+-		}
+-		typename TP_Sequential_ST::Prereq tp_sq_stp = prereq_TP_Sequential_ST(nThreads, 0, data.nElements(), verbose);
+-		typename TP3_Sequential_NNI::Prereq tp3_sq_nnip = prereq_TP3_Sequential_NNI(nThreads, 0, data.nElements(), verbose);
+-		TP_Sequential_ST tp_sq_st(tp_sq_stp);
+-		vector<Tree> trees2 = tp_sq_st(color, trees);
+-		for (Tree& tree : trees2) cdp.addTree(tree);
+-		TP3_Sequential_NNI tp3_sq_nni(tp3_sq_nnip);
+-		vector<Tree> trees3 = tp3_sq_nni(color, trees2);
+-		TP_Sequential_ST tp_sq_st2(tp_sq_stp);
+-		vector<Tree> trees4 = tp_sq_st2(color, trees3);
+-		for (Tree& tree : trees4) cdp.addTree(tree);
+-		Tree tree = cdp.optimalUnrootedTree(ZERO);
+-		typename TP_ST::Prereq tp_stp = prereq_TP_ST(nThreads, 0, data.nElements(), verbose);
+-		TP_ST tp_st(tp_stp);
+-		Tree tree2 = tp_st(color, tree);
+-		typename TP3_NNI::Prereq tp3_nnip = prereq_TP3_NNI(nThreads, 0, data.nElements(), verbose);
+-		TP3_NNI tp3_nni(tp3_nnip);
+-		Tree tree3 = tp3_nni(color, tree2);
+-		TP_ST tp_st2(tp_stp);
+-		Tree tree4 = tp_st2(color, tree2);
+-		return tree4;
+-	}
+-
+-	static Tree subsampleProcedure2(ConstrainedDP& cdp, Random& random, Color& color, Data const& data, size_t nTaxa, size_t nTrees, size_t nThreads, int verbose) {
+-		// Log::setShowThread();
+-		Log log(verbose), vlog(verbose + 1);
+-		log.log() << "Running subsample procedure..." << endl;
+-		vlog.log() << "#Rounds: " << nTrees << endl;
+-		vlog.log() << "#Threads: " << nThreads << endl;
+-		size_t minElements = ARG.get<size_t>("subsample-min");
+-		size_t nElements = data.nElements();
+-
+-		size_t _nPartitions = 1;
+-		while (_nPartitions <= nTrees && nElements / (_nPartitions + 1) >= minElements) _nPartitions++;
+-		size_t nRuns = (nTrees + _nPartitions - 1) / _nPartitions;
+-		// cerr << "nRuns = " << nRuns << endl;
+-		for (size_t iRun : std::views::iota((size_t)0, nRuns)) {
+-			size_t iTreeBegin = iRun * nTrees / nRuns;
+-			size_t iTreeEnd = (iRun + 1) * nTrees / nRuns;
+-			size_t nPartitions = iTreeEnd - iTreeBegin;
+-			for (size_t iPartition : std::views::iota((size_t)0, nPartitions)) {
+-				size_t iElementBegin = iPartition * nElements / nPartitions;
+-				size_t iElementEnd = (iPartition + 1) * nElements / nPartitions;
+-				//cerr << "iElementBegin = " << iElementBegin << endl;
+-				//cerr << "iElementEnd = " << iElementEnd << endl;
+-				Tree tree;
+-				if (ARG.has("no-two-step") || nTaxa < 200) {
+-					typename TP_RP::Prereq p = prereq_TP_RP(random, nThreads, iElementBegin, iElementEnd, nTaxa, verbose + 1);
+-					TP_RP job(p);
+-					tree = job(color);
+-				}
+-				else {
+-					typename TSP::Prereq p = prereq_TSP(random, nThreads, iElementBegin, iElementEnd, nTaxa, verbose + 1);
+-					TSP job(p);
+-					tree = job(color);
+-				}
+-				typename TP_ST::Prereq tp_stp = prereq_TP_ST(nThreads, 0, data.nElements(), verbose + 1);
+-				TP_ST tp_st(tp_stp);
+-				Tree tree2 = tp_st(color, tree);
+-				cdp.addTree(tree2);
+-				if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
+-					typename TP3_NNI::Prereq tp3_nnip = prereq_TP3_NNI(nThreads, 0, data.nElements(), verbose + 1);
+-					TP3_NNI tp3_nni(tp3_nnip);
+-					Tree tree3 = tp3_nni(color, tree2);
+-					TP_ST tp_st2(tp_stp);
+-					Tree tree4 = tp_st2(color, tree3);
+-					cdp.addTree(tree4);
+-				}
+-			}
+-		}
+-		{
+-			Tree tree = cdp.optimalUnrootedTree(ZERO);
+-			typename TP_ST::Prereq tp_stp = prereq_TP_ST(nThreads, 0, data.nElements(), verbose);
+-			TP_ST tp_st(tp_stp);
+-			Tree tree2 = tp_st(color, tree);
+-			if constexpr (spr44_algorithm::SPR44_ALGORITHM<SPR44Alg> && nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
+-				score_t lastScore = 0.0, newScore = 0.0;
+-				int nni_spr = 0;
+-				//Tree tree6;
+-				do {
+-					nni_spr++;
+-					lastScore = tree2.get<score_t>(Tree::SCORE);
+-
+-					typename TP3_NNI::Prereq tp3_nnip = prereq_TP3_NNI(nThreads, 0, data.nElements(), verbose);
+-					TP3_NNI tp3_nni(tp3_nnip);
+-					Tree tree3 = tp3_nni(color, tree2);
+-					TP_ST tp_st2(tp_stp);
+-					Tree tree4 = tp_st2(color, tree3);
+-					newScore = tree4.get<score_t>(Tree::SCORE);
+-
+-					typename TP3_SPR44::Prereq tp3_spr44p = prereq_TP3_SPR44(nThreads, 0, data.nElements(), verbose);
+-					TP3_SPR44 tp3_spr44(tp3_spr44p);
+-					Tree tree5 = tp3_spr44(color, tree4);
+-					TP_ST tp_st3(tp_stp);
+-					Tree tree6 = tp_st3(color, tree5);
+-					newScore = tree6.get<score_t>(Tree::SCORE);
+-					if (newScore > lastScore + EPSILON) tree2 = tree6;
+-				} while (newScore > lastScore + EPSILON && nni_spr <= 10);
+-				return tree2;
+-			}
+-			else if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
+-				typename TP3_NNI::Prereq tp3_nnip = prereq_TP3_NNI(nThreads, 0, data.nElements(), verbose);
+-				TP3_NNI tp3_nni(tp3_nnip);
+-				Tree tree3 = tp3_nni(color, tree2);
+-				TP_ST tp_st2(tp_stp);
+-				Tree tree4 = tp_st2(color, tree3);
+-				return tree4;
+-			}
+-			else return tree2;
+-		}
+-	}
+-
+-	static Tree defaultProcedure(ConstrainedDP& cdp, Random& random, Color& color, Data const& data, size_t nTaxa, size_t nTrees, size_t nThreads, int verbose) {
+-		return subsampleProcedure2(cdp, random, color, data, nTaxa, nTrees, nThreads, verbose);
+-	}
+-
+-	static void addGuideTrees(ConstrainedDP& cdp, Color& color, size_t nTaxa, size_t nThreads, size_t nElements, int verbose, vector<Tree> &guides) {
+-		Log const log(verbose + 1);
+-		Log const vlog(verbose + 2);
+-		ThreadPool threadpool(nThreads, 0, nElements);
+-		for (Tree& guide : guides) {
+-			Tree tree = guide.deepCopy();
+-			log.log() << "Adding guide tree to the constrained DP pool:" << endl;
+-			tree.displaySimpleNewick(vlog.log() << "Guide tree: ") << endl;
+-			std::vector<bool> present(nTaxa, false);
+-			for (Tree::Node* const leaf : tree.leaves()) {
+-				size_t const iLeaf = leaf->has<size_t>(Tree::LEAF_ID) ? leaf->get<size_t>(Tree::LEAF_ID) : nTaxa;
+-				if (iLeaf >= nTaxa) {
+-					Log const errlog(-99);
+-					errlog.log() << "Guide tree leaf has no valid LEAF_ID!" << endl;
+-					tree.displaySimpleNewick(errlog.log()) << endl;
+-					exit(1);
+-				}
+-				present[iLeaf] = true;
+-			}
+-			std::vector<size_t> missing;
+-			for (size_t i = 0; i < nTaxa; ++i) if (!present[i]) missing.push_back(i);
+-			if (!missing.empty()) {
+-				log.log() << "Filling " << missing.size() << " missing taxon/taxa by recursive placement..." << endl;
+-				Recursive rp(verbose + 1);
+-				rp(color, threadpool, tree, missing);
+-			}
+-			{
+-				Placement placement(color, threadpool, tree, verbose + 1);
+-				score_t const sc = placement.scoreTree();
+-				log.log() << "Guide tree score = " << std::setprecision(12) << sc << endl;
+-			}
+-			cdp.addTree(tree);
+-		}
+-	}
+-
+-	static Tree heuristSearch(Data const& data, size_t nTaxa, size_t r, size_t s, size_t nThreads, int verbose, Tree f(ConstrainedDP&, Random&, Color&, Data const&, size_t, size_t, size_t, int), vector<Tree> guides = {}) {
+-		Random random;
+-		ConstrainedDP cdp(random, nTaxa, verbose);
+-		Color color(data);
+-		if (!guides.empty()) addGuideTrees(cdp, color, nTaxa, nThreads, data.nElements(), verbose, guides);
+-		Tree tree = f(cdp, random, color, data, nTaxa, r, nThreads, verbose + 1);
+-		score_t lastScore, newScore = tree.get<score_t>(Tree::SCORE);
+-		do {
+-			lastScore = newScore;
+-			tree = f(cdp, random, color, data, nTaxa, s, nThreads, verbose + 1);
+-			newScore = tree.get<score_t>(Tree::SCORE);
+-		} while (newScore > lastScore + EPSILON);
+-		return tree;
+-	}
+-};
+-
+-
+-};
+-
++#ifndef OPTIMIZATION_ALGORITHM_HPP
++#define OPTIMIZATION_ALGORITHM_HPP
++
++#include "placement_algorithm.hpp"
++#include "nni_algorithm.hpp"
++#include "constrained_dp_algorithm.hpp"
++#include "spr44.hpp"
++#include "../constrained_search/placement_plugin.hpp"
++#include "spr_dp/plugin.hpp"
++#include "v3_trace.hpp"
++#include "../divide/plugin.hpp"
++
++namespace optimization_algorithm {
++
++template<class T> concept COLORABLE = stepwise_colorable::STEPWISE_COLORABLE<T>;
++
++using std::size_t;
++using std::vector;
++using std::shared_ptr;
++using std::unique_ptr;
++using std::any;
++using std::cerr;
++using std::endl;
++using common::LogInfo;
++
++template<placement_algorithm::PLACEMENT_ALGORITHM PlacementAlgorithm> class RecursivePlacement : public LogInfo{
++public:
++	RecursivePlacement(int verbose = LogInfo::DEFAULT_VERBOSE) : LogInfo(verbose){}
++
++	common::AnnotatedBinaryTree& operator()(typename PlacementAlgorithm::Color& color, typename PlacementAlgorithm::ThreadPool& threadPool, common::AnnotatedBinaryTree& tree, std::ranges::range auto const& taxa) {
++		if (constrained_search::config.active())
++			return constrained_search::checkpointPlacement<PlacementAlgorithm>(color, threadPool, tree, taxa, verbose);
++		size_t nLeaves = tree.leaves().size();
++		LogInfo const v1log(verbose + 1);
++		LogInfo const v2log(verbose + 2);
++		log() << "Recursive placement..." << endl;
++		for (size_t iTaxon : taxa) {
++			if (nLeaves < 3) tree.emplaceRoot(common::AnnotatedBinaryTree::LEAF_ID, iTaxon);
++			else {
++				tree.displaySimpleNewick(v2log.log() << "Current tree: ") << endl;
++				v1log.log() << "Placing " << nLeaves + 1 << "-th taxon (" << common::taxonName2ID[iTaxon] << ")" << endl;
++				PlacementAlgorithm placement(color, threadPool, tree, verbose + 1);
++				placement.place(iTaxon);
++			}
++			nLeaves++;
++		}
++		tree.displaySimpleNewick(v1log.log() << "Recursively placed tree: ") << endl;
++		return tree;
++	}
++};
++
++ChangeLog logTwoStepPlacement("TwoStepPlacement",
++	"2026-02-05", "Chao Zhang", "Initial version", "minor",
++	"2026-02-26", "Chao Zhang", "Compatible for no NNI implementation", "patch");
++
++template<placement_algorithm::PLACEMENT_ALGORITHM PlacementAlgorithm, typename NNIAlgorithm, typename SPR44Algorithm, bool UNROOTED = true> class TwoStepPlacement : public LogInfo {
++	using Tree = common::AnnotatedBinaryTree;
++
++	size_t nThreads, iElementBegin, iElementEnd;
++
++public:
++	TwoStepPlacement(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose = LogInfo::DEFAULT_VERBOSE) : LogInfo(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd){}
++
++	Tree operator()(typename PlacementAlgorithm::Color& color, std::ranges::range auto const& taxa) {
++		return constrained_search::guardedTwoStep<PlacementAlgorithm>(color, taxa, nThreads, iElementBegin, iElementEnd, verbose,
++			[&](auto const& order) { return build(color, order); });
++	}
++
++private:
++	Tree build(typename PlacementAlgorithm::Color& color, std::ranges::range auto const& taxa) {
++		LogInfo const v1log(verbose + 1);
++		LogInfo const v2log(verbose + 2);
++		LogInfo const v3log(verbose + 3);
++		LogInfo const v4log(verbose + 4);
++		Tree backbone;
++		vector<size_t> taxonOrder;
++		for (size_t iTaxon : taxa) taxonOrder.push_back(iTaxon);
++		size_t nLeaves = taxonOrder.size();
++		size_t nBackboneLeaves = std::sqrt(nLeaves * std::log2(nLeaves));
++		log() << "Two-step placement..." << endl;
++		{
++			v1log.log() << "Building backbone..." << endl;
++			RecursivePlacement<PlacementAlgorithm> backboneRP(verbose + 2);
++			typename PlacementAlgorithm::ThreadPool threadpool(nThreads, iElementBegin, iElementEnd);
++			backboneRP(color, threadpool, backbone, taxonOrder | std::views::take(nBackboneLeaves));
++		}
++		if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlgorithm>){
++			v2log.log() << "Applying NNI moves to backbone..." << endl;
++			typename NNIAlgorithm::ThreadPool threadpool3(nThreads, iElementBegin, iElementEnd);
++			NNIAlgorithm nniAlg(color, threadpool3, backbone, verbose + 1);
++			nniAlg.performNNI();
++		}
++		if constexpr (spr44_algorithm::SPR44_ALGORITHM<SPR44Algorithm>) {
++			v2log.log() << "Applying SPR44 moves to backbone..." << endl;
++			typename SPR44Algorithm::ThreadPool threadpool3(nThreads, iElementBegin, iElementEnd);
++			SPR44Algorithm spr44Alg(color, threadpool3, backbone, verbose + 1);
++			spr44Alg.spr_place();
++		}
++		{
++			v1log.log() << "Determining the branches of placement on backbone..." << endl;
++			typename PlacementAlgorithm::ThreadPool threadpool(nThreads, iElementBegin, iElementEnd);
++			std::unordered_map<Tree::Node*, vector<size_t> > subtreeTaxa;
++			std::unordered_map<size_t, Tree::Node*> branchOfPlacement;
++			{
++				for (size_t iTaxon : taxonOrder | std::views::drop(nBackboneLeaves)) {
++					PlacementAlgorithm placement(color, threadpool, backbone, verbose + 1);
++					v2log.log() << "Determining the branch of placement for " << common::taxonName2ID[iTaxon] << "..." << endl;
++					Tree::Node* branch = placement.optimalPlacement(iTaxon);
++					constrained_search::requirePlacement(branch);
++					if (UNROOTED && (branch == backbone.root()->leftChild() || branch == backbone.root()->rightChild())) branch = backbone.root();
++					branchOfPlacement[iTaxon] = branch;
++					subtreeTaxa[branch].push_back(iTaxon);
++				}
++			}
++			v1log.log() << "Building per branch subtrees..." << endl;
++			std::unordered_map<Tree::Node*, std::tuple<Tree, Tree::Node*, Tree::Node*> > subtrees;
++			vector<size_t> orphans;
++			for (size_t iTaxon : taxonOrder | std::views::drop(nBackboneLeaves)) {
++				Tree::Node* backboneBranch = branchOfPlacement[iTaxon];
++				if (subtrees.contains(backboneBranch)) continue;
++				
++				v2log.log() << "Building the per branch subtree where " << common::taxonName2ID[iTaxon] << " was placed..." << endl;
++				Tree subtree = backbone.deepCopy();
++				vector<size_t> const& taxa2place = subtreeTaxa[backboneBranch];
++				Tree::Node *branch, *sister;
++				std::unordered_set<Tree::Node*> badBranches;
++				if (backboneBranch->isRoot()) {
++					for (Tree::Node* node : subtree.nodes()) {
++						if (node == subtree.root()) continue;
++						if (UNROOTED && node == subtree.root()->leftChild()) continue;
++						if (UNROOTED && node == subtree.root()->rightChild()) continue;
++						badBranches.insert(node);
++					}
++					if (UNROOTED) {
++						branch = subtree.root()->leftChild();
++						sister = subtree.root()->rightChild();
++					}
++					else {
++						branch = subtree.root();
++						sister = nullptr;
++					}
++				}
++				else {
++					vector<bool> location;
++					for (Tree::Node* node = backboneBranch; !node->isRoot(); node = node->parent()) {
++						location.push_back(node == node->parent()->leftChild());
++					}
++					branch = subtree.root();
++					for (bool isLeft : location | std::views::reverse) {
++						branch = (isLeft) ? branch->leftChild() : branch->rightChild();
++					}
++					for (Tree::Node* node : subtree.nodes()) {
++						if (node == branch) continue;
++						badBranches.insert(node);
++					}
++					sister = (location[0]) ? branch->parent()->rightChild() : branch->parent()->leftChild();
++				}
++				for (size_t jTaxon : taxa2place) {
++					v3log.log() << "Try placing " << common::taxonName2ID[jTaxon] << "..." << endl;
++					PlacementAlgorithm placement(color, threadpool, subtree, verbose + 2);
++					Tree::Node* placedBranch = placement.optimalPlacement(jTaxon);
++					if (!placedBranch || badBranches.contains(placedBranch)) {
++						v3log.log() << "Failed! Postponed for later..." << endl;
++						orphans.push_back(jTaxon);
++					}
++					else placedBranch->emplaceAbove(Tree::LEAF_ID, jTaxon);
++					subtree.displaySimpleNewick(v4log.log()) << endl;
++				}
++				subtrees[backboneBranch] = {subtree, branch, sister};
++			}
++			v1log.log() << "Merging per branch subtrees..." << endl;
++			for (auto const& element : subtrees) {
++				Tree::Node* backboneBranch = element.first;
++				auto& [subtree, branch, sister] = element.second;
++				if (backboneBranch->isRoot()) {
++					if (UNROOTED) {
++						// branch == oldSubtree.root()->leftChild();
++						// sister == oldSubtree.root()->rightChild();
++						branch->swapLeftChildren(backbone.root()->leftChild());
++						branch->swapRightChildren(backbone.root()->leftChild());
++						sister->swapLeftChildren(backbone.root()->rightChild());
++						sister->swapRightChildren(backbone.root()->rightChild());
++						subtree.root()->swap(backbone.root());
++					}
++					else {
++						// branch == oldSubtree.root();
++						branch->swapLeftChildren(backbone.root());
++						branch->swapRightChildren(backbone.root());
++						branch->parent()->swap(backbone.root());
++						subtree.root()->swap(backbone.root());
++					}
++				}
++				else {
++					if (backboneBranch == backboneBranch->parent()->rightChild()) backboneBranch->parent()->swapChildren();
++					if (sister == sister->parent()->leftChild()) sister->parent()->swapChildren();
++					branch->swapLeftChildren(backboneBranch);
++					branch->swapRightChildren(backboneBranch);
++					sister->parent()->leftChild()->swap(backboneBranch);
++				}
++				if (constrained_search::config.active()) constrained_search::validate(backbone, false, "TwoStep merge");
++			}
++
++			v1log.log() << "Placing postponed taxa if any..." << endl;
++			{
++				RecursivePlacement<PlacementAlgorithm> orphanRP(verbose + 1);
++				orphanRP(color, threadpool, backbone, orphans);
++			}
++		}
++		backbone.displaySimpleNewick(v1log.log() << "Two-step placed tree: ") << endl;
++		return backbone;
++	}
++};
++
++ChangeLog logTaxonOrderGenerator("TaxonOrderGenerator",
++	"2026-06-14", "Chao Zhang", "Compatible for order prioritizing", "patch");
++
++template<COLORABLE Color, typename Random = common::Random<std::mt19937_64> > class TaxonOrderGenerator {
++public:
++	vector<size_t> operator()(Random& random, size_t nTaxa, int verbose = LogInfo::DEFAULT_VERBOSE) const {
++		LogInfo const log(verbose);
++		vector<size_t> order = random.randomTaxonOrder(nTaxa);
++		if constexpr (stepwise_colorable::TAXON_ORDER_PRIORITIZING<Color>) {
++			log.log() << "Prioritizing taxa ..." << endl;
++			Color::taxonOrderPrioritizing(order);
++		}
++		return order;
++	}
++};
++
++template<COLORABLE C> struct DefaultProcedureAttributes {
++	using Color = C;
++	using score_t = Color::score_t;
++	template<typename T> using Scheduler = thread_pool::SimpleScheduler<T>;
++	using Placement = placement_algorithm::StepwiseColorPlacement<placement_algorithm::StepwiseColorPlacementDefaultAttributes<Color> >;
++	template<typename T> using NNIAlgTemplate = nni_algorithm::StepwiseColorNNI<nni_algorithm::StepwiseColorNNIDefaultAttributes<T> >;
++	template<typename T> using SPR44AlgTemplate = spr44_algorithm::StepwiseColorSPR44<spr44_algorithm::StepwiseColorSPR44DefaultAttributes<T> >;
++	using NNIAlg = common::InstantiateIf<stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE<Color>, NNIAlgTemplate, Color>;
++	using SPR44Alg = common::InstantiateIf<stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE<Color>, SPR44AlgTemplate, Color>;
++	using Random = common::Random<std::mt19937_64>;
++	using TaxonOrder = TaxonOrderGenerator<Color, Random>;
++};
++
++ChangeLog logProcedure("optimization_algorithm::Procedure",
++	"2026-02-13", "Chao Zhang", "Switch to sequential subsample", "patch",
++	"2026-02-26", "Chao Zhang", "Compatible for no NNI implementation", "patch",
++	"2026-06-14", "Chao Zhang", "Compatible for order prioritizing", "patch");
++
++template<typename Attributes> class Procedure {
++public:
++	using Log = LogInfo;
++	using score_t = Attributes::score_t;
++	using Tree = common::AnnotatedBinaryTree;
++	using Random = Attributes::Random;
++	using Color = Attributes::Color;
++	using TaxonOrder = Attributes::TaxonOrder;
++	using Data = Color::SharedConstData;
++	template<typename T> using Scheduler = thread_pool::SimpleScheduler<T>;
++	using ThreadPool = thread_pool::ThreadPool<score_t, Scheduler>;
++	using Placement = Attributes::Placement;
++	using ThreadPool3 = thread_pool::ThreadPool<std::array<score_t, 3>, Scheduler>;
++	using Recursive = RecursivePlacement<Placement>;
++	using NNIAlg = Attributes::NNIAlg;
++	using SPR44Alg = Attributes::SPR44Alg;
++	using TwoStep = TwoStepPlacement<Placement, NNIAlg, SPR44Alg>;
++	using ConstrainedDP = constrained_dp_algorithm::ConstrainedDP<score_t, Random>;
++	static score_t constexpr ZERO = Placement::ZERO;
++	static score_t constexpr EPSILON = Color::EPSILON;
++	static TaxonOrder const TAXON_ORDER;
++
++	struct RP {
++		struct Prereq {
++			int verbose;
++			vector<size_t> taxa;
++
++			Prereq(int verbose, const vector<size_t>& taxa) : verbose(verbose), taxa(taxa) {}
++		} p;
++
++		RP(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color, ThreadPool& threadpool, Tree tree) {
++			Log log(p.verbose);
++			log.log() << "Running recursive placement (RP) procedure..." << endl;
++			Recursive rp(p.verbose);
++			rp(color, threadpool, tree, p.taxa);
++			return tree;
++		}
++
++		Tree operator()(Color& color, ThreadPool& threadpool) {
++			Tree tree;
++			return (*this)(color, threadpool, tree, p.taxa);
++		}
++	};
++
++	struct TSP {
++		struct Prereq {
++			int verbose;
++			size_t nThreads, iElementBegin, iElementEnd;
++			vector<size_t> taxa;
++
++			Prereq(int verbose, size_t nThreads, size_t iElementBegin, size_t iElementEnd, const vector<size_t>& taxa) : verbose(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd), taxa(taxa) {}
++		} p;
++
++		TSP(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color) {
++			TwoStep tsp(p.nThreads, p.iElementBegin, p.iElementEnd, p.verbose);
++			return tsp(color, p.taxa);
++		}
++	};
++
++	template<typename X> struct TPX {
++		struct Prereq {
++			int verbose;
++			size_t nThreads, iElementBegin, iElementEnd;
++
++			Prereq(int verbose, size_t nThreads, size_t iElementBegin, size_t iElementEnd) : verbose(verbose), nThreads(nThreads), iElementBegin(iElementBegin), iElementEnd(iElementEnd) {}
++		} p;
++
++		TPX(Prereq const& req) : p(req) {}
++
++		shared_ptr<X> operator()() {
++			Log log(p.verbose), vlog(p.verbose + 1);
++			log.log() << "Generating thread pool (TP) with " << p.nThreads << " thread(s)..." << endl;
++			vlog.log() << "Covering data range [" << p.iElementBegin << "," << p.iElementEnd << ")" << endl;
++			shared_ptr<X> threadpool(new X(p.nThreads, p.iElementBegin, p.iElementEnd) );
++			return threadpool;
++		}
++	};
++
++	using TP = TPX<ThreadPool>;
++	using TP3 = TPX<ThreadPool3>;
++
++	template<typename TPx, typename X> struct TPx_X {
++		struct Prereq {
++			typename X::Prereq x;
++			typename TPx::Prereq tp;
++			Prereq(X::Prereq const& x, typename TPx::Prereq const& tp) : x(x), tp(tp) {}
++		} p;
++
++		TPx_X(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color, Tree& tree) {
++			TPx tp(p.tp);
++			X x(p.x);
++			auto threadpool = tp();
++			return x(color, *threadpool, tree);
++		}
++
++		Tree operator()(Color& color) {
++			Tree tree;
++			return (*this)(color, tree);
++		}
++	};
++
++	using TP_RP = TPx_X<TP, RP>;
++
++	template<typename X> struct Parallel_X {
++		struct Prereq {
++			int verbose;
++			vector<typename X::Prereq> jobs;
++
++			Prereq(int verbose, const vector<typename X::Prereq>& jobs) : verbose(verbose), jobs(jobs) {}
++		} p;
++
++		Parallel_X(Prereq const& req) : p(req) {}
++
++		vector<Tree> operator()(Color& color) {
++			size_t nJobs = p.jobs.size();
++			vector<std::thread> thrds;
++			vector<Tree> trees(nJobs);
++			for (size_t iJob : std::views::iota((size_t)1, nJobs)) {
++				Tree& tree = trees[iJob];
++				thrds.emplace_back([this, iJob, &color, &tree]() {
++					X job(p.jobs[iJob]);
++					tree = job(color);
++				});
++			}
++			X job0(p.jobs[0]);
++			trees[0] = job0(color);
++			for (auto& t : thrds) t.join();
++			return trees;
++		}
++	};
++
++	using Parallel_TP_RP = Parallel_X<TP_RP>;
++	using Parallel_TSP = Parallel_X<TSP>;
++
++	static typename TP_RP::Prereq prereq_TP_RP(Random& random, size_t nThreads, size_t iElementBegin, size_t iElementEnd, size_t nTaxa, int verbose) {
++		typename RP::Prereq rp(verbose, TAXON_ORDER(random, nTaxa, verbose + 1));
++		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP_RP::Prereq p(rp, tp);
++		return p;
++	}
++
++	static typename Parallel_TP_RP::Prereq prereq_Parallel_TP_RP(Random &random, size_t nThreads, size_t iTotalElementBegin, size_t iTotalElementEnd, size_t nParallel, size_t nTaxa, int verbose) {
++		vector<typename TP_RP::Prereq> jobs;
++		size_t nElements = iTotalElementEnd - iTotalElementBegin;
++		for (size_t iParallel : std::views::iota((size_t)0, nParallel)) {
++			size_t iThreadBegin = iParallel * nThreads / nParallel;
++			size_t iThreadEnd = (iParallel + 1) * nThreads / nParallel;
++			size_t iElementBegin = iParallel * nElements / nParallel + iTotalElementBegin;
++			size_t iElementEnd = (iParallel + 1) * nElements / nParallel + iTotalElementBegin;
++
++			typename RP::Prereq rp(verbose + 1, TAXON_ORDER(random, nTaxa, verbose + 1));
++			typename TP::Prereq tp(verbose + 2, iThreadEnd - iThreadBegin, iElementBegin, iElementEnd);
++			jobs.emplace_back(rp, tp);
++		}
++		typename Parallel_TP_RP::Prereq p(verbose, jobs);
++		return p;
++	}
++
++	static typename TSP::Prereq prereq_TSP(Random& random, size_t nThreads, size_t iElementBegin, size_t iElementEnd, size_t nTaxa, int verbose) {
++		typename TSP::Prereq p(verbose, nThreads, iElementBegin, iElementEnd, TAXON_ORDER(random, nTaxa, verbose + 1));
++		return p;
++	}
++
++	static typename Parallel_TSP::Prereq prereq_Parallel_TSP(Random& random, size_t nThreads, size_t iTotalElementBegin, size_t iTotalElementEnd, size_t nParallel, size_t nTaxa, int verbose) {
++		vector<typename TSP::Prereq> jobs;
++		size_t nElements = iTotalElementEnd - iTotalElementBegin;
++		for (size_t iParallel : std::views::iota((size_t)0, nParallel)) {
++			size_t iThreadBegin = iParallel * nThreads / nParallel;
++			size_t iThreadEnd = (iParallel + 1) * nThreads / nParallel;
++			size_t iElementBegin = iParallel * nElements / nParallel + iTotalElementBegin;
++			size_t iElementEnd = (iParallel + 1) * nElements / nParallel + iTotalElementBegin;
++
++			typename TSP::Prereq tsp(verbose + 1, iThreadEnd - iThreadBegin, iElementBegin, iElementEnd, TAXON_ORDER(random, nTaxa, verbose + 2));
++			jobs.emplace_back(tsp);
++		}
++		typename Parallel_TSP::Prereq p(verbose, jobs);
++		return p;
++	}
++
++	struct ST {
++		struct Prereq {
++			int verbose;
++
++			Prereq(int verbose) : verbose(verbose) {}
++		} p;
++
++		ST(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color, ThreadPool& threadpool, Tree& tree) {
++			Placement placement(color, threadpool, tree, p.verbose);
++			score_t score = placement.scoreTree();
++			placement.log() << "Score: " <<std::setprecision(12) << score << endl;
++			Log vlog(p.verbose + 1);
++			tree.displaySimpleNewick(vlog.log()) << endl;
++			return tree;
++		}
++	};
++
++	template<typename TPx, typename X> struct TPx_Sequential_X {
++		struct Prereq {
++			int verbose;
++			typename TPx::Prereq tp;
++
++			Prereq(int verbose, typename TPx::Prereq const& tp) : verbose(verbose), tp(tp) {}
++		} p;
++
++		TPx_Sequential_X(Prereq const& req) : p(req) {}
++
++		vector<Tree> operator()(Color& color, vector<Tree>& input) {
++			TPx tp(p.tp);
++			auto threadpool = tp();
++			vector<Tree> output;
++			for (Tree& tree : input) {
++				typename X::Prereq xp(p.verbose + 1);
++				X x(xp);
++				output.push_back(x(color, *threadpool, tree));
++			}
++			return output;
++		}
++	};
++
++	using TP_ST = TPx_X<TP, ST>;
++
++	using TP_Sequential_ST = TPx_Sequential_X<TP, ST>;
++
++	static typename TP_ST::Prereq prereq_TP_ST(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP_ST::Prereq p(verbose, tp);
++		return p;
++	}
++
++	static typename TP_Sequential_ST::Prereq prereq_TP_Sequential_ST(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP_Sequential_ST::Prereq p(verbose, tp);
++		return p;
++	}
++
++	struct TP_Sequential_ST_CDP_ST {
++		struct Prereq {
++			int verbose;
++			typename TP::Prereq tp;
++
++			Prereq(int verbose, typename TP::Prereq const& tp) : verbose(verbose), tp(tp) {}
++		} p;
++
++		TP_Sequential_ST_CDP_ST(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color, vector<Tree>& trees, ConstrainedDP& cdp) {
++			TP tp(p.tp);
++			shared_ptr<ThreadPool> threadpool = tp();
++			for (Tree& tree : trees) {
++				typename ST::Prereq stp(p.verbose + 1);
++				ST st(stp);
++				constrained_search::addLegalTree(cdp, st(color, *threadpool, tree));
++			}
++			typename ST::Prereq stp(p.verbose);
++			ST st(stp);
++			Tree tree = cdp.optimalUnrootedTree(ZERO);
++			return st(color, *threadpool, tree);
++		}
++	};
++
++	static typename TP_Sequential_ST_CDP_ST::Prereq prereq_TP_Sequential_ST_CDP_ST(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP_Sequential_ST_CDP_ST::Prereq p(verbose, tp);
++		return p;
++	}
++
++	struct NNI {
++		struct Prereq {
++			int verbose;
++
++			Prereq(int verbose) : verbose(verbose) {}
++		} p;
++
++		NNI(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color, ThreadPool3& threadpool, Tree& tree) {
++			NNIAlg nni(color, threadpool, tree, p.verbose);
++			nni.log() << "Performing NNI search..." << endl;
++			nni.performNNI();
++			Log vlog(p.verbose + 1);
++			tree.displaySimpleNewick(vlog.log()) << endl;
++			return tree;
++		}
++	};
++
++	using TP3_NNI = TPx_X<TP3, NNI>;
++
++	using TP3_Sequential_NNI = TPx_Sequential_X<TP3, NNI>;
++
++	static typename TP3_NNI::Prereq prereq_TP3_NNI(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP3_NNI::Prereq p(verbose, tp);
++		return p;
++	}
++
++	static typename TP3_Sequential_NNI::Prereq prereq_TP3_Sequential_NNI(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP3_Sequential_NNI::Prereq p(verbose, tp);
++		return p;
++	}
++
++	struct ST_NNI_ST {
++		struct Prereq {
++			int verbose;
++
++			Prereq(int verbose) : verbose(verbose) {}
++		} p;
++
++		ST_NNI_ST(Prereq const& req) : p(req) {}
++
++		std::array<Tree, 2> operator()(Color& color, ThreadPool& threadpool, Tree& tree) {
++			typename ST::Prereq stp(p.verbose);
++			typename NNI::Prereq nnip(p.verbose);
++			ST st(stp);
++			Tree tree1 = st(color, threadpool, tree);
++			Tree tree2 = tree1.deepCopy();
++			NNI nni(nnip);
++			tree2 = nni(color, threadpool, tree2);
++			ST st2(stp);
++			tree2 = st2(color, threadpool, tree2);
++			return { tree1, tree2 };
++		}
++	};
++
++	struct SPR44 {
++		struct Prereq {
++			int verbose;
++
++			Prereq(int verbose) : verbose(verbose) {}
++		} p;
++
++		SPR44(Prereq const& req) : p(req) {}
++
++		Tree operator()(Color& color, ThreadPool3& threadpool, Tree& tree) {
++			SPR44Alg spr44(color, threadpool, tree, p.verbose);
++			spr44.log() << "Performing SPR44 search..." << endl;
++			spr44.spr_place();
++			Log vlog(p.verbose + 1);
++			tree.displaySimpleNewick(vlog.log()) << endl;
++			return tree;
++		}
++	};
++
++	using TP3_SPR44 = TPx_X<TP3, SPR44>;
++
++	using TP3_Sequential_SPR44 = TPx_Sequential_X<TP3, SPR44>;
++
++	static typename TP3_SPR44::Prereq prereq_TP3_SPR44(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP3_SPR44::Prereq p(verbose, tp);
++		return p;
++	}
++
++	static typename TP3_Sequential_SPR44::Prereq prereq_TP3_Sequential_SPR44(size_t nThreads, size_t iElementBegin, size_t iElementEnd, int verbose) {
++		typename TP3::Prereq tp(verbose + 1, nThreads, iElementBegin, iElementEnd);
++		typename TP3_Sequential_SPR44::Prereq p(verbose, tp);
++		return p;
++	}
++
++	struct ST_SPR44_ST {
++		struct Prereq {
++			int verbose;
++
++			Prereq(int verbose) : verbose(verbose) {}
++		} p;
++
++		ST_SPR44_ST(Prereq const& req) : p(req) {}
++
++		std::array<Tree, 2> operator()(Color& color, ThreadPool& threadpool, Tree& tree) {
++			typename ST::Prereq stp(p.verbose);
++			typename SPR44::Prereq spr44p(p.verbose);
++			ST st(stp);
++			Tree tree3 = st(color, threadpool, tree);
++			Tree tree4 = tree3.deepCopy();
++			SPR44 spr44(spr44p);
++			tree4 = spr44(color, threadpool, tree4);
++			ST st2(stp);
++			tree4 = st2(color, threadpool, tree4);
++			return { tree3, tree4 };
++		}
++	};
++
++	static Tree subsampleProcedure(ConstrainedDP &cdp, Random &random, Color& color, Data const& data, size_t nTaxa, size_t nTrees, size_t nThreads, int verbose) {
++		Log::setShowThread();
++		Log log(verbose), vlog(verbose + 1);
++		log.log() << "Running subsample procedure..." << endl;
++		vlog.log() << "#Rounds: " << nTrees << endl;
++		vlog.log() << "#Threads: " << nThreads << endl;
++		size_t minElements = ARG.get<size_t>("subsample-min");
++		size_t nElements = data.nElements();
++
++		size_t _nPartitions = 1;
++		while (_nPartitions <= nTrees && nElements / (_nPartitions + 1) >= minElements) _nPartitions++;
++		size_t nRuns = (nTrees + _nPartitions - 1) / _nPartitions;
++		// cerr << "nRuns = " << nRuns << endl;
++		vector<Tree> trees;
++		for (size_t iRun : std::views::iota((size_t)0, nRuns)) {
++			size_t iTreeBegin = iRun * nTrees / nRuns;
++			size_t iTreeEnd = (iRun + 1) * nTrees / nRuns;
++			size_t nBatches = iTreeEnd - iTreeBegin;
++			size_t nPartitions = (nBatches + nThreads - 1) / nThreads;
++			// cerr << "nPartitions = " << nPartitions << endl;
++			for (size_t iPartition : std::views::iota((size_t)0, nPartitions)) {
++				size_t iElementBegin = iPartition * nElements / nPartitions;
++				size_t iElementEnd = (iPartition + 1) * nElements / nPartitions;
++				size_t iTreeBegin2 = iPartition * nBatches / nPartitions + iTreeBegin;
++				size_t iTreeEnd2 = (iPartition + 1) * nBatches / nPartitions + iTreeBegin;
++				//cerr << "iTreeBegin = " << iTreeBegin2 << endl;
++				//cerr << "iTreeEnd = " << iTreeEnd2 << endl;
++				//cerr << "iElementBegin = " << iElementBegin << endl;
++				//cerr << "iElementEnd = " << iElementEnd << endl;
++				vlog.log() << "Running " << iTreeEnd2 - iTreeBegin2 << " subsampled tree(s) partitioning element(s) [" << iElementBegin << "," << iElementEnd << ")..." << endl;
++				if (ARG.has("no-two-step") || nTaxa < 200) {
++					typename Parallel_TP_RP::Prereq p = prereq_Parallel_TP_RP(random, nThreads, iElementBegin, iElementEnd, iTreeEnd2 - iTreeBegin2, nTaxa, verbose);
++					Parallel_TP_RP job(p);
++					for (Tree& tree : job(color)) trees.push_back(tree);
++				}
++				else {
++					typename Parallel_TSP::Prereq p = prereq_Parallel_TSP(random, nThreads, iElementBegin, iElementEnd, iTreeEnd2 - iTreeBegin2, nTaxa, verbose);
++					Parallel_TSP job(p);
++					for (Tree& tree : job(color)) trees.push_back(tree);
++				}
++			}
++		}
++		typename TP_Sequential_ST::Prereq tp_sq_stp = prereq_TP_Sequential_ST(nThreads, 0, data.nElements(), verbose);
++		typename TP3_Sequential_NNI::Prereq tp3_sq_nnip = prereq_TP3_Sequential_NNI(nThreads, 0, data.nElements(), verbose);
++		TP_Sequential_ST tp_sq_st(tp_sq_stp);
++		vector<Tree> trees2 = tp_sq_st(color, trees);
++		for (Tree& tree : trees2) constrained_search::addLegalTree(cdp, tree);
++		TP3_Sequential_NNI tp3_sq_nni(tp3_sq_nnip);
++		vector<Tree> trees3 = tp3_sq_nni(color, trees2);
++		TP_Sequential_ST tp_sq_st2(tp_sq_stp);
++		vector<Tree> trees4 = tp_sq_st2(color, trees3);
++		for (Tree& tree : trees4) constrained_search::addLegalTree(cdp, tree);
++		Tree tree = cdp.optimalUnrootedTree(ZERO);
++		typename TP_ST::Prereq tp_stp = prereq_TP_ST(nThreads, 0, data.nElements(), verbose);
++		TP_ST tp_st(tp_stp);
++		Tree tree2 = tp_st(color, tree);
++		typename TP3_NNI::Prereq tp3_nnip = prereq_TP3_NNI(nThreads, 0, data.nElements(), verbose);
++		TP3_NNI tp3_nni(tp3_nnip);
++		Tree tree3 = tp3_nni(color, tree2);
++		TP_ST tp_st2(tp_stp);
++		Tree tree4 = tp_st2(color, tree2);
++		return tree4;
++	}
++
++	static Tree subsampleProcedure2(ConstrainedDP& cdp, Random& random, Color& color, Data const& data, size_t nTaxa, size_t nTrees, size_t nThreads, int verbose) {
++        auto& trace = aster_ps::trace;
++        ++trace.batch;
++        const size_t nElements = data.nElements();
++        const size_t minimum = std::max<size_t>(1, ARG.get<size_t>("subsample-min"));
++        const size_t partitions = std::clamp(nElements / minimum, size_t(1), nTrees);
++        const size_t nRuns = (nTrees + partitions - 1) / partitions;
++        auto score = [&](Tree t) {
++            TP_ST job(prereq_TP_ST(nThreads, 0, nElements, verbose + 1));
++            return job(color, t);
++        };
++        auto nni = [&](Tree t) {
++            if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
++                TP3_NNI job(prereq_TP3_NNI(nThreads, 0, nElements, verbose + 1));
++                t = job(color, t);
++                return score(t);
++            }
++            else return t;
++        };
++        auto value = [](Tree& t){ return t.get<score_t>(Tree::SCORE); };
++        Tree guide;
++        // Both stages use the same gate. The original split DP only sees complete legal trees.
++        auto submit = [&](Tree t, size_t index, bool divide) {
++            t = score(t);
++            constrained_search::addLegalTree(cdp, t);
++            auto raw = value(t);
++            trace.record(divide ? "divide" : "ordinary", index, ZERO, raw, t);
++            if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
++                t = nni(t);
++                constrained_search::addLegalTree(cdp, t);
++                trace.record("candidate_nni", index, raw, value(t), t);
++            }
++            if (index == 1 && !ARG.has("no-divide")) guide = t.deepCopy();
++        };
++        for (size_t run = 0; run < nRuns; ++run) {
++            const size_t first = run * nTrees / nRuns, count = (run+1) * nTrees / nRuns - first;
++            for (size_t j = 0; j < count; ++j) {
++                const size_t lo = j * nElements / count, hi = (j+1) * nElements / count;
++                if (ARG.has("no-two-step") || nTaxa < 200) {
++                    TP_RP job(prereq_TP_RP(random, nThreads, lo, hi, nTaxa, verbose + 1));
++                    submit(job(color), first + j + 1, false);
++                } else {
++                    TSP job(prereq_TSP(random, nThreads, lo, hi, nTaxa, verbose + 1));
++                    submit(job(color), first + j + 1, false);
++                }
++            }
++        }
++        if (!ARG.has("no-divide")) {
++            Tree extra = ada_divide::build<Procedure>(color, data, nTaxa, nThreads, verbose + 1, trace.batch, guide);
++            submit(extra, nTrees + 1, true);
++        }
++        Tree current = score(cdp.optimalUnrootedTree(ZERO));
++        trace.record("pool_dp", 0, ZERO, value(current), current);
++        if constexpr (nni_algorithm::NNI_ALGORITHM<NNIAlg>) {
++            for (size_t round = 1; round <= 6; ++round) {
++                const auto start = value(current);
++                Tree next = nni(current.deepCopy());
++                trace.record("nni", round, start, value(next), next);
++                if (value(next) > start + EPSILON) current = next;
++                if constexpr (stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE<Color>) {
++                    const auto before = value(current);
++                    Tree trial = current.deepCopy();
++                    {
++                        typename spr_v1::Search<Color>::ThreadPool pool(nThreads, 0, nElements);
++                        spr_v1::Search<Color> search(color, pool, trial, verbose + 1);
++                        search.spr_place();
++                    }
++                    if (spr_v1::last_run.selected) {
++                        trial = score(trial);
++                        if (value(trial) > before + EPSILON) current = trial;
++                    }
++                    trace.record("spr", round, before, value(current), current, true);
++                }
++                if (!(value(current) > start + EPSILON)) break;
++            }
++        }
++        return current;
++    }
++
++	static Tree defaultProcedure(ConstrainedDP& cdp, Random& random, Color& color, Data const& data, size_t nTaxa, size_t nTrees, size_t nThreads, int verbose) {
++		return subsampleProcedure2(cdp, random, color, data, nTaxa, nTrees, nThreads, verbose);
++	}
++
++	static void addGuideTrees(ConstrainedDP& cdp, Color& color, size_t nTaxa, size_t nThreads, size_t nElements, int verbose, vector<Tree> &guides) {
++		Log const log(verbose + 1);
++		Log const vlog(verbose + 2);
++		ThreadPool threadpool(nThreads, 0, nElements);
++		for (Tree& guide : guides) {
++			Tree tree = guide.deepCopy();
++			log.log() << "Adding guide tree to the constrained DP pool:" << endl;
++			tree.displaySimpleNewick(vlog.log() << "Guide tree: ") << endl;
++			std::vector<bool> present(nTaxa, false);
++			for (Tree::Node* const leaf : tree.leaves()) {
++				size_t const iLeaf = leaf->has<size_t>(Tree::LEAF_ID) ? leaf->get<size_t>(Tree::LEAF_ID) : nTaxa;
++				if (iLeaf >= nTaxa) {
++					Log const errlog(-99);
++					errlog.log() << "Guide tree leaf has no valid LEAF_ID!" << endl;
++					tree.displaySimpleNewick(errlog.log()) << endl;
++					exit(1);
++				}
++				present[iLeaf] = true;
++			}
++			std::vector<size_t> missing;
++			for (size_t i = 0; i < nTaxa; ++i) if (!present[i]) missing.push_back(i);
++			if (!missing.empty()) {
++				log.log() << "Filling " << missing.size() << " missing taxon/taxa by recursive placement..." << endl;
++				Recursive rp(verbose + 1);
++				rp(color, threadpool, tree, missing);
++			}
++			{
++				Placement placement(color, threadpool, tree, verbose + 1);
++				score_t const sc = placement.scoreTree();
++				log.log() << "Guide tree score = " << std::setprecision(12) << sc << endl;
++			}
++			constrained_search::addLegalTree(cdp, tree);
++		}
++	}
++
++	static Tree heuristSearch(Data const& data, size_t nTaxa, size_t r, size_t s, size_t nThreads, int verbose, Tree f(ConstrainedDP&, Random&, Color&, Data const&, size_t, size_t, size_t, int), vector<Tree> guides = {}) {
++		Random random;
++		ConstrainedDP cdp(random, nTaxa, verbose);
++		Color color(data);
++		if (!guides.empty()) addGuideTrees(cdp, color, nTaxa, nThreads, data.nElements(), verbose, guides);
++        aster_ps::trace.begin();
++        spr_v1::single_only = ARG.has("spr-single");
++        const auto limit = ARG.get<size_t>("max-batches");
++        Tree best = f(cdp, random, color, data, nTaxa, r, nThreads, verbose + 1);
++        while (!limit || aster_ps::trace.batch < limit) {
++            Tree next = f(cdp, random, color, data, nTaxa, s, nThreads, verbose + 1);
++            if (!(next.get<score_t>(Tree::SCORE) > best.get<score_t>(Tree::SCORE) + EPSILON)) break;
++            best = std::move(next);
++        }
++        score_t finalScore = best.get<score_t>(Tree::SCORE);
++        aster_ps::trace.record("final", 0, finalScore, finalScore, best);
++        return best;
++	}
++};
++
++
++};
++
+ #endif
+\ No newline at end of file
+--- a/src/spr44.hpp
++++ b/src/spr44.hpp
+@@ -4,6 +4,7 @@
+ #include "common.hpp"
+ #include "stepwise_colorable.hpp"
+ #include "threadpool.hpp"
++#include "../constrained_search/search_hooks.hpp"
+ 
+ namespace spr44_algorithm {
+ 
+@@ -119,6 +120,7 @@
+ 		thread_pool::Instruction<array<score_t, 3> > instr;
+ 		std::queue<array<score_t, 3> > results;
+ 		std::unordered_map<Tree::Node*, size_t> leafId;
++		constrained_search::SPRContext constraintContext;
+ 
+ 		size_t nBootstraps = 0;
+ 		size_t wordsPerNode = 0;
+@@ -284,6 +286,7 @@
+ 		}
+ 
+ 		template<bool SPR44> tuple<score_t, Tree::Node*> optimalPlacement(Tree& tree, Tree::Node* treeSlice, void annotator(Tree::Node*, score_t, score_t, score_t)) noexcept {
++			if constexpr (SPR44) constraintContext.beginPrune(treeSlice);
+ 			vector<Tree::Node*> leafId_Slice = {};
+ 			treeSlice->subtreeLeaves(leafId_Slice);
+ 
+@@ -302,12 +305,13 @@
+ 					}
+ 				}
+ 
+-				auto it = std::max_element(
++				auto it = constrained_search::selectBestLegal(
+ 					ans.begin(),
+ 					ans.end(),
+ 					[](auto const& a, auto const& b) {
+ 						return a.first < b.first;
+-					}
++					},
++					constraintContext
+ 				);
+ 				(*it).first -= standard_ans;
+ 				return *it;
+@@ -568,6 +572,7 @@
+ 		template<bool SPR44> tuple<score_t, Tree::Node*, Tree::Node*, bool> optimalSpr44(void annotator(Tree::Node*, score_t, score_t, score_t), size_t N_BOOTSTRAPS) noexcept {
+ 			dfs(tree.root(), 0, 0);
+ 			if constexpr (SPR44) {
++				constraintContext.prepare(tree);
+ 				final_ans.clear();
+ 				final_ans = regraft<SPR44>(tree, tree.root()->leftChild(), annotator);
+ 				final_ans = regraft<SPR44>(tree, tree.root()->rightChild(), annotator);
+--- /dev/null
++++ b/src/spr_dp/plugin.hpp
+@@ -0,0 +1,76 @@
++#pragma once
++
++#include "../stepwise_colorable.hpp"
++#include "../threadpool.hpp"
++#include "selection.hpp"
++#include "topology.hpp"
++#include "scoring.hpp"
++#include "../../constrained_search/spr_mask.hpp"
++
++namespace spr_v1 {
++
++struct RunStatistics {
++    std::size_t total = 0, legal = 0, selected = 0;
++    long double best = 0, gain = 0;
++};
++inline thread_local RunStatistics last_run;
++inline thread_local bool single_only = false;
++
++// The search interface is independent of SPR44's branch-support annotator.
++template<class T>
++concept SearchPlugin = requires(typename T::Color& color, typename T::ThreadPool& pool,
++                                common::AnnotatedBinaryTree& tree, T& plugin, int verbose) {
++    T{color, pool, tree, verbose};
++    { plugin.spr_place() } -> std::same_as<void>;
++};
++
++template<stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE Backend>
++class Search : public common::LogInfo {
++public:
++    using Color = Backend;
++    using score_t = typename Color::score_t;
++    using ThreadPool = thread_pool::ThreadPool<std::array<score_t, 3>, thread_pool::SimpleScheduler>;
++    using Tree = common::AnnotatedBinaryTree;
++
++    Search(Color& color, ThreadPool& pool, Tree& tree, int verbose = common::LogInfo::DEFAULT_VERBOSE)
++        : common::LogInfo(verbose), color_(color), pool_(pool), tree_(tree) {}
++
++    void spr_place() {
++        last_run = {};
++        const Topology topology(tree_);
++        if (topology.neighbors.size() < 6) return; // An unrooted quartet has six vertices.
++        constrained_search::DirectedSprMask mask(topology.taxon);
++        // Nonpositive gains cannot improve a vertex-disjoint packing.
++        const auto candidates = scoreMoves(color_, pool_, topology, &mask, true);
++        last_run.total = mask.total;
++        last_run.legal = mask.legal;
++        std::vector<std::size_t> selected;
++        if (!candidates.empty()) {
++            const auto best = std::max_element(candidates.begin(), candidates.end(),
++                [](auto const& a, auto const& b) { return b.gain > a.gain; });
++            last_run.best = static_cast<long double>(best->gain);
++            if (single_only) selected.push_back(static_cast<std::size_t>(best - candidates.begin()));
++            else selected = selectMoves(topology.neighbors, topology.rootEdge, candidates);
++        }
++        score_t gain = Color::ZERO;
++        for (auto index : selected) gain += candidates[index].gain;
++        last_run.selected = selected.size();
++        last_run.gain = static_cast<long double>(gain);
++        this->log() << (single_only ? "SPR single" : "SPR DP") << ": candidates=" << last_run.total
++                    << " legal=" << last_run.legal << " selected=" << selected.size()
++                    << " quartet_gain=" << std::setprecision(12) << gain << std::endl;
++        if (!selected.empty()) {
++            auto next = topology.apply(candidates, selected);
++            if (constrained_search::config.active())
++                constrained_search::validate(next, true, "SPR reconstruction");
++            tree_ = std::move(next);
++        }
++    }
++
++private:
++    Color& color_;
++    ThreadPool& pool_;
++    Tree& tree_;
++};
++
++} // namespace spr_v1
+--- /dev/null
++++ b/src/spr_dp/scoring.hpp
+@@ -0,0 +1,202 @@
++#ifndef SPR_V1_SCORING_HPP
++#define SPR_V1_SCORING_HPP
++
++#include "selection.hpp"
++#include "topology.hpp"
++#include "../stepwise_colorable.hpp"
++#include "../threadpool.hpp"
++#include <type_traits>
++
++namespace spr_v1 {
++
++// Gains use the backend's native FOUR-color units, exactly as SPR44 does.
++// They are not necessarily in Placement::scoreTree() units (e.g. SISTER and
++// CASTER have a fixed positive normalization factor). No quartet enumeration
++// or backend-specific weighting/normalization is performed here.
++// Precondition: Color has no currently colored taxa; Pool covers the desired
++// elements and reduces arrays of three scores. Every source scan clears all
++// colors before returning. Topology and the original displayed root are read-only.
++template<class Color, class Pool, class Mask = void>
++std::vector<Candidate<typename Color::score_t>>
++scoreMoves(Color& color, Pool& pool, const Topology& topology,
++           Mask* mask = nullptr, bool positiveOnly = false) {
++    static_assert(stepwise_colorable::QUADRIPARTITION_STEPWISE_COLORABLE<Color>);
++    using Score = typename Color::score_t;
++    using Quad = std::array<Score, 3>;
++    using Instr = thread_pool::Instruction<Quad>;
++    const int n = static_cast<int>(topology.neighbors.size());
++    const auto noTaxon = std::numeric_limits<std::size_t>::max();
++    std::vector<Candidate<Score>> candidates;
++    if (n < 4) return candidates;
++    if constexpr (!std::is_void_v<Mask>)
++        if (!mask) throw std::invalid_argument("SPR scoring received a null mask");
++
++    struct ModeGuard {
++        Color& color;
++        explicit ModeGuard(Color& c) : color(c) {
++            if constexpr (stepwise_colorable::SET_QUADRIPARTITION_MODE<Color>)
++                color.setQuadripartitionMode(true);
++        }
++        ~ModeGuard() {
++            if constexpr (stepwise_colorable::SET_QUADRIPARTITION_MODE<Color>)
++                color.setQuadripartitionMode(false);
++        }
++    } mode(color);
++
++    for (int inside = 0; inside < n; ++inside) {
++        for (int cut : topology.neighbors[inside]) {
++            if (cut < 0 || topology.taxon[cut] != noTaxon) continue;
++
++            // Build a temporary orientation of the residual component. This
++            // does not reroot or edit the input tree or the selection DP.
++            std::vector<int> parent(n, -2), order;
++            std::vector<std::array<int, 2>> children(n, {-1, -1});
++            std::vector<std::size_t> size(n, 0), begin(n, 0), end(n, 0);
++            parent[cut] = inside;
++            order.push_back(cut);
++            for (std::size_t i = 0; i < order.size(); ++i) {
++                const int v = order[i];
++                int count = 0;
++                for (int w : topology.neighbors[v]) {
++                    if (w < 0 || w == parent[v]) continue;
++                    if (count == 2 || parent[w] != -2)
++                        throw std::runtime_error("SPR scoring requires a binary acyclic topology");
++                    children[v][count++] = w;
++                    parent[w] = v;
++                    order.push_back(w);
++                }
++                if ((topology.taxon[v] == noTaxon && count != 2) ||
++                    (topology.taxon[v] != noTaxon && count != 0))
++                    throw std::runtime_error("SPR scoring found an invalid residual vertex");
++            }
++            for (auto it = order.rbegin(); it != order.rend(); ++it) {
++                const int v = *it;
++                if (children[v][0] < 0) size[v] = 1;
++                else {
++                    int& l = children[v][0];
++                    int& r = children[v][1];
++                    size[v] = size[l] + size[r];
++                    if (size[l] < size[r]) std::swap(l, r);
++                }
++            }
++            if (size[cut] < 3) continue; // only original-position aliases exist
++            if constexpr (!std::is_void_v<Mask>) mask->beginPrune(order, children);
++
++            // Euler intervals share one leaf array: no quadratic collection
++            // of subtree leaf-vector copies on a caterpillar tree.
++            std::vector<std::size_t> residual, moved;
++            struct Visit { int v; bool leave; };
++            std::vector<Visit> visits{{cut, false}};
++            while (!visits.empty()) {
++                const Visit visit = visits.back(); visits.pop_back();
++                const int v = visit.v;
++                if (visit.leave) { end[v] = residual.size(); continue; }
++                begin[v] = residual.size();
++                if (children[v][0] < 0) {
++                    residual.push_back(topology.taxon[v]);
++                    end[v] = residual.size();
++                } else {
++                    visits.push_back({v, true});
++                    visits.push_back({children[v][1], false});
++                    visits.push_back({children[v][0], false});
++                }
++            }
++            std::vector<std::pair<int, int>> stack{{inside, cut}};
++            while (!stack.empty()) {
++                const auto [v, p] = stack.back(); stack.pop_back();
++                if (topology.taxon[v] != noTaxon) moved.push_back(topology.taxon[v]);
++                for (int w : topology.neighbors[v])
++                    if (w >= 0 && w != p) stack.emplace_back(w, v);
++            }
++
++            Instr instr;
++            auto setOrClear = [&](const std::vector<std::size_t>& taxa,
++                                  std::size_t c, bool set) {
++                const auto* list = &taxa;
++                instr.mapFuncs.emplace_back([&color, list, c, set](std::size_t e) {
++                    for (std::size_t taxon : *list) {
++                        if (set) color.elementSetTaxonColor(e, taxon, c);
++                        else color.elementClearTaxonColor(e, taxon, c);
++                    }
++                });
++            };
++            auto recolor = [&](int v, std::size_t from, std::size_t to) {
++                const std::size_t first = begin[v], last = end[v];
++                instr.mapFuncs.emplace_back([&color, &residual, first, last, from, to](std::size_t e) {
++                    for (std::size_t i = first; i < last; ++i) {
++                        const std::size_t taxon = residual[i];
++                        if constexpr (stepwise_colorable::ELEMENT_CLEAR_AND_SET_TAXON_COLOR<Color>)
++                            color.elementClearAndSetTaxonColor(e, taxon, from, to);
++                        else {
++                            color.elementClearTaxonColor(e, taxon, from);
++                            color.elementSetTaxonColor(e, taxon, to);
++                        }
++                    }
++                });
++            };
++            std::vector<int> queryNodes;
++            auto query = [&](int v) {
++                queryNodes.push_back(v);
++                instr.mapFuncs.emplace_back(std::function<Quad(std::size_t)>(
++                    [&color](std::size_t e) { return color.elementQuadripartitionScores(e); }));
++                instr.reduceFuncs.emplace_back([](Quad a, Quad b) {
++                    return Quad{a[0] + b[0], a[1] + b[1], a[2] + b[2]};
++                });
++                instr.zeros.push_back({Color::ZERO, Color::ZERO, Color::ZERO});
++            };
++            setOrClear(residual, 0, true);
++            setOrClear(moved, 3, true);
++
++            // At a query: O=0, right=1, left=2, fixed moving component S=3.
++            // Thus quad[0], quad[1], quad[2] are the attachment scores toward
++            // left, right, and parent. A completed subtree is entirely color 2.
++            // Recolor only the smaller child; each residual leaf is recolored
++            // O(log n) times. The stack avoids recursion-depth dependence.
++            struct Event { int v; int phase; };
++            std::vector<Event> events{{cut, 0}};
++            while (!events.empty()) {
++                const Event event = events.back(); events.pop_back();
++                const int v = event.v;
++                const int l = children[v][0], r = children[v][1];
++                if (l < 0) { recolor(v, 0, 2); continue; }
++                if (event.phase == 0) {
++                    events.push_back({v, 1}); events.push_back({r, 0});
++                } else if (event.phase == 1) {
++                    recolor(r, 2, 0);
++                    events.push_back({v, 2}); events.push_back({l, 0});
++                } else {
++                    recolor(r, 0, 1);
++                    if (v != cut) query(v); // at cut the outside group is empty
++                    recolor(r, 1, 2);
++                }
++            }
++            setOrClear(moved, 3, false);
++            setOrClear(residual, 2, false);
++            const auto values = pool(instr); // all referenced arrays stay alive
++            if (values.size() != queryNodes.size())
++                throw std::runtime_error("SPR scoring received an inconsistent score queue");
++
++            std::vector<Quad> quads(n, {Color::ZERO, Color::ZERO, Color::ZERO});
++            for (std::size_t i = 0; i < values.size(); ++i) quads[queryNodes[i]] = values[i];
++            std::vector<Score> gain(n, Color::ZERO);
++            // The two edges incident to the old attachment vertex cut are
++            // aliases of the same suppressed edge: their gain is exactly zero.
++            for (int v : order) {
++                if (children[v][0] < 0) continue;
++                const auto q = quads[v];
++                gain[children[v][0]] = gain[v] + q[0] - q[2];
++                gain[children[v][1]] = gain[v] + q[1] - q[2];
++            }
++            for (int v : order) {
++                if (v == cut || parent[v] == cut) continue;
++                if constexpr (!std::is_void_v<Mask>) if (!mask->allowed(v)) continue;
++                if (positiveOnly && !(gain[v] > Color::ZERO)) continue;
++                candidates.push_back({inside, cut, parent[v], v, gain[v]});
++            }
++        }
++    }
++    return candidates;
++}
++
++} // namespace spr_v1
++#endif
+--- /dev/null
++++ b/src/spr_dp/selection.hpp
+@@ -0,0 +1,246 @@
++#pragma once
++
++#include <algorithm>
++#include <array>
++#include <cstddef>
++#include <limits>
++#include <stdexcept>
++#include <vector>
++
++namespace spr_v1 {
++
++template<class Score>
++struct Candidate {
++    int sourceInside;
++    int cut;
++    int targetNear;
++    int targetFar;
++    Score gain;
++};
++
++// Select a maximum-weight family of vertex-disjoint resource paths. A move's
++// resource path is cut ... targetNear, including both endpoints. sourceInside
++// and targetFar describe the move's boundary edges; they are retained by the
++// caller and do not themselves consume path vertices.
++//
++// The input is the frozen, suppressed, unrooted tree. rootEdge records the two
++// children of its original Newick display root, in that order. We subdivide
++// exactly that edge for the DP: no other root or traversal is chosen. Treating
++// the virtual root as occupied by crossing paths is exact, since all crossing
++// paths already share BOTH original endpoints of rootEdge.
++//
++// Score is kept throughout (no conversion to double). It must support zero
++// initialization, addition, subtraction and strict comparison; finite gains
++// and representable intermediate sums are the caller's responsibility.
++// Ties retain the independent-child solution first, then the first candidate
++// in input order for a given top vertex. Returned indices are in input order.
++//
++// Time: O(n^2 + K), including O(n log n) Euler-RMQ preprocessing.
++// Space: O(n log n + K). No candidate-by-path-length scoring loop is used.
++template<class Score>
++std::vector<std::size_t> selectMoves(
++    const std::vector<std::array<int, 3>>& neighbors,
++    std::array<int, 2> rootEdge,
++    const std::vector<Candidate<Score>>& candidates) {
++    const std::size_t n = neighbors.size();
++    if (n == 0) {
++        if (!candidates.empty())
++            throw std::invalid_argument("SPR selection: moves on an empty tree");
++        return {};
++    }
++    if (n > static_cast<std::size_t>(std::numeric_limits<int>::max() - 1))
++        throw std::invalid_argument("SPR selection: too many vertices");
++    if (n == 1 && candidates.empty() &&
++        neighbors[0] == std::array<int, 3>{-1, -1, -1})
++        return {};
++
++    const auto inRange = [n](int v) {
++        return v >= 0 && static_cast<std::size_t>(v) < n;
++    };
++    const auto adjacent = [&neighbors](int u, int v) {
++        const auto& row = neighbors[u];
++        return std::find(row.begin(), row.end(), v) != row.end();
++    };
++    std::vector<int> degree(n, 0);
++    for (std::size_t u = 0; u < n; ++u) {
++        for (std::size_t slot = 0; slot < 3; ++slot) {
++            const int v = neighbors[u][slot];
++            if (v == -1) continue;
++            if (!inRange(v) || v == static_cast<int>(u) ||
++                !adjacent(v, static_cast<int>(u)))
++                throw std::invalid_argument("SPR selection: invalid adjacency");
++            for (std::size_t earlier = 0; earlier < slot; ++earlier)
++                if (neighbors[u][earlier] == v)
++                    throw std::invalid_argument("SPR selection: duplicate edge");
++            ++degree[u];
++        }
++        if (degree[u] != 1 && degree[u] != 3)
++            throw std::invalid_argument("SPR selection: expected unrooted binary tree");
++    }
++    if (!inRange(rootEdge[0]) || !inRange(rootEdge[1]) ||
++        rootEdge[0] == rootEdge[1] || !adjacent(rootEdge[0], rootEdge[1]))
++        throw std::invalid_argument("SPR selection: invalid original root edge");
++
++    const int root = static_cast<int>(n);
++    const std::size_t count = n + 1;
++    std::vector<std::array<int, 3>> children(count, {-1, -1, -1});
++    std::vector<int> childCount(count, 0), parent(count, -2), depth(count, 0);
++    parent[root] = -1;
++    children[root] = {rootEdge[0], rootEdge[1], -1};
++    childCount[root] = 2;
++    for (const int v : rootEdge) {
++        parent[v] = root;
++        depth[v] = 1;
++    }
++    std::vector<int> pending{root};
++    std::size_t reached = 0;
++    while (!pending.empty()) {
++        const int u = pending.back();
++        pending.pop_back();
++        ++reached;
++        if (u != root) {
++            for (const int v : neighbors[u]) {
++                if (v == -1 || v == parent[u]) continue;
++                if ((u == rootEdge[0] && v == rootEdge[1]) ||
++                    (u == rootEdge[1] && v == rootEdge[0])) continue;
++                if (parent[v] != -2)
++                    throw std::invalid_argument("SPR selection: adjacency is not a tree");
++                parent[v] = u;
++                depth[v] = depth[u] + 1;
++                children[u][childCount[u]++] = v;
++            }
++        }
++        for (int i = childCount[u] - 1; i >= 0; --i)
++            pending.push_back(children[u][i]);
++    }
++    if (reached != count)
++        throw std::invalid_argument("SPR selection: disconnected adjacency");
++
++    // An iterative Euler tour gives a genuine left-to-right postorder, rather
++    // than reversing preorder (which would reverse the original child order).
++    struct Frame { int vertex; int nextChild; };
++    std::vector<Frame> frames{{root, 0}};
++    std::vector<int> euler{root}, postorder;
++    std::vector<std::size_t> first(count, 0);
++    euler.reserve(2 * count - 1);
++    postorder.reserve(count);
++    while (!frames.empty()) {
++        auto& frame = frames.back();
++        const int u = frame.vertex;
++        if (frame.nextChild < childCount[u]) {
++            const int v = children[u][frame.nextChild++];
++            first[v] = euler.size();
++            euler.push_back(v);
++            frames.push_back({v, 0});
++        } else {
++            postorder.push_back(u);
++            frames.pop_back();
++            if (!frames.empty()) euler.push_back(frames.back().vertex);
++        }
++    }
++    std::vector<std::size_t> log2(euler.size() + 1, 0);
++    for (std::size_t i = 2; i < log2.size(); ++i) log2[i] = log2[i / 2] + 1;
++    std::vector<std::vector<int>> rmq;
++    rmq.push_back(euler);
++    for (std::size_t level = 1; level <= log2[euler.size()]; ++level) {
++        const std::size_t half = std::size_t{1} << (level - 1);
++        const std::size_t width = half * 2;
++        rmq.emplace_back(euler.size() - width + 1);
++        for (std::size_t i = 0; i < rmq.back().size(); ++i) {
++            const int a = rmq[level - 1][i], b = rmq[level - 1][i + half];
++            rmq[level][i] = depth[a] <= depth[b] ? a : b;
++        }
++    }
++    const auto lca = [&](int x, int y) {
++        std::size_t a = first[x], b = first[y];
++        if (a > b) std::swap(a, b);
++        const std::size_t level = log2[b - a + 1];
++        const int u = rmq[level][a], v = rmq[level][b + 1 - (std::size_t{1} << level)];
++        return depth[u] <= depth[v] ? u : v;
++    };
++    std::vector<std::vector<std::size_t>> byTop(count);
++    for (std::size_t j = 0; j < candidates.size(); ++j) {
++        const auto& move = candidates[j];
++        if (!inRange(move.cut) || !inRange(move.targetNear) ||
++            degree[move.cut] != 3 || degree[move.targetNear] != 3)
++            throw std::invalid_argument("SPR selection: resource endpoints must be internal vertices");
++        byTop[lca(move.cut, move.targetNear)].push_back(j);
++    }
++
++    // B(v)=sum D(child), delta(v)=D(v)-B(v).
++    // For a candidate P with top v, its off-path optimum is
++    // B(v)-sum_{u in P, u != v} delta(u). A single subtree walk computes all
++    // endpoint penalties for this top, regardless of the number/length of P.
++    const std::size_t none = candidates.size();
++    std::vector<Score> best(count, Score{}), delta(count, Score{}), cumulative(count, Score{});
++    std::vector<std::size_t> choice(count, none);
++    pending.reserve(count);
++    for (const int v : postorder) {
++        Score baseline{};
++        for (int i = 0; i < childCount[v]; ++i)
++            baseline = baseline + best[children[v][i]];
++        if (!byTop[v].empty()) {
++            cumulative[v] = Score{};
++            pending.push_back(v);
++            while (!pending.empty()) {
++                const int u = pending.back();
++                pending.pop_back();
++                for (int i = childCount[u] - 1; i >= 0; --i) {
++                    const int c = children[u][i];
++                    cumulative[c] = cumulative[u] + delta[c];
++                    pending.push_back(c);
++                }
++            }
++            for (const std::size_t j : byTop[v]) {
++                const auto& move = candidates[j];
++                const Score penalty = cumulative[move.cut] + cumulative[move.targetNear];
++                // Compare first to avoid forming a negative difference for
++                // unsigned nonnegative score types; signed negative gains are
++                // also naturally rejected by this comparison.
++                if (!(move.gain > penalty)) continue;
++                const Score improvement = move.gain - penalty;
++                if (improvement > delta[v]) {
++                    delta[v] = improvement;
++                    choice[v] = j;
++                }
++            }
++        }
++        best[v] = baseline + delta[v];
++    }
++
++    // Selected paths do not intersect, so marking them and visiting their
++    // off-path components scans at most all augmented-tree vertices once.
++    std::vector<std::size_t> selected;
++    std::vector<unsigned char> occupied(count, 0);
++    std::vector<int> path;
++    pending.push_back(root);
++    while (!pending.empty()) {
++        const int v = pending.back();
++        pending.pop_back();
++        const std::size_t j = choice[v];
++        if (j == none) {
++            for (int i = childCount[v] - 1; i >= 0; --i)
++                pending.push_back(children[v][i]);
++            continue;
++        }
++        selected.push_back(j);
++        path.clear();
++        path.push_back(v);
++        occupied[v] = 1;
++        for (const int endpoint : {candidates[j].cut, candidates[j].targetNear}) {
++            for (int u = endpoint; u != v; u = parent[u]) {
++                path.push_back(u);
++                occupied[u] = 1;
++            }
++        }
++        for (const int u : path)
++            for (int i = childCount[u] - 1; i >= 0; --i) {
++                const int c = children[u][i];
++                if (!occupied[c]) pending.push_back(c);
++            }
++    }
++    std::sort(selected.begin(), selected.end());
++    return selected;
++}
++
++} // namespace spr_v1
+--- /dev/null
++++ b/src/spr_dp/topology.hpp
+@@ -0,0 +1,330 @@
++#ifndef SPR_V1_TOPOLOGY_HPP
++#define SPR_V1_TOPOLOGY_HPP
++
++#include "../common.hpp"
++#include <array>
++#include <limits>
++#include <stdexcept>
++#include <utility>
++#include <vector>
++
++namespace spr_v1 {
++
++template<class Score> struct Candidate;
++
++// A frozen, leaf-labelled, unrooted binary tree.  The two children of the
++// display root become the ends of rootEdge; no biological rooting is imposed.
++class Topology {
++public:
++    using Tree = common::AnnotatedBinaryTree;
++    static constexpr std::size_t NO_TAXON = std::numeric_limits<std::size_t>::max();
++
++    std::vector<std::array<int, 3>> neighbors;
++    std::vector<std::size_t> taxon;
++    std::array<int, 2> rootEdge{-1, -1};
++
++    explicit Topology(const Tree& tree) {
++        if (tree.empty()) return;
++        std::vector<const Tree::Node*> originalNodes;
++        const auto* root = tree.root();
++        if (root->isLeaf()) {
++            if (root->rightChild()) fail("one-child display root");
++            append(root, originalNodes);
++            rootEdge = {0, -1};
++            validateGraph(neighbors, taxon, rootEdge);
++            return;
++        }
++        if (!root->leftChild() || !root->rightChild()) fail("nonbinary display root");
++        rootEdge = {append(root->leftChild(), originalNodes), append(root->rightChild(), originalNodes)};
++        addEdge(neighbors, rootEdge[0], rootEdge[1]);
++        std::vector<int> stack{rootEdge[1], rootEdge[0]};
++        while (!stack.empty()) {
++            const int v = stack.back();
++            stack.pop_back();
++            const auto* node = originalNodes[v];
++            if (node->isLeaf()) {
++                if (node->rightChild()) fail("one-child node");
++                continue;
++            }
++            if (!node->leftChild() || !node->rightChild()) fail("nonbinary node");
++            const int left = append(node->leftChild(), originalNodes);
++            const int right = append(node->rightChild(), originalNodes);
++            addEdge(neighbors, v, left);
++            addEdge(neighbors, v, right);
++            stack.push_back(right);
++            stack.push_back(left);
++        }
++        validateGraph(neighbors, taxon, rootEdge);
++    }
++
++    bool isLeaf(int v) const {
++        checkVertex(v, neighbors.size());
++        return taxon[v] != NO_TAXON;
++    }
++
++    // Validate the frozen public representation too: callers must not mutate it
++    // while reusing candidates or a score table made for this topology.
++    void validate() const { validateGraph(neighbors, taxon, rootEdge); }
++
++    template<class Score>
++    Tree apply(const std::vector<Candidate<Score>>& candidates,
++               const std::vector<std::size_t>& selected) const {
++        validate();
++        if (selected.empty()) return toTree(neighbors, rootEdge);
++        if (neighbors.size() < 4) fail("SPR requires a nontrivial binary tree");
++
++        const int n = static_cast<int>(neighbors.size());
++        // One fixed orientation only for finding paths in O(path length).
++        // It is not a new output root or a restriction on source directions.
++        std::vector<int> parent(n, -2), depth(n, 0), stack{rootEdge[0]};
++        parent[rootEdge[0]] = -1;
++        while (!stack.empty()) {
++            const int v = stack.back(); stack.pop_back();
++            for (int w : neighbors[v]) if (w >= 0 && w != parent[v]) {
++                parent[w] = v;
++                depth[w] = depth[v] + 1;
++                stack.push_back(w);
++            }
++        }
++
++        struct Block {
++            std::vector<int> path; // cut ... targetNear, inclusive
++            int source, targetFar, side;
++        };
++        std::vector<Block> blocks;
++        blocks.reserve(selected.size());
++        std::vector<int> owner(n, -1);
++        for (std::size_t index : selected) {
++            if (index >= candidates.size()) fail("selected candidate index out of range");
++            const auto& c = candidates[index];
++            checkVertex(c.sourceInside, n);
++            checkVertex(c.cut, n);
++            checkVertex(c.targetNear, n);
++            checkVertex(c.targetFar, n);
++            slot(neighbors, c.sourceInside, c.cut);
++            slot(neighbors, c.targetNear, c.targetFar);
++            auto path = vertexPath(c.cut, c.targetNear, parent, depth);
++            if (path.size() < 2) fail("original-position SPR alias is not a move");
++            if (path[1] == c.sourceInside) fail("target lies in the moved component");
++            if (path[path.size() - 2] == c.targetFar)
++                fail("target edge is oriented toward the cut");
++            const int blockId = static_cast<int>(blocks.size());
++            for (int v : path) {
++                if (taxon[v] != NO_TAXON) fail("SPR interior contains a leaf");
++                if (owner[v] != -1) fail("selected SPR interiors overlap");
++                owner[v] = blockId;
++            }
++            int side = -1;
++            for (int w : neighbors[c.cut])
++                if (w != c.sourceInside && w != path[1]) side = w;
++            if (side < 0) fail("cut has no side branch");
++            blocks.push_back({std::move(path), c.sourceInside, c.targetFar, side});
++        }
++
++        // Each original edge has TWO separately owned ports.  A node-wide
++        // old->new map cannot represent a module replacement correctly.
++        std::vector<std::array<int, 3>> port(n);
++        for (int v = 0; v < n; ++v) port[v] = {v, v, v};
++        std::vector<std::pair<int, int>> internalEdges;
++        internalEdges.reserve(n);
++        bool rootWasSuppressed = false;
++        std::array<int, 2> rootBoundary{-1, -1};
++        bool rootCutWasLeft = false;
++        for (const auto& block : blocks) {
++            const auto& p = block.path;
++            const int cut = p.front(), next = p[1], near = p.back();
++            // Reuse cut as the newly inserted vertex at the target.  Its old
++            // side branch attaches to next, and its target port moves to cut.
++            port[cut][slot(neighbors, cut, block.side)] = next;
++            port[near][slot(neighbors, near, block.targetFar)] = cut;
++            for (std::size_t i = 1; i + 1 < p.size(); ++i)
++                internalEdges.emplace_back(p[i], p[i + 1]);
++            internalEdges.emplace_back(near, cut);
++
++            if ((rootEdge[0] == cut && rootEdge[1] == next) ||
++                (rootEdge[1] == cut && rootEdge[0] == next)) {
++                // The display root was on the edge merged when cut was
++                // suppressed. Follow that merged edge, not the reused ID.
++                rootWasSuppressed = true;
++                rootBoundary = {cut, block.side};
++                rootCutWasLeft = rootEdge[0] == cut;
++            }
++        }
++
++        std::vector<std::array<int, 3>> graph(n, {-1, -1, -1});
++        for (int v = 0; v < n; ++v) {
++            for (int w : neighbors[v]) if (w > v) {
++                if (owner[v] >= 0 && owner[v] == owner[w]) continue;
++                addEdge(graph, port[v][slot(neighbors, v, w)],
++                               port[w][slot(neighbors, w, v)]);
++            }
++        }
++        for (const auto& [v, w] : internalEdges) addEdge(graph, v, w);
++
++        std::array<int, 2> display;
++        if (rootWasSuppressed) {
++            const int cut = rootBoundary[0], side = rootBoundary[1];
++            const int inside = port[cut][slot(neighbors, cut, side)];
++            const int outside = port[side][slot(neighbors, side, cut)];
++            display = rootCutWasLeft ? std::array<int, 2>{outside, inside}
++                                     : std::array<int, 2>{inside, outside};
++        } else {
++            display = {port[rootEdge[0]][slot(neighbors, rootEdge[0], rootEdge[1])],
++                       port[rootEdge[1]][slot(neighbors, rootEdge[1], rootEdge[0])]};
++        }
++        validateGraph(graph, taxon, display);
++        return toTree(graph, display);
++    }
++
++private:
++
++    [[noreturn]] static void fail(const char* message) {
++        throw std::invalid_argument(std::string("spr_v1 topology: ") + message);
++    }
++    static void checkVertex(int v, std::size_t n) {
++        if (v < 0 || static_cast<std::size_t>(v) >= n) fail("vertex out of range");
++    }
++    int append(const Tree::Node* node, std::vector<const Tree::Node*>& originalNodes) {
++        if (neighbors.size() >= static_cast<std::size_t>(std::numeric_limits<int>::max()))
++            fail("too many vertices");
++        const int id = static_cast<int>(neighbors.size());
++        neighbors.push_back({-1, -1, -1});
++        originalNodes.push_back(node);
++        if (node->isLeaf()) {
++            if (!node->has<std::size_t>(Tree::LEAF_ID)) fail("leaf has no size_t LEAF_ID");
++            const auto leaf = node->get<std::size_t>(Tree::LEAF_ID);
++            if (leaf == NO_TAXON) fail("reserved leaf ID");
++            taxon.push_back(leaf);
++        } else taxon.push_back(NO_TAXON);
++        return id;
++    }
++    static int slot(const std::vector<std::array<int, 3>>& graph, int v, int w) {
++        for (int i = 0; i < 3; ++i) if (graph[v][i] == w) return i;
++        fail("missing edge");
++    }
++    static void addEdge(std::vector<std::array<int, 3>>& graph, int v, int w) {
++        checkVertex(v, graph.size()); checkVertex(w, graph.size());
++        if (v == w) fail("self loop");
++        int sv = -1, sw = -1;
++        for (int i = 0; i < 3; ++i) {
++            if (graph[v][i] == w || graph[w][i] == v) fail("duplicate edge");
++            if (sv < 0 && graph[v][i] < 0) sv = i;
++            if (sw < 0 && graph[w][i] < 0) sw = i;
++        }
++        if (sv < 0 || sw < 0) fail("degree exceeds three");
++        graph[v][sv] = w; graph[w][sw] = v;
++    }
++    static std::vector<int> vertexPath(int a, int b, const std::vector<int>& parent,
++                                       const std::vector<int>& depth) {
++        std::vector<int> left, right;
++        while (a != b) {
++            if (depth[a] >= depth[b]) { left.push_back(a); a = parent[a]; }
++            else { right.push_back(b); b = parent[b]; }
++        }
++        left.push_back(a);
++        left.insert(left.end(), right.rbegin(), right.rend());
++        return left;
++    }
++
++    // Fixed-width integer radix sorting keeps duplicate-label validation linear
++    // even for sparse size_t taxon IDs, without allocating max(taxon)+1 entries.
++    static void checkUniqueTaxa(std::vector<std::size_t> labels) {
++        if (labels.size() < 2) return;
++        std::vector<std::size_t> scratch(labels.size());
++        for (std::size_t byte = 0; byte < sizeof(std::size_t); ++byte) {
++            std::array<std::size_t, 256> counts{};
++            const unsigned shift = static_cast<unsigned>(8 * byte);
++            for (auto x : labels) ++counts[(x >> shift) & 255];
++            std::size_t offset = 0;
++            for (auto& count : counts) { auto c = count; count = offset; offset += c; }
++            for (auto x : labels) scratch[counts[(x >> shift) & 255]++] = x;
++            labels.swap(scratch);
++        }
++        for (std::size_t i = 1; i < labels.size(); ++i)
++            if (labels[i - 1] == labels[i]) fail("duplicate leaf ID");
++    }
++    static void validateGraph(const std::vector<std::array<int, 3>>& graph,
++                              const std::vector<std::size_t>& labels,
++                              std::array<int, 2> display) {
++        const auto n = graph.size();
++        if (labels.size() != n) fail("label/vertex size mismatch");
++        if (!n) {
++            if (display != std::array<int, 2>{-1, -1}) fail("invalid empty root");
++            return;
++        }
++        std::vector<std::size_t> taxa;
++        std::size_t degreeSum = 0;
++        for (std::size_t v = 0; v < n; ++v) {
++            int degree = 0;
++            for (int i = 0; i < 3; ++i) {
++                const int w = graph[v][i];
++                if (w == -1) continue;
++                checkVertex(w, n);
++                if (w == static_cast<int>(v)) fail("self loop");
++                for (int j = 0; j < i; ++j) if (graph[v][j] == w) fail("duplicate neighbor");
++                slot(graph, w, static_cast<int>(v));
++                ++degree;
++            }
++            const bool leaf = labels[v] != NO_TAXON;
++            if (degree != (leaf ? (n == 1 ? 0 : 1) : 3)) fail("nonbinary graph degree");
++            if (leaf) taxa.push_back(labels[v]);
++            degreeSum += degree;
++        }
++        checkUniqueTaxa(std::move(taxa));
++        if (degreeSum != 2 * (n - 1)) fail("graph edge count is not a tree");
++        std::vector<unsigned char> seen(n, 0);
++        std::vector<int> stack{0}; seen[0] = 1;
++        std::size_t reached = 0;
++        while (!stack.empty()) {
++            const int v = stack.back(); stack.pop_back(); ++reached;
++            for (int w : graph[v]) if (w >= 0 && !seen[w]) {
++                seen[w] = 1; stack.push_back(w);
++            }
++        }
++        if (reached != n) fail("disconnected graph");
++        if (n == 1) {
++            if (display != std::array<int, 2>{0, -1}) fail("invalid one-leaf root");
++        } else {
++            checkVertex(display[0], n); checkVertex(display[1], n);
++            slot(graph, display[0], display[1]);
++        }
++    }
++
++    Tree toTree(const std::vector<std::array<int, 3>>& graph,
++                std::array<int, 2> display) const {
++        Tree result;
++        if (graph.empty()) return result;
++        if (graph.size() == 1) {
++            result.emplaceRoot(Tree::LEAF_ID, taxon[0]);
++            return result;
++        }
++        const int n = static_cast<int>(graph.size());
++        std::vector<int> parent(n, -2), order, stack{display[1], display[0]};
++        parent[display[0]] = display[1]; parent[display[1]] = display[0];
++        while (!stack.empty()) {
++            const int v = stack.back(); stack.pop_back(); order.push_back(v);
++            // Reverse stack pushes preserve the original left/right ordering
++            // on an unchanged graph rooted at the same display edge.
++            for (int i = 2; i >= 0; --i) {
++                int w = graph[v][i];
++                if (w >= 0 && w != parent[v]) { parent[w] = v; stack.push_back(w); }
++            }
++        }
++        std::vector<Tree> subtrees(n);
++        for (auto it = order.rbegin(); it != order.rend(); ++it) {
++            const int v = *it;
++            // Only the taxon ID survives. Branch annotations and scores refer to the old topology.
++            if (taxon[v] != NO_TAXON) subtrees[v].emplaceRoot(Tree::LEAF_ID, taxon[v]);
++            else {
++                for (int w : graph[v]) if (w >= 0 && w != parent[v])
++                    subtrees[v].regraftRoot(subtrees[w]);
++            }
++        }
++        result.regraftRoot(subtrees[display[0]]);
++        result.regraftRoot(subtrees[display[1]]);
++        return result;
++    }
++};
++
++} // namespace spr_v1
++#endif
+--- /dev/null
++++ b/src/v3_trace.hpp
+@@ -0,0 +1,45 @@
++#pragma once
++#include <chrono>
++#include <fstream>
++#include <iomanip>
++#include <stdexcept>
++
++namespace aster_ps {
++inline void addArguments() {
++    ARG.addArgument('\0', "no-divide", "flag", "Omit the extra divide-and-join candidate for an ablation", 2, true);
++    ARG.addArgument('\0', "spr-single", "flag", "Choose only the best legal move from the same SPR scan", 2, true);
++    ARG.addArgument('\0', "max-batches", "integer", "Optional batch cap (0 = run until no improvement)", 2, true, true, "0");
++    ARG.addArgument('\0', "v3-log", "string", "Path to the per-stage TSV (scores, moves, trees)", 2, true, false);
++}
++struct Trace {
++    using Clock = std::chrono::steady_clock;
++    size_t batch = 0;
++    std::ofstream file;
++    Clock::time_point start = Clock::now();
++
++    void begin() {
++        batch = 0;
++        if (file.is_open()) file.close();
++        if (ARG.has("v3-log")) {
++            file.open(ARG.get<std::string>("v3-log"));
++            if (!file) throw std::runtime_error("Cannot open --v3-log");
++            file << "batch\tstage\tindex\tbefore\tscore\tseconds\ttotal\tlegal\tselected\tbest_local\tplanned_local\ttree\n";
++        }
++        start = Clock::now();
++    }
++    template<class Score>
++    void record(char const* stage, size_t i, Score before, Score after, common::AnnotatedBinaryTree& tree, bool spr=false) {
++        auto end = Clock::now();
++        if (file.is_open()) {
++            auto v = spr ? spr_v1::last_run : spr_v1::RunStatistics{};
++            file << std::setprecision(20) << batch << '\t' << stage << '\t' << i << '\t' << before << '\t' << after << '\t'
++                 << std::chrono::duration<double>(end-start).count() << '\t' << v.total << '\t' << v.legal << '\t'
++                 << v.selected << '\t' << v.best << '\t' << v.gain << '\t';
++            tree.displaySimpleNewick(file) << std::endl;
++            if (!file) throw std::runtime_error("Cannot write --v3-log");
++        }
++        start = Clock::now();
++    }
++};
++inline thread_local Trace trace;
++}

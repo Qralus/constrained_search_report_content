@@ -1,0 +1,5 @@
+Run,Algorithm,Constraint set,Dataset,F,Q (%),Time (s),Internal splits shared with A,New splits vs A,RF distance,Reference hits (out of 2),Random hits (out of 2),Batches,NNI-SPR rounds,Unrooted tree
+A,ASTER2,None,sh_48_2000_v1,245636360,63.11963203,37.12087,45,0,0,2,1,2,2,runs/original/unrooted.nwk
+B,ASTER-PS,None,sh_48_2000_v1,245636360,63.11963203,32.44358,45,0,0,2,1,2,2,runs/free/unrooted.nwk
+C,ASTER-PS,Reference,sh_48_2000_v1,245636360,63.11963203,32.3373,45,0,0,2,1,2,2,runs/ref/unrooted.nwk
+D,ASTER-PS,Random,sh_48_2000_v1,224708515,57.74193519,34.08798,24,21,42,1,2,2,2,runs/random/unrooted.nwk

@@ -1,0 +1,32 @@
+{
+  "args": [
+    "ASTER_PS\\bin\\astral.exe",
+    "-i",
+    "benchmarks\\paper_20261220\\data\\s0200_ne1000000\\genetree.nw",
+    "--mode",
+    "4",
+    "-u",
+    "none",
+    "-l",
+    "none",
+    "--no-log",
+    "--verbose",
+    "2",
+    "--subsample-min",
+    "5000",
+    "-t",
+    "8",
+    "-o",
+    "tree.nw",
+    "--v3-log",
+    "stages.tsv",
+    "--constraints",
+    "benchmarks\\paper_20261220\\groups\\s0200_true.tsv"
+  ],
+  "input_sha256": "25cbfa202c8bc4f0cccc5e6849826725d0fb3ff283eaf4f2998673f12f0417ef",
+  "exe_sha256": "751511e914d945a620f5a4ed7929d2ed5570419099340c58ed952019d3f7c3a3",
+  "groups_sha256": "2bc453f44f5bb68c22ab881202257d5cd94b3029d4c41b7a2e9d0c3007409611",
+  "started": "2026-12-23T04:44:37+08:00",
+  "stopped": "2026-12-23T04:50:37+08:00",
+  "seconds": 359.74042370007373
+}
